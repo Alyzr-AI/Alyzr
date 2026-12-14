@@ -37,81 +37,72 @@ https://alyzr.tech
 
 ## 🚀 Getting Started
 
-### 1. Clone the repo
+This repo is a **Turborepo monorepo** managed with **pnpm** (version pinned in `package.json`, enabled through Corepack).
 
-git clone
+### 1. Install
 
----
+```bash
+corepack enable
+pnpm install
+```
 
-### 2. Install dependencies
+### 2. Environment variables
 
-npm install
+Create `apps/web/.env.local`:
 
----
-
-### 3. Setup environment variables
-
-Create a `.env.local` file:
-
+```
 SMTP_HOST=
 SMTP_PORT=
 SMTP_SECURE=
 SMTP_USER=
 SMTP_PASS=
 CONTACT_EMAIL=
+```
 
----
+### 3. Run
 
-### 4. Run development server
+```bash
+pnpm dev          # all apps in dev mode (web on http://localhost:3000)
+pnpm build        # build everything
+pnpm lint         # lint everything
+pnpm typecheck    # type-check everything
+```
 
-npm run dev
-
-Open:
-http://localhost:3000
+Run one app only: `pnpm --filter @alyzr/web dev`.
 
 ---
 
 ## 📁 Project Structure
 
-src/
-├── app/
-│    ├── page.tsx
-│    ├── layout.tsx
-│    └── globals.css
-│
-├── components/
-│    ├── Hero.tsx
-│    ├── Services.tsx
-│    ├── Pricing.tsx
-│    ├── Contact.tsx
-│    ├── Navbar.tsx
-│    ├── Portfolio.tsx
-│    ├── TrustSection.tsx
-│    ├── CtaSection.tsx
-│    └── FloatingWhatsApp.tsx
+```
+apps/
+  web/                    Next.js marketing site (@alyzr/web)
+    src/app/              routes, layout, global styles, api/contact
+    src/components/       page sections and layout pieces
+    public/               static assets
+packages/
+  ui/                     shared React components (@alyzr/ui)
+  config-typescript/      shared tsconfig presets (@alyzr/typescript-config)
+  config-eslint/          shared ESLint configs (@alyzr/eslint-config)
+turbo.json                task pipeline (build, dev, lint, typecheck)
+pnpm-workspace.yaml       workspace packages
+```
+
+New apps (for example a backend in `apps/api`) and shared code (for example `packages/types`) slot in next to these.
 
 ---
 
-## 📦 Build for Production
+## 🚀 Deployment (Vercel)
 
-npm run build
-npm start
-
----
-
-## 🚀 Deployment
-
-The easiest way to deploy is using Vercel:
-
-1. Push repo to GitHub
-2. Import project in Vercel
-3. Add environment variables
-4. Deploy
+1. Import the repo in Vercel.
+2. Set **Root Directory** to `apps/web` (Vercel detects pnpm and Turborepo).
+3. Add the environment variables above.
+4. Deploy.
 
 ---
 
 ## 🔐 Environment Variables (Important)
-Use `.env.local` and configure secrets in Vercel dashboard.
+Use `apps/web/.env.local` locally and configure secrets in the Vercel dashboard.
 
 ---
 

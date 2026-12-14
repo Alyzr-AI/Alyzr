@@ -1,0 +1,44 @@
+/*
+  Shared Tailwind setup for every Alyzr app.
+
+  Tailwind's Preflight reset is left out on purpose: the Alyzr design ships its
+  own small reset (apps/web/src/styles/alyzr.css), and Preflight would restyle
+  lists, headings and buttons. Theme tokens and utilities are still available.
+*/
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* Scan the apps and this package for Tailwind classes. */
+@source "../../../../apps/**/*.{ts,tsx}";
+@source "../**/*.{ts,tsx}";
+
+/* shadcn/ui tokens mapped onto the Alyzr palette (the variables live in alyzr.css). */
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--amber);
+  --color-primary-foreground: var(--action-ink);
+  --color-secondary: var(--surface-2);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--bg-2);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--indigo);
+  --color-accent-foreground: #fff;
+  --color-destructive: #e5484d;
+  --color-border: var(--line-2);
+  --color-input: var(--line-2);
+  --color-ring: var(--indigo);
+  --color-amber: var(--amber);
+  --color-indigo: var(--indigo);
+  --color-ok: var(--ok);
+  --font-sans: var(--font);
+  --font-mono: var(--mono);
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+}

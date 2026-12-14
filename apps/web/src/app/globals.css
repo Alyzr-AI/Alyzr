@@ -1,0 +1,3 @@
+/* Shared Tailwind setup and shadcn tokens (packages/ui), then the Alyzr design. */
+@import "@alyzr/ui/globals.css";
+@import "../styles/alyzr.css";
