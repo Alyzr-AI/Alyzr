@@ -1,7 +1,7 @@
 import { LogoMark } from "@alyzr/ui/brand";
 import { Spotlight } from "@alyzr/ui/components/spotlight";
 import { ArrowIcon } from "@/components/icons/arrow-icon";
-import { bookCallHref } from "@/data/navigation";
+import { growthCallUrl } from "@/data/navigation";
 import { peekInsights, peekMenu } from "@/data/start";
 import { OnboardingCard } from "./onboarding-card";
 
@@ -56,7 +56,7 @@ export function ThreeSteps() {
             <h3>Book a call</h3>
             <p>We learn your product, your buyer and your voice, then connect the accounts you post from.</p>
             <OnboardingCard />
-            <a className="btn btn--primary stepx__btn" href={bookCallHref}>
+            <a className="btn btn--primary stepx__btn" href={growthCallUrl}>
               Book a call
               <ArrowIcon />
             </a>

@@ -1,5 +1,5 @@
 import { ArrowIcon } from "@/components/icons/arrow-icon";
-import { bookCallHref } from "@/data/navigation";
+import { growthCallUrl } from "@/data/navigation";
 import { FaqList } from "./faq-list";
 
 export function Faq() {
@@ -10,7 +10,7 @@ export function Faq() {
           <p className="faq-side__kicker">FAQ</p>
           <h2 id="faq-h">Questions founders ask</h2>
           <p className="sub">Anything else, ask us on the call.</p>
-          <a className="faq-side__cta" href={bookCallHref}>
+          <a className="faq-side__cta" href={growthCallUrl}>
             <span>
               <b>Still deciding?</b>
               <small>Book a 30-minute call</small>

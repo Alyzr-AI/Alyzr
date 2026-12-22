@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { LogoMark, Wordmark } from "@alyzr/ui/brand";
-import { bookCallHref, navLinks } from "@/data/navigation";
+import { growthCallUrl, homeHref, navLinks } from "@/data/navigation";
 
 /**
  * Header: turns into a floating glass bar once the page scrolls,
@@ -23,6 +23,8 @@ export function SiteHeader() {
     if (!nav || !wrap || !pill) return;
 
     const links = [...wrap.querySelectorAll<HTMLAnchorElement>("a")];
+    // On a page of its own (not a home section), that page's link is the resting highlight.
+    const pageLink = links.find((a) => !a.hash && a.pathname === location.pathname) ?? null;
     let current: HTMLAnchorElement | null = null;
 
     const moveTo = (a: HTMLAnchorElement | null) => {
@@ -52,7 +54,7 @@ export function SiteHeader() {
     const onScroll = () => {
       nav.classList.toggle("is-scrolled", scrollY > 24);
       // near the top no section is current
-      if (scrollY < innerHeight * 0.5 && current) setCurrent(null);
+      if (scrollY < innerHeight * 0.5 && current !== pageLink) setCurrent(pageLink);
     };
     addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -60,14 +62,16 @@ export function SiteHeader() {
     const onResize = () => moveTo(current);
     addEventListener("resize", onResize);
 
-    const targets = links
-      .map((a) => document.querySelector(a.getAttribute("href") ?? ""))
-      .filter((t): t is Element => Boolean(t));
+    // Link widths change once the web font arrives.
+    document.fonts.ready.then(onResize);
+
+    const sections = links.filter((a) => a.hash && a.pathname === location.pathname);
+    const targets = sections.map((a) => document.querySelector(a.hash)).filter((t): t is Element => Boolean(t));
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (!e.isIntersecting) return;
-          setCurrent(links.find((a) => a.getAttribute("href") === `#${e.target.id}`) ?? null);
+          setCurrent(sections.find((a) => a.hash === `#${e.target.id}`) ?? null);
         });
       },
       { rootMargin: "-45% 0px -50% 0px" },
@@ -107,7 +111,7 @@ export function SiteHeader() {
         <a className="skip-link" href="#top">
           Skip to content
         </a>
-        <a className="nav__logo" href="#top" aria-label="Alyzr home">
+        <a className="nav__logo" href={homeHref} aria-label="Alyzr home">
           <LogoMark />
           <Wordmark />
         </a>
@@ -119,7 +123,7 @@ export function SiteHeader() {
             </a>
           ))}
         </nav>
-        <a className="nav__cta2" href={bookCallHref}>
+        <a className="nav__cta2" href={growthCallUrl}>
           <span className="nav__live" aria-hidden="true" />
           Book a growth call
           <span className="nav__arrow" aria-hidden="true">
@@ -146,7 +150,7 @@ export function SiteHeader() {
             {l.label}
           </a>
         ))}
-        <a className="btn btn--primary" href={bookCallHref} onClick={closeMenu}>
+        <a className="btn btn--primary" href={growthCallUrl} onClick={closeMenu}>
           Book a growth call
         </a>
       </div>

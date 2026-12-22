@@ -125,7 +125,7 @@
   }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1139px) {
   .nav__links {
     display: none;
   }
@@ -177,8 +177,8 @@
 }
 
 .nav.is-scrolled .nav__bar {
-  max-width: 1000px;
-  background: rgba(255, 255, 255, .72);
+  max-width: 1120px;
+  background: rgba(255, 255, 255, .88);
   border-color: var(--line-2);
   -webkit-backdrop-filter: blur(16px) saturate(1.6);
   backdrop-filter: blur(16px) saturate(1.6);
@@ -206,9 +206,10 @@
 .nav__links a {
   position: relative;
   z-index: 1;
-  padding: 8px 16px;
+  padding: 8px 13px;
   border-radius: 999px;
   font-size: 14.5px;
+  white-space: nowrap;
   line-height: 1.2;
 }
 
@@ -315,7 +316,7 @@
   background: #fff;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1139px) {
   .nav__bar>.nav__cta2 {
     margin-left: auto;
   }
