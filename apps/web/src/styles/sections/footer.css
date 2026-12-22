@@ -1,0 +1,113 @@
+/* Dark footer: link columns, then the wordmark at full width over the signal field. */
+
+.closing {
+  padding-bottom: 0;
+}
+
+.foot {
+  --wm-cut: var(--ink);
+  background: var(--ink);
+  color: #fff;
+  overflow: hidden;
+}
+
+.foot__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 48px clamp(56px, 9vw, 140px);
+  padding-top: 72px;
+}
+
+.foot .wm {
+  color: #fff;
+}
+
+.foot__brand p {
+  max-width: 34ch;
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, .72);
+}
+
+.foot__col h2 {
+  margin-bottom: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+.foot__col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.foot__col a {
+  display: inline-block;
+  padding: 7px 0;
+  font-size: 16px;
+  color: rgba(255, 255, 255, .72);
+  transition: color .2s;
+}
+
+.foot__col a:hover {
+  color: var(--amber);
+}
+
+.foot :focus-visible {
+  outline-color: var(--amber);
+}
+
+.foot__copy {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+  font-size: 14px;
+  color: rgba(255, 255, 255, .64);
+}
+
+.foot__stage {
+  position: relative;
+  margin-top: 8px;
+  padding-top: clamp(40px, 7vw, 96px);
+}
+
+.foot__field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The word is sized by its container, so it always spans the page width. */
+.foot__fit {
+  position: relative;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+.foot__word {
+  display: flex;
+  justify-content: center;
+  height: 43.5cqw;
+}
+
+.foot__word .wm {
+  font-size: 43cqw;
+  letter-spacing: -.045em;
+}
+
+@media (max-width: 767px) {
+  .foot__top {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px 24px;
+    padding-top: 52px;
+  }
+  .foot__brand {
+    grid-column: 1 / -1;
+  }
+  .foot__copy {
+    margin-top: 40px;
+  }
+}

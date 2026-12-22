@@ -1,0 +1,34 @@
+import type { Metadata } from "next";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
+import { ManagedHero } from "@/components/sections/managed/managed-hero";
+import { Plays } from "@/components/sections/managed/plays";
+import { ServiceSteps } from "@/components/sections/managed/service-steps";
+import { Situations } from "@/components/sections/managed/situations";
+import { WhoDoesWhat } from "@/components/sections/managed/who-does-what";
+
+const title = "Managed service | Alyzr";
+const description =
+  "AI agents do the daily growth work, our team checks it, and you approve. See how a week with Alyzr runs, step by step.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  openGraph: { title, description, type: "website", images: ["/brand/icon.png"] },
+};
+
+export default function ManagedServicePage() {
+  return (
+    <>
+      <SiteHeader />
+      <main id="top">
+        <ManagedHero />
+        <ServiceSteps />
+        <WhoDoesWhat />
+        <Plays />
+        <Situations />
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

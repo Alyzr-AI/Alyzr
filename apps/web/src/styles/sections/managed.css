@@ -1,0 +1,695 @@
+/* Managed service page: hero with the example week, steps, who does what, plays and plan match. */
+
+.ms-hero {
+  padding: calc(var(--nav) + clamp(56px, 10vh, 112px)) 0 var(--padb);
+  text-align: center;
+  background: radial-gradient(900px 480px at 50% 0%, rgba(99, 102, 241, .12), transparent 70%);
+}
+
+.ms-hero h1 {
+  font-size: clamp(40px, 4.4vw + 8px, 72px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.ms-hero__sub {
+  max-width: 58ch;
+  margin: 20px auto 28px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.ms-hero__btns {
+  justify-content: center;
+}
+
+/* ---------- example week ---------- */
+
+.week {
+  --label: 112px;
+  --t: 9;
+  --fade: 1;
+  position: relative;
+  margin: clamp(40px, 7vh, 72px) 0 0;
+  padding: 0 20px 18px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  box-shadow: 0 30px 80px -50px rgba(20, 20, 26, .4);
+}
+
+.week__days {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-left: var(--label);
+  font-size: 13px;
+  color: var(--dim);
+}
+
+.week__days span {
+  padding: 14px 10px 12px;
+  transition: color .25s;
+}
+
+.week__days .is-now {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Playhead: moves one fifth of the grid per day, and leaves after Friday. */
+.week__head {
+  position: absolute;
+  z-index: 2;
+  top: 36px;
+  bottom: 53px;
+  left: calc(20px + var(--label) + (100% - 40px - var(--label)) * min(var(--t), 5) / 5);
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: var(--ink);
+  opacity: clamp(0, (5.15 - var(--t)) * 8, 1);
+  pointer-events: none;
+}
+
+.week__head::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.week__lane {
+  display: grid;
+  grid-template-columns: var(--label) minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+}
+
+.week__name {
+  padding-top: 24px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  line-height: 1.3;
+}
+
+.week__lane ul {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px 0;
+  margin: 0;
+  padding: 12px 0;
+  list-style: none;
+  background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 20%);
+}
+
+/* Each task is drawn twice: planned (outline) and done (colour), wiped in as the playhead passes. */
+.week__lane li {
+  --fill: clamp(0, (var(--t) - var(--start)) / var(--span), 1);
+  --done: clamp(0, (var(--t) - var(--start) - var(--span)) * 6, 1);
+  position: relative;
+  grid-column: var(--col);
+  grid-row: var(--row);
+  margin: 0 5px;
+}
+
+.week__item {
+  height: 100%;
+  min-height: 44px;
+  padding: 11px 38px 11px 12px;
+  border-radius: var(--r-sm);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.week__item--done {
+  position: absolute;
+  inset: 0;
+  box-shadow: none;
+  background: var(--bar);
+  color: var(--on-bar);
+  opacity: var(--fade);
+  clip-path: inset(0 calc((1 - var(--fill)) * 100%) 0 0 round var(--r-sm));
+}
+
+.week__item small {
+  display: none;
+}
+
+.week__tick {
+  position: absolute;
+  right: 11px;
+  top: 14px;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--on-bar);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 13;
+  stroke-dashoffset: calc((1 - var(--done)) * 13);
+  opacity: calc(min(1, var(--done) * 4) * var(--fade));
+}
+
+.week__lane--you {
+  --bar: var(--amber);
+  --on-bar: var(--action-ink);
+}
+
+.week__lane--people {
+  --bar: var(--indigo-2);
+  --on-bar: #fff;
+}
+
+.week__lane--agents {
+  --bar: #dfe1ff;
+  --on-bar: #34369a;
+}
+
+.week figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 34px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.week figcaption button {
+  margin: -6px -8px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.week figcaption button:hover {
+  background: var(--bg-2);
+}
+
+/* ---------- shared section shell ---------- */
+
+.ms-sec {
+  padding: clamp(72px, 9vw, 120px) 0;
+}
+
+.ms-sec--alt {
+  background: var(--bg-2);
+  border-block: 1px solid var(--line);
+}
+
+/* ---------- steps ---------- */
+
+.ms-how {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 40px 64px;
+  align-items: start;
+}
+
+.ms-how__head {
+  position: sticky;
+  top: calc(var(--nav) + 48px);
+}
+
+.ms-how__head h2 {
+  font-size: var(--t-h2);
+  text-wrap: balance;
+}
+
+.ms-how__list {
+  position: relative;
+  display: grid;
+  gap: 44px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ms-how__list::before,
+.ms-how__list::after {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 20px;
+  bottom: 0;
+  width: 2px;
+  background: var(--line-2);
+}
+
+.ms-how__list::after {
+  background: linear-gradient(var(--amber), var(--indigo));
+  transform-origin: 0 0;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ms-how__list {
+      view-timeline: --steps block;
+    }
+    .ms-how__list::after {
+      animation: steps-fill linear both;
+      animation-timeline: --steps;
+      animation-range: entry 60% exit 10%;
+    }
+  }
+}
+
+@keyframes steps-fill {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.ms-how__list li {
+  position: relative;
+  z-index: 1;
+  padding-left: 64px;
+}
+
+/* Ends the line at the last step. */
+.ms-how__list li:last-child::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 40px;
+  background: var(--bg);
+}
+
+.ms-how__n {
+  position: absolute;
+  left: 0;
+  top: -6px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ms-how__list h3 {
+  font-size: 21px;
+  letter-spacing: -.02em;
+}
+
+.ms-how__list p {
+  max-width: 56ch;
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- who does what ---------- */
+
+.ms-who {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.ms-who__agents,
+.ms-who__people {
+  padding: 32px;
+}
+
+.ms-who__people {
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, #5b5ef0, #4d50e0);
+  color: #fff;
+}
+
+.ms-who h3 {
+  margin-bottom: 20px;
+  font-size: 21px;
+  letter-spacing: -.02em;
+}
+
+.ms-who__agents ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ms-who__agents li {
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.ms-who__people dl {
+  display: grid;
+  gap: 20px;
+  margin: 0;
+}
+
+.ms-who__people dt {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.ms-who__people dd {
+  margin: 4px 0 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, .88);
+}
+
+.ms-who__people p {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, .24);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* ---------- plays ---------- */
+
+.ms-plays .sub {
+  max-width: none;
+}
+
+.ms-plays__nav {
+  display: none;
+}
+
+.ms-plays__deck {
+  display: grid;
+  gap: 20px;
+}
+
+.ms-plays__card {
+  padding: 32px;
+}
+
+.ms-plays__card h3 {
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: var(--indigo-2);
+}
+
+/* Desktop: the section pins, and each card slides over the one before it. Must match PIN_QUERY in plays.tsx. */
+@media (min-width: 900px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .ms-sec.ms-plays {
+    padding: 0;
+  }
+
+  .ms-plays__track {
+    --at: 0;
+    height: 340vh;
+  }
+
+  .ms-plays__pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: var(--nav);
+    overflow: hidden;
+  }
+
+  .ms-plays .section-head {
+    margin-bottom: clamp(20px, 4.5vh, 40px);
+  }
+
+  .ms-plays__grid {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .ms-plays__nav {
+    --row: 52px;
+    position: relative;
+    display: grid;
+    grid-auto-rows: var(--row);
+  }
+
+  /* A dark copy of the list, clipped to one row, so names invert exactly where the pill covers them. */
+  .ms-plays__pill {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-auto-rows: var(--row);
+    background: var(--ink);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    clip-path: inset(calc(var(--at) * var(--row)) 0 calc((3 - var(--at)) * var(--row)) 0 round var(--r-md));
+    pointer-events: none;
+  }
+
+  .ms-plays__pill span {
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+  }
+
+  .ms-plays__nav button {
+    position: relative;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--r-md);
+    background: none;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: left;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color .2s;
+  }
+
+  .ms-plays__nav button:hover {
+    color: var(--ink);
+  }
+
+  .ms-plays__deck {
+    gap: 0;
+    overflow: hidden;
+    border-radius: var(--r-lg);
+  }
+
+  .ms-plays__card {
+    --in: clamp(0, var(--at) - var(--i) + 1, 1);
+    --over: clamp(0, var(--at) - var(--i), 1);
+    grid-area: 1 / 1;
+    padding: clamp(22px, 3.6vh, 32px) 32px;
+    transform: translateY(calc((1 - var(--in)) * 101%)) scale(calc(1 - var(--over) * .06));
+    will-change: transform;
+  }
+
+  /* The card underneath fades back as the next one covers it. */
+  .ms-plays__card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--bg-2);
+    opacity: calc(var(--over) * .8);
+    pointer-events: none;
+  }
+
+  /* The list beside the cards already shows the name; keep it for screen readers. */
+  .ms-plays__card h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Phones and short windows: cards stack on top of each other as they reach the header. */
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference), (max-height: 719.98px) and (prefers-reduced-motion: no-preference) {
+  .ms-plays__card {
+    position: sticky;
+    top: min(var(--nav) + 20px + var(--i) * 10px, 100svh - var(--h, 0px) - 16px);
+    box-shadow: 0 -14px 30px -24px rgba(20, 20, 26, .5);
+  }
+}
+
+.ms-plays__goal {
+  max-width: 44ch;
+  text-wrap: balance;
+  font-size: clamp(21px, 1vw + 12px, 27px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+
+.ms-plays dl {
+  margin: 28px 0 0;
+}
+
+.ms-plays dl > div {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.ms-plays dt {
+  color: var(--muted);
+}
+
+.ms-plays dd {
+  margin: 0;
+}
+
+.ms-plays dd ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ms-plays__you dd {
+  font-weight: 600;
+}
+
+/* ---------- plan match ---------- */
+
+.ms-fit {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ms-fit__card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 28px;
+  transition: border-color .2s, box-shadow .25s;
+}
+
+.ms-fit__card:hover {
+  border-color: var(--indigo);
+  box-shadow: 0 18px 40px -28px rgba(99, 102, 241, .7);
+}
+
+.ms-fit h3 {
+  font-size: 21px;
+  letter-spacing: -.02em;
+}
+
+.ms-fit p {
+  margin: 8px 0 28px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.ms-fit__plan {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+/* ---------- smaller screens ---------- */
+
+@media (max-width: 899px) {
+  .ms-how,
+  .ms-who,
+  .ms-fit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ms-how__head {
+    position: static;
+  }
+
+  /* The week becomes a list per lane, with the day written on each item. */
+  .week__days,
+  .week__head {
+    display: none;
+  }
+  .week__lane {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px 0;
+  }
+  .week__lane:first-of-type {
+    border-top: 0;
+  }
+  .week__days + .week__lane {
+    border-top: 0;
+  }
+  .week__name {
+    padding: 0 0 10px;
+  }
+  .week__lane ul {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+    background: none;
+  }
+  .week__lane li {
+    grid-column: 1;
+    grid-row: auto;
+    margin: 0;
+  }
+  .week__item {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+  .week__item small {
+    display: block;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+}
+
+@media (max-width: 639px) {
+  .week {
+    padding: 0 14px 16px;
+  }
+  .ms-who__agents,
+  .ms-who__people,
+  .ms-plays__card,
+  .ms-fit__card {
+    padding: 22px 20px;
+  }
+  .ms-plays dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}

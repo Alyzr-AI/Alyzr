@@ -16,9 +16,9 @@ export function BrandSprite() {
           />
         </symbol>
         <symbol id="wm-z" viewBox="0 0 56 60">
-          <path d="M8 8H48" stroke="#FFB020" strokeWidth="13.5" strokeLinecap="round" fill="none" />
-          <path d="M8 52H48" stroke="#6366F1" strokeWidth="13.5" strokeLinecap="round" fill="none" />
-          <path d="M45 11 11 49" stroke="#fff" strokeWidth="20.5" strokeLinecap="round" fill="none" />
+          <path d="M8 8H44" stroke="#FFB020" strokeWidth="13.5" strokeLinecap="round" fill="none" />
+          <path d="M12 52H48" stroke="#6366F1" strokeWidth="13.5" strokeLinecap="round" fill="none" />
+          <path d="M45 11 11 49" style={{ stroke: "var(--wm-cut, #fff)" }} strokeWidth="20.5" strokeLinecap="round" fill="none" />
           <path d="M45 11 11 49" stroke="currentColor" strokeWidth="13" strokeLinecap="round" fill="none" />
         </symbol>
       </defs>
