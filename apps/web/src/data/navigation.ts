@@ -1,5 +1,7 @@
 export const homeHref = "/#top";
 export const managedServiceHref = "/managed-service";
+/** The five steps on the managed service page. */
+export const howItWorksHref = `${managedServiceHref}#how`;
 
 /** Header links, in order. Section links start with "/" so they also work from other pages. */
 export const navLinks = [

@@ -1,6 +1,7 @@
+import Link from "next/link";
 import { LogoMark } from "@alyzr/ui/brand";
 import { ArrowIcon } from "@/components/icons/arrow-icon";
-import { bookCallHref } from "@/data/navigation";
+import { bookCallHref, howItWorksHref } from "@/data/navigation";
 import { beforeNotes, beforeSheet, calendarRows, inboxRows } from "@/data/hero";
 import { HeroPlatforms } from "./hero-platforms";
 import { HeroStage } from "./hero-stage";
@@ -36,9 +37,9 @@ export function Hero() {
                 Get your free Growth Snapshot
                 <ArrowIcon />
               </a>
-              <a className="btn btn--secondary" href="#pricing">
-                See pricing
-              </a>
+              <Link className="btn btn--secondary" href={howItWorksHref}>
+                See how it works
+              </Link>
             </div>
           </>
         }

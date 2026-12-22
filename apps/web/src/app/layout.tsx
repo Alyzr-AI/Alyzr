@@ -57,7 +57,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${manrope.variable} ${outfit.variable} ${jetbrainsMono.variable}`}>
+    // Turns the smooth scrolling in base.css off while the page changes, so a new page opens at its top.
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${manrope.variable} ${outfit.variable} ${jetbrainsMono.variable}`}
+    >
       <body>
         <BrandSprite />
         {children}
