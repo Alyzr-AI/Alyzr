@@ -1,15 +1,18 @@
 export const homeHref = "/#top";
 export const managedServiceHref = "/managed-service";
+/** The four agents, one section each. */
+export const agentsHref = "/agents";
 /** The five steps on the managed service page. */
 export const howItWorksHref = `${managedServiceHref}#how`;
 
 /** The video showcase on the home page. */
 export const ourWorkHref = "#work";
 
-/** Header links, in order. Section links start with "/" so they also work from other pages. */
+/** Header links, in order. Section links start with "/" so they also work from other pages. The agents link opens a menu. */
 export const navLinks = [
   { href: "/#work", label: "Work" },
   { href: "/#make", label: "What we make" },
+  { href: agentsHref, label: "Agents" },
   { href: managedServiceHref, label: "Managed service" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/#faq", label: "FAQ" },
@@ -31,6 +34,7 @@ export const footerColumns = [
       { href: "/#make", label: "What we make" },
       { href: "/#mascot", label: "Mascot world" },
       { href: "/#founders", label: "Founders" },
+      { href: agentsHref, label: "Agents" },
       { href: managedServiceHref, label: "Managed service" },
     ],
   },

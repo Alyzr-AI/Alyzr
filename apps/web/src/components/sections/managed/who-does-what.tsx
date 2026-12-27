@@ -1,7 +1,8 @@
 import { ClayActor } from "@/components/clay/clay-actor";
-import { agents, agentWork, peopleWork } from "@/data/managed-service";
+import { crew, crewHref } from "@/data/crew";
+import { agentWork, peopleWork } from "@/data/managed-service";
 
-/** Four agents, each a clay character, then what they do next to what the team does. */
+/** Four agents, each a clay character dressed for its work, then what they do next to what the team does. */
 export function WhoDoesWhat() {
   return (
     <section className="ms-sec ms-sec--alt" aria-labelledby="who-h">
@@ -10,10 +11,12 @@ export function WhoDoesWhat() {
           Four agents make it. People check it.
         </h2>
         <ul className="ms-crew">
-          {agents.map((a, i) => (
-            <li key={a.name}>
-              <ClayActor sheet={a.sheet} label={`Make the ${a.name} jump`} wait={i * 5} />
-              <h3>{a.name}</h3>
+          {crew.map((a, i) => (
+            <li key={a.id}>
+              <ClayActor sheet={a.sheet} lazy label={`Make the ${a.name} jump`} wait={i * 5} />
+              <h3>
+                <a href={crewHref(a)}>{a.name}</a>
+              </h3>
               <p>{a.job}</p>
             </li>
           ))}

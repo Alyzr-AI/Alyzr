@@ -91,6 +91,22 @@ async function sheet(cw = 480, who = 0, drop) {
   for (const [i, pose] of POSES.entries()) await draw(3, cw, ch, { rect: MASCOT_RECT, who, drop, ...pose }, out, (i % 4) * cw, Math.floor(i / 4) * ch);
   return out;
 }
+/** The four agents in their work clothes: the same poses and order, in a wider picture. The arms stay up to hold their things. */
+const AGENTS = ["director", "strategy", "video", "social"], AGENT = { cam: [0, 0.16, 7.2, 6], aim: [0, 1.85] };
+const agentPose = (i) => { const { pose = [0, 0, 0, 0], pose2 = [-0.7, -0.7, 0, 0], seed } = POSES[i]; return { seed, t: (i % 4) / 3, pose, pose2: [0.02 + (pose2[0] + 0.7) * 0.45, 0.08 + (pose2[1] + 0.7) * 0.45, pose2[2], pose2[3]] }; };
+async function agentSheet(v, cw = 640, only) {
+  const ch = Math.round((cw * 5) / 6), list = only ?? POSES.map((_, i) => i), across = Math.min(4, list.length);
+  const out = Object.assign(document.createElement("canvas"), { width: cw * across, height: ch * Math.ceil(list.length / across) });
+  for (const [n, i] of list.entries()) await draw(23, cw, ch, { ...AGENT, v, who: v, ...agentPose(i) }, out, (n % across) * cw, Math.floor(n / across) * ch);
+  return out;
+}
+/** One sheet each, and one small strip of all four for the menu. */
+async function renderAgents(note = console.log, names = AGENTS) {
+  for (const n of names) note(await save(await agentSheet(AGENTS.indexOf(n)), `agent-${n}.webp`, 0.88));
+  const cw = 280, strip = Object.assign(document.createElement("canvas"), { width: cw * 4, height: Math.round((cw * 5) / 6) });
+  for (let v = 0; v < 4; v++) strip.getContext("2d").drawImage(await agentSheet(v, cw, [0]), v * cw, 0);
+  note(await save(strip, "agents-menu.webp", 0.88));
+}
 /** The landscape on the front page, and the night world: 30 units wide, so there is air on both sides. Same frame as clay-world.css. */
 const WORLD = { cam: [0, 0.16055, 30, 10], aim: [0, 3.05] };
 async function renderWorld(w = 3000, prefix = "") {
@@ -106,6 +122,7 @@ async function renderAll() {
   note(await save(await draw(4, 480, 260, { rect: [0.41, 0.43, 0.18, 0.234] }), "cloud.webp"));
   note(await save(await sheet(), "mascot.webp", 0.88));
   await renderSets(note);
+  await renderAgents(note);
   await renderFooter(note);
   await renderNav(note);
   await renderButtons(note);
@@ -216,6 +233,7 @@ const jobs = new URLSearchParams(location.search), names = (k) => jobs.get(k)?.s
   for (const n of names("sets") ?? []) await fetch("/note", { method: "POST", body: await save(await drawSet(n), `set-${n}.webp`, 0.86) });
   if (names("nav")) { const lines = []; await renderNav((t) => lines.push(t)); await fetch("/note", { method: "POST", body: lines.join(" · ") + " · nav done" }); }
   if (names("buttons")) { const lines = []; await renderButtons((t) => lines.push(t)); await fetch("/note", { method: "POST", body: lines.join(" · ") }); }
+  if (names("agents")) { const lines = []; await renderAgents((t) => lines.push(t), names("agents")[0] === "all" ? undefined : names("agents")); await fetch("/note", { method: "POST", body: lines.join(" · ") + " · agents done" }); }
   if (names("world")) await renderWorld(+names("world")[0], names("world")[1]);
 })().catch((e) => { document.title = String(e.stack || e); fetch("/note", { method: "POST", body: document.title }); });
 </script>
