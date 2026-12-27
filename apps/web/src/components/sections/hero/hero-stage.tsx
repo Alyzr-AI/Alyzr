@@ -172,14 +172,14 @@ export function HeroStage({ intro, left, center, right, landing, before }: Props
               <div className="hs__col">
                 <p className="hs__cap">
                   <b>Before</b>
-                  <span>A lead list in one tab, post ideas in another, and every reel made by hand.</span>
+                  <span>A video tracker in one tab, post ideas in another, and every edit chased by hand.</span>
                 </p>
                 {before}
               </div>
               <div className="hs__col">
                 <p className="hs__cap">
                   <b className="hs__after">After</b>
-                  <span>Two agents run your content and your leads. You approve the week in about 30 minutes.</span>
+                  <span>Four agents plan, build and schedule your content. Our team reviews it, and you approve.</span>
                 </p>
                 <div className="hs__slot" ref={slot} />
               </div>

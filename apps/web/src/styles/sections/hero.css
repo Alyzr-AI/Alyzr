@@ -142,7 +142,7 @@
   position: relative;
 }
 
-.pane--leads {
+.pane--posts {
   grid-column: 1/-1;
 }
 
@@ -330,7 +330,7 @@
   color: var(--amber-ink);
 }
 
-.leadrows {
+.postrows {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -339,7 +339,7 @@
   gap: 6px;
 }
 
-.leadrow {
+.postrow {
   display: grid;
   grid-template-columns: 30px 1.2fr 1.3fr auto;
   gap: 12px;
@@ -351,21 +351,21 @@
   animation: rowin .6s var(--ease);
 }
 
-.leadrow b {
+.postrow b {
   display: block;
   font-size: 13px;
   font-weight: 600;
   line-height: 1.25;
 }
 
-.leadrow small {
+.postrow small {
   display: block;
   font-size: 11px;
   color: var(--dim);
   line-height: 1.3;
 }
 
-.leadrow .sig {
+.postrow .sig {
   font-size: 12px;
   color: var(--muted);
   white-space: nowrap;
@@ -401,10 +401,10 @@
   .pane--reel {
     display: none;
   }
-  .leadrow {
+  .postrow {
     grid-template-columns: 30px 1fr auto;
   }
-  .leadrow .sig {
+  .postrow .sig {
     display: none;
   }
   .app__path {
@@ -802,7 +802,7 @@
   }
 }
 
-/* Headline: two lines on desktop ("We build your audience" / "and find your buyers."); free wrapping on phones. */
+/* Headline: two lines on desktop, one per idea; free wrapping on phones. */
 @media (min-width: 640px) {
   .hero h1 .hero__line {
     display: block;
@@ -829,6 +829,16 @@
   display: block;
   width: 24px;
   height: 24px;
+}
+
+/* The four-part promise under the sub-headline. */
+.hero__how {
+  margin-top: -14px;
+  text-wrap: balance;
+  margin-bottom: 26px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -.01em;
 }
 
 /* Sub-headline: two balanced lines on desktop. */

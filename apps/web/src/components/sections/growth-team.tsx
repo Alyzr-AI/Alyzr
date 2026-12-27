@@ -8,34 +8,34 @@ export function GrowthTeam() {
     <section className="section section--alt" id="team" aria-labelledby="team-h">
       <div className="wrap">
         <div className="team__head">
-          <h2 id="team-h">All the output of a growth team, without hiring one.</h2>
+          <h2 id="team-h">All the output of a creative team, without hiring one.</h2>
           <p className="sub">
-            Research, scripting, editing and outreach are done by two agents and checked by our team. You get what a
-            full growth team delivers, minus the salaries.
+            Research, scripts, video and social posts are done by four agents and reviewed by our team. You brief them
+            like a team and approve the result.
           </p>
         </div>
         <div className="team__grid">
           <Spotlight as="article" className="panel card team__card">
             <h3>Ask in plain words</h3>
             <p>
-              A reel for your launch, a new kind of buyer to go after, a lead list before a sales call. Send one message
-              and it gets done. No briefs, no tickets.
+              An ad for a new feature, a claymation short, a clip from your podcast. Send a short brief the way you would
+              message a colleague.
             </p>
             <div className="chat" aria-hidden="true">
               <div className="chat__row">
                 <span className="avatar">YOU</span>
                 <p className="bubble">
-                  Can we make a reel about our new pricing, in the style that is working for fintech this week?
+                  Can we make a claymation short about our new pricing, with our mascot in it?
                 </p>
               </div>
               <div className="chat__row chat__row--bot">
                 <LogoMark />
                 <p className="bubble bubble--bot">
-                  Done. Script and cut are ready, built on this week’s top fintech hook.
+                  Done. The first cut is ready, and our team has reviewed it.
                 </p>
               </div>
               <div className="chat__task">
-                <b>Reel 12</b>
+                <b>Claymation short</b>
                 <span className="mono dim">0:21 · pricing launch</span>
                 <span className="chip">Waiting for you</span>
                 <span className="approve">Approve</span>
@@ -43,10 +43,10 @@ export function GrowthTeam() {
             </div>
           </Spotlight>
           <Spotlight as="article" className="panel card team__card">
-            <h3>Sharper every week</h3>
+            <h3>Sharper every month</h3>
             <p>
-              Alyzr tracks which reels bring leads and which leads reply, then changes what it makes next, even when you
-              don’t ask.
+              On Growth and Scale, the Strategy Agent researches competitors and trends, reports back every month and adjusts
+              the next plan.
             </p>
             <ul className="learns" aria-hidden="true">
               {learnings.map((l, i) => (
@@ -61,7 +61,7 @@ export function GrowthTeam() {
             </ul>
           </Spotlight>
         </div>
-        <p className="team__foot">Every request and every improvement is part of your monthly plan.</p>
+        <p className="team__foot">Scripts, videos, posts and revisions are all part of your monthly plan.</p>
       </div>
     </section>
   );

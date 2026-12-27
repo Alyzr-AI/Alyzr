@@ -1,0 +1,32 @@
+/* Small clay scenes (one picture sheet each) and the big centred section headings. */
+
+.clay-set {
+  aspect-ratio: 5/4;
+  background: 0 0/var(--sheet) no-repeat;
+}
+
+.big-h {
+  font-size: clamp(36px, 3.82vw + 10px, 76px);
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: 1.04;
+  text-align: center;
+  text-wrap: balance;
+  margin-bottom: clamp(32px, 4vw, 64px);
+}
+
+/* A character sheet shown one pose at a time. Its feet are 18.4% above the bottom of the box. */
+.clay-actor {
+  position: relative;
+  aspect-ratio: 6/5;
+  background: 0 0/400% 300% no-repeat;
+}
+
+/* Placed by its feet, at --x and --y of the scene it stands in. */
+.clay-actor--on-scene {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  transform: translate(-50%, -81.6%);
+}

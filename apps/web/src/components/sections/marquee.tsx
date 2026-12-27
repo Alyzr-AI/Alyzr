@@ -16,7 +16,7 @@ export function Marquee() {
     ));
 
   return (
-    <section className={paused ? "strip is-paused" : "strip"} aria-label="Formats and niches Alyzr makes content for">
+    <section className={paused ? "strip is-paused" : "strip"} aria-label="Formats Alyzr makes">
       <div className="marquee" id="marquee">
         <div className="marquee__track">
           {items(0)}

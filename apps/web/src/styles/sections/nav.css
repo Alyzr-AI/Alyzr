@@ -1,4 +1,4 @@
-/* Header: floating glass bar, sliding link pill, call button and mobile sheet. */
+/* Header: floating clay bar, sliding link pill, call button and mobile sheet. */
 
 .nav {
   position: fixed;
@@ -169,38 +169,20 @@
   pointer-events: auto;
   margin-top: 12px;
   height: calc(var(--nav) - 16px);
-  max-width: 1240px;
+  max-width: 1360px;
   padding: 0 8px 0 20px;
   border-radius: 999px;
-  border: 1px solid transparent;
-  transition: max-width .5s var(--ease), background-color .4s, border-color .4s, box-shadow .4s, margin .4s var(--ease);
+  transition: max-width .5s var(--ease), margin .4s var(--ease);
 }
 
 .nav.is-scrolled .nav__bar {
-  max-width: 1120px;
-  background: rgba(255, 255, 255, .88);
-  border-color: var(--line-2);
-  -webkit-backdrop-filter: blur(16px) saturate(1.6);
-  backdrop-filter: blur(16px) saturate(1.6);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 12px 32px -16px rgba(20, 20, 26, .25);
+  max-width: 1240px;
 }
 
 .nav__links {
   gap: 2px;
   padding: 4px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, .6);
-  border: 1px solid var(--line);
-  box-shadow: inset 0 1px 2px rgba(20, 20, 26, .04);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  transition: background-color .4s, border-color .4s;
-}
-
-.nav.is-scrolled .nav__links {
-  background: transparent;
-  border-color: transparent;
-  box-shadow: none;
 }
 
 .nav__links a {
@@ -228,92 +210,9 @@
   left: 0;
   height: calc(100% - 8px);
   width: 0;
-  border-radius: 999px;
-  background: #fff;
   opacity: 0;
-  box-shadow: 0 1px 2px rgba(20, 20, 26, .08), 0 0 0 1px var(--line);
   transition: transform .45s var(--ease), width .45s var(--ease), opacity .25s;
   pointer-events: none;
-}
-
-.nav__pill::after {
-  content: "";
-  position: absolute;
-  left: 30%;
-  right: 30%;
-  bottom: 3px;
-  height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--amber), var(--indigo));
-}
-
-.nav.is-scrolled .nav__pill {
-  background: var(--bg-2);
-  box-shadow: none;
-}
-
-.nav__cta2 {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  height: 44px;
-  padding: 0 6px 0 16px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: #fff;
-  font-size: 14.5px;
-  font-weight: 600;
-  box-shadow: 0 8px 20px -10px rgba(20, 20, 26, .6), inset 0 1px 0 rgba(255, 255, 255, .12);
-  transition: transform .25s var(--ease), box-shadow .25s;
-}
-
-.nav__cta2:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 12px 26px -10px rgba(99, 102, 241, .55), inset 0 1px 0 rgba(255, 255, 255, .12);
-}
-
-.nav__live {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--amber);
-  box-shadow: 0 0 0 0 rgba(255, 176, 32, .6);
-  animation: livedot 2s infinite;
-}
-
-.nav__arrow {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--amber);
-  transition: background-color .3s, transform .35s var(--ease);
-}
-
-.nav__arrow svg {
-  width: 12px;
-  height: 12px;
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: stroke .3s;
-}
-
-.nav__cta2:hover .nav__arrow {
-  background: var(--indigo);
-  transform: rotate(-45deg);
-}
-
-.nav__cta2:hover .nav__arrow svg {
-  stroke: #fff;
-}
-
-.nav__toggle {
-  border-radius: 50%;
-  background: #fff;
 }
 
 @media (max-width: 1139px) {
@@ -327,10 +226,6 @@
     margin: 8px 10px 0;
     padding: 0 6px 0 14px;
     height: calc(var(--nav) - 8px);
-    background: rgba(255, 255, 255, .8);
-    border-color: var(--line-2);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
   }
   .nav.is-scrolled .nav__bar {
     margin: 8px 10px 0;
@@ -358,9 +253,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav__live {
-    animation: none;
-  }
   .nav__pill,
   .nav__bar {
     transition: none;
@@ -376,14 +268,233 @@
   }
 }
 
-@keyframes livedot {
+/*
+  Clay pieces, drawn by tools/clay (PEBBLES in render.html). Their round ends keep their shape and only the middle stretches.
+*/
+.nav__bar {
+  isolation: isolate;
+  height: 60px;
+  margin-top: 10px;
+  padding: 0 7px 0 18px;
+}
+
+.nav__bar::before,
+.nav__pill,
+.nav__cta2::before {
+  border: 0 solid transparent;
+  border-width: 0 calc(var(--h) / 2);
+  border-image: var(--clay) 0 var(--end) fill / 0 calc(var(--h) / 2) stretch;
+}
+
+.nav__bar::before {
+  --h: 60px;
+  --clay: url("/assets/clay/nav-bar.webp");
+  --end: 75;
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  filter: drop-shadow(0 10px 14px rgba(90, 50, 10, .2));
+}
+
+.nav__logo {
+  flex: none;
+}
+
+/* A sheet of 12 pictures, 4 across. */
+.clay-logo {
+  display: block;
+  width: 142px;
+  aspect-ratio: 480/172;
+  margin: -4px 0 0 -8px;
+  background: url("/assets/clay/nav-logo.webp") 0 0/400% 300% no-repeat;
+}
+
+.nav__links a {
+  color: #45414f;
+}
+
+.nav__pill {
+  --h: 40px;
+  --clay: url("/assets/clay/nav-pill.webp");
+  --end: 50;
+  top: 50%;
+  height: var(--h);
+  margin-top: calc(var(--h) / -2);
+}
+
+.nav__cta2 {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  height: 46px;
+  padding: 0 6px 0 64px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nav__cta2::before {
+  --h: 46px;
+  --clay: url("/assets/clay/nav-button.webp");
+  --end: 57;
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  filter: drop-shadow(0 4px 5px rgba(120, 66, 0, .3));
+}
+
+.nav__cta2 .nav__friend {
+  position: absolute;
+  left: -8px;
+  bottom: -7px;
+  width: 84px;
+}
+
+.nav__arrow {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  background: url("/assets/clay/nav-ball.webp") center/100% no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(60, 30, 0, .3));
+}
+
+.nav__arrow svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav__toggle {
+  width: 46px;
+  height: 46px;
+  border: 0;
+  background: url("/assets/clay/nav-toggle.webp") center/100% no-repeat;
+}
+
+.nav__toggle span {
+  left: 14px;
+  right: 14px;
+  height: 2px;
+  border-radius: 2px;
+}
+
+.nav__toggle span:first-child {
+  top: 18px;
+}
+
+.nav__toggle span:last-child {
+  bottom: 18px;
+}
+
+.nav__toggle[aria-expanded="true"] span:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.nav__toggle[aria-expanded="true"] span:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+@media (max-width: 639px) {
+  .nav__bar {
+    height: 56px;
+    padding: 0 5px 0 12px;
+  }
+
+  .nav__bar::before {
+    --h: 56px;
+    --clay: url("/assets/clay/nav-bar-small.webp");
+    --end: 67;
+  }
+
+  .clay-logo {
+    width: 128px;
+  }
+}
+
+/* The bar drops in and buttons give a little when pressed, a few held poses at a time like the rest of the clay. */
+@media (prefers-reduced-motion: no-preference) {
+  .nav__bar {
+    animation: nav-land .75s step-end both;
+  }
+
+  .nav__cta2:hover::before,
+  .nav__toggle:hover {
+    animation: nav-press .5s step-end;
+  }
+
+  .nav__cta2:hover .nav__arrow {
+    animation: nav-nudge .5s step-end;
+  }
+}
+
+@keyframes nav-land {
   0% {
-    box-shadow: 0 0 0 0 rgba(255, 176, 32, .55);
+    transform: translateY(-90px);
   }
-  70% {
-    box-shadow: 0 0 0 7px rgba(255, 176, 32, 0);
+
+  17% {
+    transform: translateY(-46px) scale(.98, 1.08);
   }
+
+  34% {
+    transform: translateY(6px) scale(1.015, .84);
+  }
+
+  51% {
+    transform: translateY(-5px) scale(.995, 1.06);
+  }
+
+  68% {
+    transform: translateY(2px) scale(1.005, .95);
+  }
+
+  85%,
   100% {
-    box-shadow: 0 0 0 0 rgba(255, 176, 32, 0);
+    transform: none;
+  }
+}
+
+@keyframes nav-press {
+  0% {
+    transform: scale(1.03, .9);
+  }
+
+  33% {
+    transform: scale(.98, 1.07);
+  }
+
+  66% {
+    transform: scale(1.01, .97);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes nav-nudge {
+  0% {
+    transform: translateX(3px);
+  }
+
+  33% {
+    transform: translateX(-1px);
+  }
+
+  66% {
+    transform: translateX(1px);
+  }
+
+  100% {
+    transform: none;
   }
 }

@@ -1,4 +1,4 @@
-/* Product mock pieces used by more than one section (lead text, inbox list, reel art, steps). */
+/* Product mock pieces used by more than one section (lead text, inbox list, reel art). */
 
 .nav__logo {
   display: inline-flex;
@@ -22,33 +22,6 @@
   inset: -20%;
   background: radial-gradient(circle at 30% 30%, rgba(255, 176, 32, .95), transparent 40%), radial-gradient(circle at 75% 70%, rgba(99, 102, 241, .95), transparent 45%), #18121f;
   animation: drift 6s ease-in-out infinite alternate;
-}
-
-.steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0;
-}
-
-.steps li {
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  gap: 12px;
-  padding: 16px 0;
-  border-top: 1px solid var(--line);
-}
-
-.steps li:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.steps p {
-  color: var(--muted);
-  margin-top: 4px;
-  font-size: 16px;
-  line-height: 1.55;
 }
 
 .inbox {

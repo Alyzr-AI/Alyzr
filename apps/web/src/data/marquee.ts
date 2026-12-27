@@ -1,11 +1,11 @@
-/** Formats in the moving row under the hero. Squares alternate amber / indigo. */
+/** Formats in the moving row under the hero. Squares alternate amber / indigo, so keep an even number. */
 export const marqueeItems = [
-  "Founder stories",
-  "Product demos",
-  "Contrarian takes",
-  "Build in public",
-  "Customer teardowns",
-  "Hiring posts",
-  "Launch day",
-  "Behind the numbers",
+  "Founder launch videos",
+  "Ad videos",
+  "Claymation shorts",
+  "Motion graphics reels",
+  "Website launch videos",
+  "Explainers",
+  "Podcast clips",
+  "Social posts",
 ];

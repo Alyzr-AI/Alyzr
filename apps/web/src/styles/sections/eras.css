@@ -1,0 +1,357 @@
+/* Ads from the 1980s to 2027: a ruler of years, a big year and one ad per era. */
+
+.eras {
+  --era-bg: #f7ecd6;
+  --era-ink: var(--ink);
+  --era-soft: rgba(20, 20, 26, .62);
+  background: var(--era-bg);
+  color: var(--era-ink);
+  transition: background-color .7s var(--ease), color .5s;
+}
+
+.eras h2 {
+  font-size: clamp(30px, 2.4vw + 10px, 50px);
+  font-weight: 600;
+  letter-spacing: -.04em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.eras h2 span {
+  opacity: .5;
+}
+
+.eras__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.eras__year {
+  font-size: clamp(76px, 22vw, 116px);
+  line-height: .95;
+  letter-spacing: -.05em;
+  font-weight: 700;
+}
+
+/* The year is set the way its own decade would have set it. */
+.eras__item--1980s .eras__year {
+  font-family: var(--font-abril), "Abril Fatface", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -.03em;
+}
+
+.eras__item--1990s .eras__year {
+  font-family: var(--font-anton), Anton, Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: -.01em;
+  color: #f0471a;
+}
+
+.eras__item--2000s .eras__year {
+  font-family: Verdana, Tahoma, "DejaVu Sans", sans-serif;
+  letter-spacing: -.08em;
+  color: #1d57c9;
+}
+
+.eras__item--2010s .eras__year {
+  font-weight: 300;
+  letter-spacing: -.07em;
+}
+
+.eras__item--2020s .eras__year {
+  font-weight: 800;
+  color: var(--indigo-2);
+}
+
+.eras__item--2026 .eras__year {
+  font-weight: 800;
+}
+
+.eras__item--2027 .eras__year {
+  font-weight: 800;
+  color: #c77700;
+}
+
+.eras__item h3 {
+  margin-top: 18px;
+  font-size: clamp(25px, 1.3vw + 14px, 38px);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.12;
+}
+
+.eras__text {
+  margin-top: 12px;
+  max-width: 27em;
+  font-size: clamp(17px, .3vw + 14px, 20px);
+  line-height: 1.5;
+  color: var(--era-soft);
+  text-wrap: pretty;
+}
+
+.eras__worked {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.eras__worked span {
+  padding: 5px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  background: color-mix(in srgb, currentColor 11%, transparent);
+}
+
+.eras__art {
+  aspect-ratio: 4/5;
+  border-radius: 26px;
+  overflow: hidden;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.eras__art img,
+.eras__art .clay-film {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* At the top, clear of the words in the ads. */
+.eras__art .clay-film__pause {
+  top: 14px;
+  bottom: auto;
+}
+
+.eras__note {
+  font-size: 14px;
+  color: var(--era-soft);
+}
+
+.eras__ruler {
+  display: none;
+}
+
+/* Pinned: the year on the left changes while the ads slide past on the right. */
+@media (min-width: 1024px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .eras[data-era="1990s"] {
+    --era-bg: #ffe9a3;
+  }
+
+  .eras[data-era="2000s"] {
+    --era-bg: #dcebfc;
+  }
+
+  .eras[data-era="2010s"] {
+    --era-bg: #f6eee9;
+  }
+
+  .eras[data-era="2020s"] {
+    --era-bg: #e3e2fd;
+  }
+
+  .eras[data-era="2026"] {
+    --era-bg: #e6e6ea;
+  }
+
+  .eras[data-era="2027"] {
+    --era-bg: #17153c;
+    --era-ink: #fff;
+    --era-soft: rgba(255, 255, 255, .78);
+  }
+
+  .eras__item--2027 .eras__year {
+    color: var(--amber);
+  }
+
+  .eras__track {
+    --at: 0;
+    height: calc(660vh / var(--z));
+  }
+
+  .eras__pin {
+    position: sticky;
+    top: 0;
+    height: calc(100vh / var(--z));
+    overflow: hidden;
+  }
+
+  .eras__frame {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding-top: calc(var(--nav) + clamp(10px, 2.6vh, 34px));
+    padding-bottom: clamp(16px, 3vh, 36px);
+    position: relative;
+  }
+
+  .eras__ruler {
+    display: block;
+    margin-top: clamp(14px, 2.6vh, 30px);
+  }
+
+  .eras__labels {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+  }
+
+  .eras__labels button {
+    justify-self: center;
+    padding: 6px 14px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: 600 17px/1.4 var(--font);
+    opacity: .62;
+    cursor: pointer;
+    transition: opacity .3s;
+  }
+
+  .eras__labels button:hover,
+  .eras__labels button[aria-current] {
+    opacity: 1;
+  }
+
+  .eras__ticks {
+    /* The middle of the current label, from 0 to 1 across the ruler. */
+    --p: calc((var(--at) + .5) / 7);
+    position: relative;
+    height: 34px;
+  }
+
+  .eras__ticks i {
+    --gap: calc(var(--k) - var(--p));
+    --near: max(0, 1 - max(var(--gap), -1 * var(--gap)) * 22);
+    position: absolute;
+    left: calc(var(--k) * 100%);
+    bottom: 8px;
+    width: 1.5px;
+    height: 13px;
+    margin-left: -.75px;
+    background: currentColor;
+    opacity: calc(.24 + var(--near) * .5);
+    transform: scaleY(calc(1 + var(--near) * .9));
+    transform-origin: 50% 50%;
+  }
+
+  .eras__ticks b {
+    position: absolute;
+    left: calc(var(--p) * 100%);
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    margin-left: -2px;
+    border-radius: 4px;
+    background: var(--amber);
+    box-shadow: 0 0 0 1.5px var(--era-ink);
+  }
+
+  .eras__list {
+    flex: 1;
+    min-height: 0;
+    margin-top: clamp(12px, 2.4vh, 28px);
+    position: relative;
+    container-type: size;
+  }
+
+  .eras__item {
+    --d: calc(var(--i) - var(--at));
+    --later: clamp(0, var(--d), 1);
+    --h: min(100cqh, 640px);
+    --w: calc(var(--h) * .8);
+    --small: .62;
+  }
+
+  .eras__copy {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 44%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(26px);
+    transition: opacity .2s, transform .5s var(--ease), visibility 0s .2s;
+  }
+
+  .is-active .eras__copy {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity .45s .08s, transform .6s .08s var(--ease), visibility 0s;
+  }
+
+  .eras__year {
+    font-size: min(13.5cqw, 34cqh, 190px);
+  }
+
+  .eras__art {
+    position: absolute;
+    left: 47%;
+    bottom: 0;
+    height: var(--h);
+    width: var(--w);
+    transform-origin: 0 100%;
+    /* The ad of the moment is large. The next ones wait beside it, smaller; the last one leaves to the left. */
+    transform: translateX(calc(min(var(--d), 1) * (var(--w) + 28px) + max(var(--d) - 1, 0) * (var(--w) * var(--small) + 28px))) scale(calc(1 - (1 - var(--small)) * var(--later))) rotate(calc(min(var(--d), 0) * 5deg));
+    opacity: calc(1 + min(var(--d) * 1.6, 0) - var(--later) * .42);
+    box-shadow: 0 40px 60px -40px rgba(20, 20, 26, .5);
+    will-change: transform;
+  }
+
+  /* The last one is a film, so it takes the whole side. */
+  .eras__item--2027 .eras__art {
+    width: min(var(--h) * 1.2, 53cqw);
+  }
+
+  .eras__note {
+    position: absolute;
+    left: var(--gut);
+    bottom: clamp(16px, 3vh, 36px);
+  }
+}
+
+/* Everywhere else: a row to swipe through. */
+@media (max-width: 1023px), (max-height: 559px), (prefers-reduced-motion: reduce) {
+  .eras {
+    padding: var(--padt) 0 var(--padb);
+  }
+
+  .eras__list {
+    /* Keeps screen reader text inside the row, so the page never gets wider. */
+    position: relative;
+    margin: 32px calc(var(--gut) * -1) 0;
+    padding: 0 var(--gut) 10px;
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--gut);
+    scrollbar-width: none;
+  }
+
+  .eras__item {
+    flex: 0 0 min(82vw, 400px);
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 22px;
+  }
+
+  .eras__year {
+    font-size: 72px;
+  }
+
+  .eras__note {
+    margin-top: 22px;
+  }
+}

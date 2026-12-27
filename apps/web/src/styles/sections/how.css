@@ -1,0 +1,73 @@
+/* How it works: three clay scenes with a line of text each. */
+
+.how__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  text-align: center;
+}
+
+.how__steps .clay-film {
+  margin-bottom: 24px;
+  border-radius: 28px;
+}
+
+.how__steps h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: clamp(22px, 1vw + 12px, 28px);
+  letter-spacing: -.03em;
+}
+
+.how__steps h3 span {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  letter-spacing: 0;
+  background: var(--amber);
+}
+
+.how__steps li:nth-child(2) h3 span {
+  background: var(--ink);
+  color: #fff;
+}
+
+.how__steps li:nth-child(3) h3 span {
+  background: var(--indigo-2);
+  color: #fff;
+}
+
+.how__steps p {
+  margin: 10px auto 0;
+  max-width: 21em;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.how__more {
+  margin-top: 44px;
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 767px) {
+  .how__steps {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .how__steps .clay-film {
+    margin-bottom: 18px;
+  }
+}

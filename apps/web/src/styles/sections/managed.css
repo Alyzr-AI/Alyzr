@@ -1,30 +1,62 @@
 /* Managed service page: hero with the example week, steps, who does what, plays and plan match. */
 
 .ms-hero {
-  padding: calc(var(--nav) + clamp(56px, 10vh, 112px)) 0 var(--padb);
+  padding: calc(var(--nav) + clamp(36px, 7vh, 88px)) 0 var(--padb);
   text-align: center;
-  background: radial-gradient(900px 480px at 50% 0%, rgba(99, 102, 241, .12), transparent 70%);
+  background: linear-gradient(var(--bg) 8%, color-mix(in srgb, var(--amber) 18%, var(--bg)) 55%, var(--bg));
 }
 
 .ms-hero h1 {
-  font-size: clamp(40px, 4.4vw + 8px, 72px);
-  font-weight: 500;
+  font-size: clamp(42px, 5vw + 8px, 92px);
+  font-weight: 600;
   line-height: 1.05;
   letter-spacing: -.045em;
   text-wrap: balance;
 }
 
+/* Each sentence stays on one line. */
+.ms-hero h1 span {
+  display: inline-block;
+}
+
 .ms-hero__sub {
+  text-wrap: balance;
   max-width: 58ch;
   margin: 20px auto 28px;
   font-size: 17px;
   line-height: 1.55;
-  color: var(--muted);
-  text-wrap: pretty;
+  color: #4b4a55;
 }
 
 .ms-hero__btns {
   justify-content: center;
+}
+
+/* ---------- the studio line ---------- */
+
+.ms-line {
+  --w: clamp(900px, 100vw / var(--z), 2500px);
+  overflow: hidden;
+  margin-top: clamp(8px, 3vh, 40px);
+  padding-top: calc(var(--w) * .028);
+}
+
+/* Same frame as SETS.line in tools/clay/render.html. */
+.ms-line__scene {
+  --size: 20%;
+  position: relative;
+  width: var(--w);
+  left: 50%;
+  margin-left: calc(var(--w) / -2);
+}
+
+.ms-line .clay-set {
+  position: relative;
+  aspect-ratio: 30/8.4;
+}
+
+.ms-line__boss {
+  --size: 13.6%;
 }
 
 /* ---------- example week ---------- */
@@ -34,12 +66,12 @@
   --t: 9;
   --fade: 1;
   position: relative;
-  margin: clamp(40px, 7vh, 72px) 0 0;
+  margin: clamp(88px, 9vw, 128px) 0 0;
   padding: 0 20px 18px;
   text-align: left;
   background: var(--surface);
   border: 1px solid var(--line-2);
-  border-radius: var(--r-lg);
+  border-radius: 32px;
   box-shadow: 0 30px 80px -50px rgba(20, 20, 26, .4);
 }
 
@@ -87,6 +119,40 @@
   background: inherit;
 }
 
+/* Hops along the top edge, above the playhead. */
+.week__rider {
+  position: absolute;
+  left: calc(20px + var(--label) + (100% - 40px - var(--label)) * min(var(--t), 5) / 5);
+  bottom: 100%;
+  width: 132px;
+  aspect-ratio: 6/5;
+  margin: 0 0 -29px -66px;
+  background: url("/assets/clay/perch-block.webp") 66.6667% 50%/400% 300% no-repeat;
+  pointer-events: none;
+}
+
+.week__name i {
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  background: var(--amber) url("/assets/clay/perch-party.webp") 0 0/400% 300%;
+  /* Zooms in on the face. */
+  background-size: 440px 275px;
+  background-position: -33px -24px;
+}
+
+.week__lane--people .week__name i {
+  background-color: color-mix(in srgb, var(--indigo) 30%, var(--bg));
+  background-image: url("/assets/clay/perch-block.webp");
+}
+
+.week__lane--agents .week__name i {
+  background-color: color-mix(in srgb, var(--amber) 28%, var(--bg));
+  background-image: url("/assets/clay/perch-headphones.webp");
+}
+
 .week__lane {
   display: grid;
   grid-template-columns: var(--label) minmax(0, 1fr);
@@ -94,7 +160,7 @@
 }
 
 .week__name {
-  padding-top: 24px;
+  padding: 14px 0;
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -.01em;
@@ -105,6 +171,7 @@
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 8px 0;
+  align-content: center;
   margin: 0;
   padding: 12px 0;
   list-style: none;
@@ -123,9 +190,9 @@
 
 .week__item {
   height: 100%;
-  min-height: 44px;
-  padding: 11px 38px 11px 12px;
-  border-radius: var(--r-sm);
+  min-height: 56px;
+  padding: 17px 40px 17px 16px;
+  border-radius: 16px;
   box-shadow: inset 0 0 0 1px var(--line-2);
   background: var(--surface);
   color: var(--muted);
@@ -141,7 +208,8 @@
   background: var(--bar);
   color: var(--on-bar);
   opacity: var(--fade);
-  clip-path: inset(0 calc((1 - var(--fill)) * 100%) 0 0 round var(--r-sm));
+  clip-path: inset(0 calc((1 - var(--fill)) * 100%) 0 0 round 16px);
+  background-image: linear-gradient(rgba(255, 255, 255, .16), transparent 45%, rgba(20, 20, 26, .07));
 }
 
 .week__item small {
@@ -150,8 +218,8 @@
 
 .week__tick {
   position: absolute;
-  right: 11px;
-  top: 14px;
+  right: 14px;
+  top: 20px;
   width: 16px;
   height: 16px;
   fill: none;
@@ -221,111 +289,190 @@
 
 .ms-how {
   display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: 40px 64px;
+  grid-template-columns: 7fr 6fr;
+  gap: 40px clamp(40px, 6vw, 96px);
   align-items: start;
 }
 
-.ms-how__head {
+.ms-how__stage {
   position: sticky;
-  top: calc(var(--nav) + 48px);
+  top: calc(50vh / var(--z) - min(32vh / var(--z), 280px) + var(--nav) / 2);
+  height: min(64vh / var(--z), 560px);
+  display: grid;
+  place-items: center;
+  border-radius: 40px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--amber) 26%, var(--bg));
+  transition: background-color .5s var(--ease);
 }
 
-.ms-how__head h2 {
-  font-size: var(--t-h2);
-  text-wrap: balance;
+.ms-how__stage--1,
+.ms-how__stage--4 {
+  background: var(--amber);
+}
+
+.ms-how__stage--2 {
+  background: var(--indigo-2);
+}
+
+.ms-how__stage--3 {
+  background: color-mix(in srgb, var(--indigo) 22%, var(--bg));
+}
+
+.ms-how__stage .clay-film {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  background: none;
+  animation: vtypes-cut .45s var(--ease);
 }
 
 .ms-how__list {
-  position: relative;
   display: grid;
-  gap: 44px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.ms-how__list::before,
-.ms-how__list::after {
-  content: "";
-  position: absolute;
-  left: 19px;
-  top: 20px;
-  bottom: 0;
-  width: 2px;
-  background: var(--line-2);
-}
-
-.ms-how__list::after {
-  background: linear-gradient(var(--amber), var(--indigo));
-  transform-origin: 0 0;
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .ms-how__list {
-      view-timeline: --steps block;
-    }
-    .ms-how__list::after {
-      animation: steps-fill linear both;
-      animation-timeline: --steps;
-      animation-range: entry 60% exit 10%;
-    }
-  }
-}
-
-@keyframes steps-fill {
-  from {
-    transform: scaleY(0);
-  }
-}
-
 .ms-how__list li {
-  position: relative;
-  z-index: 1;
-  padding-left: 64px;
+  min-height: min(64vh / var(--z), 560px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: .36;
+  transition: opacity .35s;
 }
 
-/* Ends the line at the last step. */
-.ms-how__list li:last-child::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 40px;
-  background: var(--bg);
+.ms-how__list li.is-active {
+  opacity: 1;
+}
+
+.ms-how__list .clay-film {
+  display: none;
 }
 
 .ms-how__n {
-  position: absolute;
-  left: 0;
-  top: -6px;
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--line-2);
-  border-radius: 12px;
-  background: var(--surface);
-  font-size: 15px;
-  font-weight: 600;
+  margin-bottom: 18px;
+  border-radius: 16px;
+  background: var(--amber);
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.ms-how__list li:nth-child(even) .ms-how__n {
+  background: var(--indigo-2);
+  color: #fff;
 }
 
 .ms-how__list h3 {
-  font-size: 21px;
-  letter-spacing: -.02em;
+  font-size: clamp(28px, 2vw + 10px, 44px);
+  font-weight: 600;
+  letter-spacing: -.04em;
+  line-height: 1.08;
 }
 
 .ms-how__list p {
-  max-width: 56ch;
-  margin-top: 8px;
-  font-size: 16px;
-  line-height: 1.6;
+  max-width: 44ch;
+  margin-top: 14px;
+  font-size: 18px;
+  line-height: 1.55;
   color: var(--muted);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .ms-how__stage .clay-film {
+    animation: none;
+  }
+}
+
+/* Phones: each step brings its own scene. */
+@media (max-width: 899px) {
+  .ms-how {
+    grid-template-columns: 1fr;
+  }
+
+  .ms-how__stage {
+    display: none;
+  }
+
+  .ms-how__list {
+    gap: 48px;
+  }
+
+  .ms-how__list li {
+    min-height: 0;
+    opacity: 1;
+  }
+
+  .ms-how__list .clay-film {
+    display: block;
+    width: 100%;
+    margin: 0 0 22px;
+    border-radius: 28px;
+  }
+}
+
 /* ---------- who does what ---------- */
+
+.ms-crew {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.ms-crew li {
+  padding: 8px 12px 26px;
+  border-radius: 32px;
+  background: color-mix(in srgb, var(--indigo) 22%, var(--bg));
+}
+
+.ms-crew li:nth-child(2) {
+  background: color-mix(in srgb, var(--amber) 28%, var(--bg));
+}
+
+.ms-crew li:nth-child(3) {
+  background: var(--indigo-2);
+  color: #fff;
+}
+
+.ms-crew li:nth-child(4) {
+  background: var(--amber);
+}
+
+.ms-crew .clay-actor {
+  width: 108%;
+  margin: 0 -4%;
+}
+
+.ms-crew h3 {
+  font-size: clamp(18px, .8vw + 11px, 23px);
+  letter-spacing: -.025em;
+}
+
+.ms-crew p {
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+@media (max-width: 899px) {
+  .ms-crew {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .ms-crew li {
+    border-radius: 24px;
+  }
+}
 
 .ms-who {
   display: grid;
@@ -405,13 +552,37 @@
 }
 
 .ms-plays__card {
+  --card: color-mix(in srgb, var(--amber) 24%, var(--bg));
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+  gap: 12px;
+  align-items: center;
   padding: 32px;
+  border-radius: 32px;
+  overflow: hidden;
+  background: var(--card);
+}
+
+.ms-plays__card--ads {
+  --card: color-mix(in srgb, var(--indigo) 22%, var(--bg));
+}
+
+.ms-plays__card--claymation {
+  --card: var(--indigo-2);
+  color: #fff;
+}
+
+.ms-plays__card--social {
+  --card: var(--amber);
+}
+
+.ms-plays__card .clay-film {
+  border-radius: 24px;
 }
 
 .ms-plays__card h3 {
   margin-bottom: 10px;
-  font-size: 16px;
-  color: var(--indigo-2);
+  font-size: 17px;
 }
 
 /* Desktop: the section pins, and each card slides over the one before it. Must match PIN_QUERY in plays.tsx. */
@@ -422,26 +593,27 @@
 
   .ms-plays__track {
     --at: 0;
-    height: 340vh;
+    height: calc(340vh / var(--z));
   }
 
   .ms-plays__pin {
     position: sticky;
     top: 0;
-    height: 100vh;
+    height: calc(100vh / var(--z));
     display: flex;
     align-items: center;
     padding-top: var(--nav);
     overflow: hidden;
   }
 
-  .ms-plays .section-head {
-    margin-bottom: clamp(20px, 4.5vh, 40px);
+  .ms-plays .big-h {
+    margin-bottom: clamp(20px, 4vh, 44px);
+    font-size: clamp(36px, 6vh, 60px);
   }
 
   .ms-plays__grid {
     display: grid;
-    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-columns: 200px minmax(0, 1fr);
     gap: 24px;
     align-items: start;
   }
@@ -495,7 +667,7 @@
   .ms-plays__deck {
     gap: 0;
     overflow: hidden;
-    border-radius: var(--r-lg);
+    border-radius: 32px;
   }
 
   .ms-plays__card {
@@ -512,8 +684,8 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: var(--bg-2);
-    opacity: calc(var(--over) * .8);
+    background: var(--ink);
+    opacity: calc(var(--over) * .3);
     pointer-events: none;
   }
 
@@ -552,16 +724,16 @@
 
 .ms-plays dl > div {
   display: grid;
-  grid-template-columns: 130px minmax(0, 1fr);
+  grid-template-columns: 118px minmax(0, 1fr);
   gap: 16px;
-  padding: 14px 0;
-  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
   font-size: 16px;
   line-height: 1.5;
 }
 
 .ms-plays dt {
-  color: var(--muted);
+  opacity: .8;
 }
 
 .ms-plays dd {
@@ -591,7 +763,24 @@
   list-style: none;
 }
 
+.ms-fit__card .clay-set {
+  aspect-ratio: 10/9;
+  margin: -28px -28px 24px;
+  border-radius: 0;
+  background-color: color-mix(in srgb, var(--amber) 26%, var(--bg));
+}
+
+.ms-fit__card--growth .clay-set {
+  background-color: var(--indigo-2);
+}
+
+.ms-fit__card--scale .clay-set {
+  background-color: var(--amber);
+}
+
 .ms-fit__card {
+  overflow: hidden;
+  border-radius: 32px;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -632,11 +821,19 @@
 @media (max-width: 899px) {
   .ms-how,
   .ms-who,
-  .ms-fit {
+  .ms-fit,
+  .ms-plays__card {
     grid-template-columns: minmax(0, 1fr);
   }
-  .ms-how__head {
-    position: static;
+
+  .ms-plays__card .clay-film {
+    order: -1;
+    margin-bottom: 14px;
+  }
+
+  /* The rider stops before the edge of the screen. */
+  .week__rider {
+    left: min(20px + (100% - 40px) * min(var(--t), 5) / 5, 100% - 66px);
   }
 
   /* The week becomes a list per lane, with the day written on each item. */
@@ -655,7 +852,13 @@
     border-top: 0;
   }
   .week__name {
-    padding: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 0 12px;
+  }
+  .week__name i {
+    margin: 0;
   }
   .week__lane ul {
     grid-template-columns: minmax(0, 1fr);
@@ -687,6 +890,9 @@
   .ms-plays__card,
   .ms-fit__card {
     padding: 22px 20px;
+  }
+  .ms-fit__card .clay-set {
+    margin: -22px -20px 20px;
   }
   .ms-plays dl > div {
     grid-template-columns: minmax(0, 1fr);

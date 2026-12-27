@@ -1,0 +1,55 @@
+/* A looping claymation film with its own small pause button. */
+
+.clay-film {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--amber) 22%, var(--bg));
+  /* Safari keeps rounded corners on a playing video. */
+  isolation: isolate;
+}
+
+.clay-film video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.clay-film__pause {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .92);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.clay-film__pause svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Out of the way with a mouse, until the film is pointed at or paused. */
+@media (hover: hover) {
+  .clay-film__pause {
+    opacity: 0;
+    transition: opacity .25s;
+  }
+
+  .clay-film:hover .clay-film__pause,
+  .clay-film__pause:focus-visible,
+  .clay-film__pause[aria-label^="Play"] {
+    opacity: 1;
+  }
+}

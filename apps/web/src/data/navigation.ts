@@ -3,39 +3,44 @@ export const managedServiceHref = "/managed-service";
 /** The five steps on the managed service page. */
 export const howItWorksHref = `${managedServiceHref}#how`;
 
+/** The video showcase on the home page. */
+export const ourWorkHref = "#work";
+
 /** Header links, in order. Section links start with "/" so they also work from other pages. */
 export const navLinks = [
-  { href: "/#social", label: "Social" },
-  { href: "/#leads", label: "Leads" },
+  { href: "/#work", label: "Work" },
+  { href: "/#make", label: "What we make" },
   { href: managedServiceHref, label: "Managed service" },
-  { href: "/#start", label: "Process" },
   { href: "/#pricing", label: "Pricing" },
-  { href: "/#faq", label: "Questions" },
+  { href: "/#faq", label: "FAQ" },
 ] as const;
 
-/** The closing section, for buttons that lead up to booking (hero and pricing). */
+/** The closing section, for the pricing plans. */
 export const bookCallHref = "#book";
 
-/** Calendly page behind every "Book a call" button. No month in the URL, so it opens on the current one. */
+/** Calendly page behind every "Start a project" button. No month in the URL, so it opens on the current one. */
 export const growthCallUrl = "https://calendly.com/d/dwg6-kq4-kzx/growth-call-with-aditya-and-samreen";
 
 /** Footer columns, in order. */
 export const footerColumns = [
   {
-    title: "Product",
+    title: "Studio",
     links: [
-      { href: "/#start", label: "How it works" },
-      { href: "/#pricing", label: "Pricing" },
-      { href: "/#faq", label: "FAQ" },
-      { href: growthCallUrl, label: "Book a call" },
+      { href: "/#work", label: "Our work" },
+      { href: "/#types", label: "Video types" },
+      { href: "/#make", label: "What we make" },
+      { href: "/#mascot", label: "Mascot world" },
+      { href: "/#founders", label: "Founders" },
+      { href: managedServiceHref, label: "Managed service" },
     ],
   },
   {
-    title: "Services",
+    title: "Start",
     links: [
-      { href: managedServiceHref, label: "Managed service" },
-      { href: "/#social", label: "Social agent" },
-      { href: "/#leads", label: "Leads agent" },
+      { href: "/#how", label: "How it works" },
+      { href: "/#pricing", label: "Pricing" },
+      { href: "/#faq", label: "FAQ" },
+      { href: growthCallUrl, label: "Start a project" },
     ],
   },
 ] as const;

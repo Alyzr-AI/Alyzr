@@ -1,6 +1,6 @@
-/** "Sharper every week" items. Amber plus = content, indigo plus = leads. */
+/** What monthly research changes in the plan. Mock data. Plus signs: amber, or indigo when set. */
 export const learnings = [
-  { title: "Founder-to-camera reels moved to the top of the plan", source: "Learned from what your leads watched" },
-  { title: "Viewers asking about pricing go to your leads first", source: "Spotted in your comments", indigo: true },
-  { title: "Posts shifted to when your buyers are online", source: "Spotted in your viewers’ watch times" },
+  { title: "Founder-to-camera videos moved to the top of the plan", source: "From your monthly report" },
+  { title: "A new hook for your next ad video", source: "From trend research", indigo: true },
+  { title: "Product shown in the first three seconds", source: "From competitor research" },
 ];

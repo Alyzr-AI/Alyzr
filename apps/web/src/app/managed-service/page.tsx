@@ -9,7 +9,7 @@ import { WhoDoesWhat } from "@/components/sections/managed/who-does-what";
 
 const title = "Managed service | Alyzr";
 const description =
-  "AI agents do the daily growth work, our team checks it, and you approve. See how a week with Alyzr runs, step by step.";
+  "You brief, AI agents build, our team reviews and you approve. See how Alyzr makes launch videos, ads, claymation and social content, step by step.";
 
 export const metadata: Metadata = {
   title,

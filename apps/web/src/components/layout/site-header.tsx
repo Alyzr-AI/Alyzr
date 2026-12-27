@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { LogoMark, Wordmark } from "@alyzr/ui/brand";
+import { ClayActor } from "@/components/clay/clay-actor";
+import { ClayLogo } from "@/components/clay/clay-logo";
 import { growthCallUrl, homeHref, navLinks } from "@/data/navigation";
 
 /**
- * Header: turns into a floating glass bar once the page scrolls,
+ * Header: a bar of clay that gets a little shorter once the page scrolls,
  * a pill slides to the hovered or current link, and on small screens
  * the links move into a full-screen sheet.
  */
@@ -112,8 +113,7 @@ export function SiteHeader() {
           Skip to content
         </a>
         <a className="nav__logo" href={homeHref} aria-label="Alyzr home">
-          <LogoMark />
-          <Wordmark />
+          <ClayLogo />
         </a>
         <nav className="nav__links" aria-label="Main" ref={linksRef}>
           <span className="nav__pill" aria-hidden="true" ref={pillRef} />
@@ -124,8 +124,8 @@ export function SiteHeader() {
           ))}
         </nav>
         <a className="nav__cta2" href={growthCallUrl}>
-          <span className="nav__live" aria-hidden="true" />
-          Book a growth call
+          <ClayActor sheet="/assets/clay/perch-headphones.webp" className="nav__friend" wait={14} />
+          Start a project
           <span className="nav__arrow" aria-hidden="true">
             <svg viewBox="0 0 12 12">
               <path d="M1 6h8M5 2.5 8.5 6 5 9.5" />
@@ -151,7 +151,7 @@ export function SiteHeader() {
           </a>
         ))}
         <a className="btn btn--primary" href={growthCallUrl} onClick={closeMenu}>
-          Book a growth call
+          Start a project
         </a>
       </div>
     </header>

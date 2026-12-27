@@ -1,0 +1,176 @@
+/* Every kind of video: a list that plays through itself next to a clay scene. */
+
+.vtypes {
+  background: var(--ink);
+  color: #fff;
+  padding: max(clamp(64px, 7vw, 112px), var(--nav) + 32px) 0 clamp(64px, 7vw, 112px);
+  scroll-margin-top: 0;
+}
+
+.vtypes__grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 32px clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+
+.vtypes h2 {
+  margin-bottom: clamp(20px, 2.4vw, 36px);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--amber);
+}
+
+.vtypes__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.vtypes__list button {
+  position: relative;
+  padding: 7px 0 11px;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, .56);
+  font: 500 clamp(26px, 1.9vw + 9px, 42px)/1.15 var(--font);
+  letter-spacing: -.035em;
+  text-align: left;
+  cursor: pointer;
+  transition: color .3s;
+}
+
+.vtypes__list button:hover,
+.vtypes__list button[aria-pressed="true"] {
+  color: #fff;
+}
+
+.vtypes__list i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .22);
+  overflow: hidden;
+}
+
+.vtypes__list b {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--amber), #ffcf70);
+  transform-origin: 0 0;
+  animation: vtypes-fill 4.67s linear both;
+}
+
+.vtypes.is-paused .vtypes__list b {
+  animation-play-state: paused;
+}
+
+@keyframes vtypes-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.vtypes__stage {
+  --tone: color-mix(in srgb, var(--indigo) 24%, var(--bg));
+  position: relative;
+  border-radius: 40px;
+  overflow: hidden;
+  background: var(--tone);
+  color: var(--ink);
+  transition: background-color .5s var(--ease);
+}
+
+.vtypes__stage--indigo {
+  --tone: var(--indigo-2);
+  color: #fff;
+}
+
+.vtypes__stage--amber {
+  --tone: var(--amber);
+}
+
+.vtypes__stage--sand {
+  --tone: color-mix(in srgb, var(--amber) 28%, var(--bg));
+}
+
+/* A soft cut to the next film. */
+.vtypes__stage .clay-film {
+  background: none;
+  animation: vtypes-cut .45s var(--ease);
+}
+
+@keyframes vtypes-cut {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+.vtypes__stage p {
+  padding: 24px 84px 26px 32px;
+  font-size: clamp(18px, .8vw + 11px, 24px);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.3;
+}
+
+.vtypes__pause {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.vtypes__pause svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vtypes__list b {
+    animation: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .vtypes__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vtypes__stage {
+    border-radius: 28px;
+  }
+
+  .vtypes__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 22px;
+  }
+
+  .vtypes__list button {
+    min-height: 44px;
+    font-size: 22px;
+  }
+
+  .vtypes__stage p {
+    padding: 20px 76px 22px 24px;
+  }
+}

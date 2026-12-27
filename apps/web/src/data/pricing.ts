@@ -1,148 +1,131 @@
+import { bookCallHref } from "./navigation";
+
 /*
-  Alyzr plans and prices. Edit copy and numbers here; the pricing section renders from this file.
-  Rules for this copy: keep the exact prices, show annual prepay only as a per-month line (no yearly totals),
-  promise no refunds, and add no claims or numbers that are not in the brief.
+  Alyzr plans and prices. Edit copy and numbers here; the pricing section renders from this file, and the
+  FAQ and managed service page describe the same plans. Keep the exact prices and promise no results.
 */
 
-export type Agent = "social" | "leads" | "both";
+export type PlanId = "starter" | "growth" | "scale";
+
+/** One tick in a plan. `lead` is set in bold before the text; `tag` is a small label after it. */
+export type Feature = { lead?: string; text: string; tag?: string };
 
 export type Plan = {
-  id: string;
+  id: PlanId;
   name: string;
   /** USD per month, billed monthly. */
   price: number;
-  /** USD per month with annual prepay. Shown as a secondary line only. */
-  annual: number;
-  agent: Agent;
-  /** Who is on the account, e.g. "AI + Social Strategist". */
-  label: string;
-  /** Who does the work. */
   description: string;
-  bestFor: string;
-  features: string[];
-  /** Time the founder spends each week. */
-  yourTime: string;
+  features: Feature[];
+  /** Set on one plan only: it gets the indigo card. */
   badge?: string;
   cta: { label: string; href: string };
 };
 
 export const pricingTerms = ["Monthly billing", "No setup fee", "No long contract"];
 
+/*
+  Each list goes point by point: the videos made every month (they add up to the first line), the month 1 videos, then the rest.
+  Product showcases, UGC, clips, reels, explainers and funding announcements are choices inside those counts, not extras.
+*/
+const posting: Feature[] = [
+  { text: "Social posts written for you" },
+  { text: "Auto-scheduled on Instagram, YouTube, LinkedIn and X" },
+];
+const launch: Feature = { lead: "1", text: "founder launch or funding announcement video", tag: "Month 1" };
+const website: Feature = { lead: "1", text: "website product launch video", tag: "Month 1" };
+const research: Feature = { text: "Competitor and trend research, monthly report" };
+
 export const plans: Plan[] = [
   {
-    id: "social",
-    name: "Social",
+    id: "starter",
+    name: "Starter",
     price: 990,
-    annual: 690,
-    agent: "social",
-    label: "AI + Social Strategist",
-    description:
-      "AI drafts the content, and a Social Strategist checks voice, facts and brand risk on every piece.",
-    bestFor: "Founders who want to build an audience.",
+    description: "Launch and stay visible",
     features: [
-      "Twitter/X, LinkedIn and Instagram, all three platforms",
-      "12 LinkedIn posts",
-      "16 X posts and 4 threads",
-      "4 carousels",
-      "4 reels (you record from our scripts, we edit)",
-      "Weekly 5-minute voice-note intake",
-      "Weekly engagement list: which founders, investors and customers to comment on, with comment drafts",
-      "Content calendar, scheduled after your approval",
-      "Monthly performance report: reach, followers, inbound DMs, top posts",
+      { lead: "6 short videos", text: "every month" },
+      { lead: "2", text: "ad videos: UGC or product showcase" },
+      { lead: "2", text: "motion graphics reels" },
+      { lead: "1", text: "claymation short" },
+      { lead: "1", text: "founder or product clip" },
+      launch,
+      ...posting,
+      { text: "Brand mascot" },
+      { lead: "1", text: "revision per video" },
     ],
-    yourTime: "About 30 minutes a week",
-    cta: { label: "Start with Social", href: "#book" },
-  },
-  {
-    id: "leads",
-    name: "Leads",
-    price: 1290,
-    annual: 900,
-    agent: "leads",
-    label: "AI + Outbound Specialist",
-    description:
-      "AI finds and verifies prospects, and an Outbound Specialist handles targeting, outreach quality and replies.",
-    bestFor: "Founders still doing all the sales themselves.",
-    features: [
-      "300 verified leads, each with a “why now” reason",
-      "Decision-maker name, role, company and checked email",
-      "3-step personalised outreach (email and LinkedIn) from warmed-up domains",
-      "Replies handled, interested leads forwarded to you",
-      "Meetings booked on your calendar",
-      "Short brief before every call",
-      "Weekly pipeline report",
-      "Bounced or wrong leads replaced free",
-    ],
-    yourTime: "About 30 minutes a week",
-    cta: { label: "Start with Leads", href: "#book" },
+    cta: { label: "Start with Starter", href: bookCallHref },
   },
   {
     id: "growth",
     name: "Growth",
-    price: 1990,
-    annual: 1390,
-    agent: "both",
-    badge: "Best value",
-    label: "AI + Dedicated Growth Operator",
-    description: "A dedicated Growth Operator runs your account and coordinates both agents.",
-    bestFor: "Founders who want one team for attention and sales.",
+    price: 1490,
+    description: "Fresh content and a website video",
+    badge: "Most popular",
     features: [
-      "Everything in Social and Leads",
-      "8 reels (instead of 4)",
-      "Daily engagement: comments, replies and DMs handled after your approval",
-      "People who engage with your content become warm leads in your pipeline",
-      "Outreach that references the post they saw",
-      "Direct Slack or WhatsApp access to your operator",
-      "Weekly 20-minute strategy call",
-      "One combined weekly report covering content, engagement, leads and meetings",
+      { lead: "10 short videos", text: "every month" },
+      { lead: "4", text: "ad videos: UGC or product showcase" },
+      { lead: "2", text: "motion graphics reels" },
+      { lead: "2", text: "claymation shorts" },
+      { lead: "2", text: "explainers, product videos or podcast clips" },
+      launch,
+      website,
+      ...posting,
+      research,
+      { text: "Brand mascot and world" },
+      { lead: "2", text: "revisions per video" },
     ],
-    yourTime: "About 30 to 45 minutes a week",
-    cta: { label: "Start with Growth", href: "#book" },
+    cta: { label: "Start with Growth", href: bookCallHref },
+  },
+  {
+    id: "scale",
+    name: "Scale",
+    price: 2490,
+    description: "The full launch package",
+    features: [
+      { lead: "14 short videos", text: "every month" },
+      { lead: "6", text: "ad videos: UGC or product showcase" },
+      { lead: "3", text: "motion graphics reels" },
+      { lead: "2", text: "claymation shorts" },
+      { lead: "3", text: "explainers, product videos or podcast clips" },
+      launch,
+      website,
+      { lead: "1", text: "claymation launch film, 45-60 sec", tag: "Month 1" },
+      ...posting,
+      research,
+      { text: "Brand mascot and world" },
+      { lead: "2", text: "revisions per video" },
+      { text: "Running paid ads", tag: "Coming soon" },
+    ],
+    cta: { label: "Start with Scale", href: bookCallHref },
   },
 ];
 
 /** Short points under the plan cards, styled like the terms row in the head. */
 export const assurances = [
   "Cancel anytime",
-  "No setup fee, no long contract",
+  "Reviewed by our team",
   "You approve everything before it goes out",
-  "You own your accounts, domains and lead lists",
-  "Bounced leads replaced free",
-  "Save 30% with annual prepay",
+  "You keep your accounts",
 ];
 
 /** The line under the points, linking to the booking section. */
 export const planHelp = {
   text: "Not sure which plan fits?",
-  link: { label: "Book a free 30-minute call and we will recommend one.", href: "#book" },
-};
-
-/** Small block under the plans. `price` is omitted where the brief gives none. */
-export const addOns = [
-  { name: "Extra reel", price: "$75 each" },
-  { name: "Extra platform (for example YouTube Shorts)", price: "$250/month" },
-  { name: "More leads", price: "Add-on per 100 leads" },
-  { name: "Per-meeting bonus", price: "Available on custom plans" },
-];
-
-export const customPlan = {
-  title: "Need more? Let’s build your plan",
-  options: ["More leads or videos", "More platforms or regions", "Several brands", "Per-meeting bonus above a target"],
-  cta: { label: "Talk to us", href: "#book" },
+  link: { label: "Book a free 30-minute call and we will recommend one.", href: bookCallHref },
 };
 
 export const pricingFacts = [
   {
-    title: "What happens in week 1",
-    text: "We study your product, define your ideal customer and set up your email domains. All included.",
+    title: "What happens in month 1",
+    text: "We learn your product and your brand, plan the month with you, and make your launch video.",
   },
   {
-    title: "Who owns the work",
-    text: "You own every account, domain and lead list. Nothing is posted or sent without your approval.",
+    title: "Who has the final say",
+    text: "You do. The accounts stay yours, and nothing is posted without your approval.",
   },
   {
     title: "Why not just hire",
-    text: "A first growth hire costs a full salary and months to ramp up. We start within a week.",
+    text: "You would need a strategist, an editor, a motion designer and a social media manager. Here they come as one team.",
   },
 ];
 

@@ -1,0 +1,221 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Clay world renderer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&display=swap" />
+<body style="margin:0;background:#fbf6ee;font:14px system-ui">
+<p id="log">Ready</p>
+<script>
+/* Draws the clay world from scene.glsl and saves it as WebP through server.mjs. See README.md. */
+const TILE = 256, SS = 2;
+const cv = Object.assign(document.createElement("canvas"), { width: TILE, height: TILE });
+const gl = cv.getContext("webgl", { premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: false });
+const programs = {};
+let breath = 0;
+let source;
+const parallel = gl.getExtension("KHR_parallel_shader_compile");
+const program = async (layer, v = 0, film = 0) => {
+  const key = `${layer}/${v}/${film}`;
+  if (programs[key]) return programs[key];
+  source ??= await (await fetch("scene.glsl")).text();
+  const p = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}"], [gl.FRAGMENT_SHADER, `#define LAYER ${layer}\n#define VAR ${v}\n#define FILM ${film}\n${source}`]]) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    gl.attachShader(p, s);
+  }
+  gl.linkProgram(p);
+  // Big scenes take a while to compile; wait without freezing the page.
+  while (parallel && !gl.getProgramParameter(p, parallel.COMPLETION_STATUS_KHR)) await new Promise((r) => setTimeout(r, 50));
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) + gl.getAttachedShaders(p).map((s) => gl.getShaderInfoLog(s)).join());
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  return (programs[key] = p);
+};
+/** Draws `rect` of a layer into a 2D canvas of w x h pixels, tile by tile so the GPU never stalls. */
+async function draw(layer, w, h, { rect = [0, 0, 1, 1], pose = [0, 0, 0, 0], pose2 = [-0.7, -0.7, 0, 0], seed = 0, cam = [0, 0.16055, 24, 10], aim = [0, 3.05], t = 0, v = 0, who = 0, morph = 1, drop = [0, 0, 0, 0], face = [0, 0, 0, 0], dist = 46.6, film = 0, k = v } = {}, out, dx = 0, dy = 0) {
+  const p = await program(layer, (layer >= 15 && layer <= 18) || layer >= 20 ? v : 0, film);
+  gl.useProgram(p);
+  const at = gl.getAttribLocation(p, "p");
+  gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+  const u = (n) => gl.getUniformLocation(p, n);
+  gl.uniform2f(u("uSize"), w * SS, h * SS);
+  gl.uniform4fv(u("uRect"), rect); gl.uniform4fv(u("uPose"), pose); gl.uniform4fv(u("uPose2"), pose2); gl.uniform1f(u("uSeed"), seed);
+  gl.uniform4fv(u("uCam"), cam); gl.uniform2fv(u("uAim"), aim); gl.uniform1f(u("uT"), t); gl.uniform1f(u("uVar"), k); gl.uniform4fv(u("uFace"), face); gl.uniform1f(u("uDist"), dist);
+  gl.uniform1f(u("uWho"), who); gl.uniform1f(u("uMorph"), morph); gl.uniform4fv(u("uDrop"), drop);
+  out ??= Object.assign(document.createElement("canvas"), { width: w, height: h });
+  const c = out.getContext("2d"); c.imageSmoothingQuality = "high";
+  gl.viewport(0, 0, TILE, TILE);
+  const step = TILE / SS;
+  for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) {
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(u("uOffset"), x * SS, (h - y - step) * SS);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    const tw = Math.min(step, w - x), th = Math.min(step, h - y);
+    c.drawImage(cv, 0, 0, tw * SS, th * SS, dx + x, dy + y, tw, th);
+    if (performance.now() - breath > 200) { await new Promise((r) => setTimeout(r)); breath = performance.now(); gl.useProgram(p); }
+  }
+  return out;
+}
+const save = async (canvas, name, q = 0.86) => {
+  const blob = await new Promise((r) => canvas.toBlob(r, "image/webp", q));
+  await fetch(`/save/${name}`, { method: "POST", body: blob });
+  return `${name} ${canvas.width}x${canvas.height} ${Math.round(blob.size / 1024)} KB`;
+};
+/** Everything together, for looking at. */
+async function preview(w = 1200, mascot = {}) {
+  const h = Math.round(w / 2.4), out = Object.assign(document.createElement("canvas"), { width: w, height: h });
+  for (const l of [0, 1]) await draw(l, w, h, {}, out);
+  await draw(3, w, h, mascot, out);
+  await draw(2, w, h, {}, out);
+  document.body.replaceChildren(out);
+  return "ok";
+}
+/** The mascot's poses, in sheet order (4 across). src/components/clay/mascot.tsx follows the same order. */
+const POSES = [
+  { seed: 0 },                                                          // 0 idle
+  { seed: 0.5, pose: [0.02, 0.008, 0, 0.02], pose2: [-0.62, -0.74, 0, 0] },
+  { seed: 1.0, pose: [0.035, -0.008, 0, -0.01], pose2: [-0.56, -0.64, 0, 0] },
+  { seed: 0.5, pose: [0.025, 0, 0, 0.01], pose2: [-0.62, -0.68, 1, 0] }, // 3 blink
+  { seed: 0, pose: [0, 0.03, 0, 0.03], pose2: [-0.7, -0.66, 0, -1] },    // 4 look left
+  { seed: 1, pose: [0, -0.03, 0, -0.03], pose2: [-0.66, -0.7, 0, 1] },   // 5 look right
+  { seed: 0.5, pose: [0, 0.05, 0, 0.05], pose2: [-0.75, 1.15, 0, 0.3] }, // 6 wave
+  { seed: 1, pose: [0.01, 0.03, 0, 0], pose2: [-0.7, 0.6, 0, 0.3] },     // 7 wave
+  { seed: 0, pose: [0.17, 0, 0, -0.05], pose2: [-1.05, -1.05, 0, 0] },   // 8 crouch
+  { seed: 0.5, pose: [-0.09, 0.03, 0.42, 0.08], pose2: [0.3, 0.3, 0, 0] }, // 9 up
+  { seed: 1, pose: [-0.03, -0.03, 0.62, 0.16], pose2: [0.95, 0.95, 1, 0] }, // 10 top
+  { seed: 0, pose: [0.13, 0, 0, -0.08], pose2: [-0.3, -0.3, 1, 0] },     // 11 land
+];
+const MASCOT_RECT = [0.375, 0.07, 0.25, 0.5];
+async function sheet(cw = 480, who = 0, drop) {
+  const ch = Math.round(cw * (5 / 6)), out = Object.assign(document.createElement("canvas"), { width: cw * 4, height: ch * 3 });
+  for (const [i, pose] of POSES.entries()) await draw(3, cw, ch, { rect: MASCOT_RECT, who, drop, ...pose }, out, (i % 4) * cw, Math.floor(i / 4) * ch);
+  return out;
+}
+/** The landscape on the front page, and the night world: 30 units wide, so there is air on both sides. Same frame as clay-world.css. */
+const WORLD = { cam: [0, 0.16055, 30, 10], aim: [0, 3.05] };
+async function renderWorld(w = 3000, prefix = "") {
+  for (const [layer, name] of [[0, "far"], [1, "blocks"], [2, "near"]]) await save(await draw(layer, w, w / 3, WORLD), `${prefix}${name}.webp`, 0.9);
+  await save(await draw(19, w, w / 3, WORLD), `${prefix}night.webp`, 0.9);
+  await fetch("/note", { method: "POST", body: "world done" });
+}
+/** Everything the site needs. Takes a minute or two; progress shows on the page. */
+async function renderAll() {
+  const log = document.body.appendChild(document.createElement("pre"));
+  const note = (t) => { log.textContent += t + "\n"; };
+  await renderWorld();
+  note(await save(await draw(4, 480, 260, { rect: [0.41, 0.43, 0.18, 0.234] }), "cloud.webp"));
+  note(await save(await sheet(), "mascot.webp", 0.88));
+  await renderSets(note);
+  await renderFooter(note);
+  await renderNav(note);
+  await renderButtons(note);
+  await renderFilms(note);
+  await renderLoops([...Object.keys(LOOPS), "story"]);
+  await renderEras();
+  note("done");
+}
+/** Small sets: camera, picture size, and one entry per frame (sheet order, `across` per row). */
+const still = [-0.7, -0.7, 0, 0];
+const SETS = {
+  content: { layer: 10, cam: [0.12, 0.36, 10.4, 8.32], aim: [0, 1.55], w: 880, across: 4, frames: Array.from({ length: 8 }, (_, i) => ({ t: i / 8, seed: (i % 3) * 0.5, pose: [0.015 * (i % 3), i % 4 < 2 ? 0.03 : -0.02, 0, 0], pose2: [-0.7, [-0.4, 0.1, 0.7, 1, 0.7, 0.9, 0.3, -0.2][i], i === 6 ? 1 : 0, 0.8] })) },
+  ads: { layer: 11, cam: [0.1, 0.32, 10.4, 8.32], aim: [0, 1.95], w: 880, across: 4, frames: Array.from({ length: 8 }, (_, i) => ({ t: i / 8, seed: (i % 3) * 0.5 })) },
+  claymation: { layer: 12, cam: [0.1, 0.34, 10.4, 8.32], aim: [0, 1.6], w: 880, across: 4, frames: [
+    { morph: 0, v: 0.6 }, { morph: 0.3, v: 0.6 }, { morph: 0.6, v: 0.06, pose: [0.06, 0, 0, 0] }, { morph: 0.85, v: 0.06 },
+    { morph: 1, v: 0.3, pose: [0.1, 0, 0, 0] }, { morph: 1, v: 0.3, pose: [-0.05, 0.03, 0.25, 0.05], pose2: [0.5, 0.5, 0, 0] }, { morph: 1, v: 0.3, pose: [0.03, 0.04, 0, 0.05], pose2: [-0.7, 1.1, 0, 0] }, { morph: 1, v: 0.6, pose: [0, 0.02, 0, 0], pose2: [-0.7, 0.6, 1, 0] },
+  ].map((f, i) => ({ seed: (i % 3) * 0.5, pose2: still, ...f })) },
+  world: { layer: 13, cam: [0, 0.14, 11, 8.8], aim: [0, 0.6], w: 880, across: 4, frames: Array.from({ length: 8 }, (_, i) => ({ t: i / 8, seed: 0, pose: [i % 4 === 0 ? 0.1 : 0, i % 4 < 2 ? 0.07 : -0.07, i % 4 === 0 ? 0 : 0.14, 0], pose2: [i % 4 < 2 ? -0.2 : -0.9, i % 4 < 2 ? -0.9 : -0.2, 0, 0.3] })) },
+  social: { layer: 14, cam: [0.1, 0.3, 10.4, 8.32], aim: [0, 1.75], w: 880, across: 4, frames: Array.from({ length: 8 }, (_, i) => ({ t: (i * 2 - (i > 6 ? 1 : 0)) / 13 + 0.04, seed: (i % 3) * 0.5, pose: i === 7 ? [-0.03, 0, 0.3, 0.1] : [0.02 * (i % 2), 0, 0, 0], pose2: i === 7 ? [0.9, 0.9, 1, 0] : [-0.7, i % 2 ? 0.55 : 0.85, 0, 0.8] })) },
+  ...Object.fromEntries([0, 1, 2].map((v) => [`step-${v + 1}`, { layer: 15, cam: [0.08, 0.32, 7.6, 6.08], aim: [0, 1.25], w: 700, across: 2, frames: Array.from({ length: 4 }, (_, i) => ({ v, t: i / 4, seed: (i % 3) * 0.5, pose: v === 2 ? [[0.12, 0, 0, 0], [-0.05, 0.03, 0.3, 0.08], [-0.02, -0.03, 0.4, 0.1], [0.08, 0, 0, 0]][i] : [0.02 * (i % 2), i < 2 ? 0.03 : -0.02, 0, 0], pose2: v === 0 ? [-0.7, i % 2 ? 1 : 0.6, 0, 0.5] : v === 1 ? [i % 2 ? -0.2 : 0.3, i % 2 ? 0.3 : -0.2, 0, 0.7] : [0.8, 0.8, i > 0 ? 1 : 0, 0] })) }])),
+  ...Object.fromEntries(["starter", "growth", "scale"].map((name, v) => [`plan-${name}`, { layer: 16, cam: [-0.08, 0.26, [7, 7, 8.2][v], [6.3, 6.3, 7.38][v]], aim: [0, [1.35, 1.75, 2][v]], w: 640, across: 2, frames: Array.from({ length: 4 }, (_, i) => ({ v, t: i / 4, seed: (i % 3) * 0.5, pose: v === 1 ? [[0.1, 0, 0, 0], [-0.05, 0.03, 0.2, 0.05], [-0.02, -0.03, 0.3, 0.1], [0.06, 0, 0, 0]][i] : [0.02 * (i % 2), i < 2 ? 0.03 : -0.03, 0, 0], pose2: v === 0 ? [-0.7, i % 2 ? 1 : 0.6, 0, 0] : v === 1 ? [0.7, 0.7, i === 2 ? 1 : 0, 0] : [i % 2 ? 0.9 : 0.5, -0.6, 0, 0.6] })) }])),
+};
+Object.assign(SETS, {
+  talk: { layer: 15, cam: [0.08, 0.32, 7.6, 6.08], aim: [0, 1.75], w: 700, across: 2, frames: Array.from({ length: 4 }, (_, i) => ({ v: 3, t: i / 4, seed: (i % 3) * 0.5, pose: [0.02 * (i % 2), i < 2 ? 0.05 : -0.02, 0, 0], pose2: [-0.7, i < 2 ? 0.5 : -0.5, i === 3 ? 1 : 0, 0.8] })) },
+  review: { layer: 15, cam: [0.08, 0.32, 7.6, 6.08], aim: [0, 1.25], w: 700, across: 2, frames: Array.from({ length: 4 }, (_, i) => ({ v: 4, t: i / 4, seed: (i % 3) * 0.5, pose: [0.02 * (i % 2), -0.04, 0, 0], pose2: [-0.7, i % 2 ? 0.1 : -0.1, 0, 1] })) },
+  ...Object.fromEntries(["launch", "funding", "product", "ugc", "clips", "explainer", "motion"].map((name, v) => [name, { layer: 17, cam: [0.1, 0.3, 10.4, 8.32], aim: [0, [2.2, 2.1, 1.75, 2.1, 1.75, 2.1, 2.1][v]], w: 880, across: 4, frames: Array.from({ length: 8 }, (_, i) => ({
+    v, t: i / 8, seed: (i % 3) * 0.5,
+    pose: v === 1 ? [[0.12, 0, 0, 0], [-0.05, 0.03, 0.25, 0], [-0.03, -0.03, 0.45, 0.1], [0.08, 0, 0, 0]][i % 4] : [0.02 * (i % 2), i % 4 < 2 ? 0.03 : -0.03, 0, 0],
+    pose2: [[-0.7, i % 2 ? 1 : 0.6, i === 6 ? 1 : 0, 0.8], [0.9, 0.9, i % 4 === 2 ? 1 : 0, 0], [-0.7, i % 4 < 2 ? 0.3 : 0.1, i === 5 ? 1 : 0, 0.8], [i % 4 < 2 ? 0.8 : 0.5, 0.45, i > 5 ? 1 : 0, 0.7], [0.6, 0.6, i === 3 ? 1 : 0, 0.7], [-0.7, i % 2 ? 0.7 : 0.5, i > 5 ? 1 : 0, 0.7], [i % 2 ? 1 : 0.6, i % 2 ? 0.6 : 1, i > 5 ? 1 : 0, i % 4 < 2 ? 1 : -1]][v],
+  })) }])),
+  line: { layer: 17, cam: [0, 0.2, 30, 8.4], aim: [0, 3.05], w: 1600, across: 2, frames: Array.from({ length: 12 }, (_, i) => ({ v: 7, t: i / 12, seed: 0 })) },
+});
+/** The top bar: the logo doing a small hop (sheet of 12, frame 0 at rest), pebbles for the bar and its buttons, and frames for the founder films. */
+const LOGO = { cam: [0.1, 0.1, 38, 13.6], aim: [-6.9, 4.75] };
+const HOPS = [ // amber lift, amber squash, indigo lift, indigo squash, then A l y z r
+  [0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0.12, 0, 0.12, 0, 0, 0, 0, 0], [0.9, -0.08, 0, 0.08, 0, 0, 0, 0, 0], [1.3, 0, 0.7, -0.08, 0.5, 0, 0, 0, 0],
+  [0.6, 0, 1.2, 0, 1.2, 0.5, 0, 0, 0], [0, 0.1, 0.7, 0, 0.7, 1.2, 0.5, 0, 0], [0, 0, 0, 0.1, 0, 0.7, 1.2, 0.5, 0], [0, 0, 0, 0, 0, 0, 0.7, 1.2, 0.5],
+  [0, 0, 0, 0, 0, 0, 0, 0.7, 1.2], [0, 0, 0, 0, 0, 0, 0, 0, 0.7], [0, 0.04, 0, 0.04, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0],
+];
+const logoFrame = (i) => ({ ...LOGO, v: 0, seed: (i % 3) * 0.5, pose: HOPS[i].slice(0, 4), pose2: HOPS[i].slice(4, 8), face: [HOPS[i][8], 0, 0, 0] });
+/** Pebbles: size in CSS pixels, then the clay colour (see colour() in scene.glsl). src/styles/sections/nav.css stretches only their middles. */
+const PEBBLES = { bar: [1240, 60, 13], "bar-small": [355, 54, 13], pill: [110, 40, 10], button: [176, 46, 1], ball: [34, 34, 2], toggle: [42, 42, 10] };
+/** The site's buttons, short and wide, stretched by src/styles/sections/clay-button.css. */
+const BUTTONS = { amber: [180, 52, 1], cream: [180, 52, 13], "amber-wide": [420, 58, 1], "cream-wide": [420, 58, 13] };
+async function renderButtons(note = console.log) {
+  for (const n in BUTTONS) note(await save(await pebble(BUTTONS[n], 2.5), `btn-${n}.webp`, 0.9));
+}
+async function pebble([w, h, k], scale = 2) {
+  const u = 2.4 / h; // every pebble is 2.4 units tall
+  return draw(22, Math.round(w * scale), Math.round(h * scale), { cam: [0, 0.05, w * u, 2.4], aim: [0, 0], v: 1, k, pose: [(w * u) / 2 - 0.05, 1.15, 0, 0] });
+}
+const frame = (k, w = 760) => draw(22, w, Math.round((w * 18.8) / 11.8), { cam: [0, 0, 11.8, 18.8], aim: [0, 0], v: 2, k });
+async function renderNav(note = console.log, cw = 480) {
+  const ch = Math.round((cw * LOGO.cam[3]) / LOGO.cam[2]), out = Object.assign(document.createElement("canvas"), { width: cw * 4, height: ch * 3 });
+  for (let i = 0; i < 12; i++) await draw(22, cw, ch, logoFrame(i), out, (i % 4) * cw, Math.floor(i / 4) * ch);
+  note(await save(out, "nav-logo.webp", 0.9));
+  for (const n in PEBBLES) note(await save(await pebble(PEBBLES[n], PEBBLES[n][0] < 100 ? 4 : 2.5), `nav-${n}.webp`, 0.9));
+  note(await save(await frame(1), "frame-amber.webp", 0.88));
+  note(await save(await frame(2), "frame-indigo.webp", 0.88));
+}
+/** The footer: five clay letters, the night ground under them, and characters without a shadow to sit on top. */
+const FOOT = { cam: [0, 0.16, 24, 11.5], aim: [0, 4.9] };
+const LETTERS = [[-10.9, 7], [-4.6, 2.2], [-3.2, 5.6], [1.5, 5.4], [6.6, 4.4]]; // left edge and width, in scene units
+async function renderFooter(note = console.log, w = 2800) {
+  const h = Math.round((w * 11.5) / 24);
+  note(await save(await draw(18, w, h, { ...FOOT, v: 5 }), "foot-ground.webp", 0.88));
+  for (const [v, [x, u]] of LETTERS.entries()) note(await save(await draw(18, Math.round((w * u) / 24), h, { ...FOOT, v, rect: [0.5 + x / 24, 0, u / 24, 1] }), `foot-letter-${v}.webp`, 0.88));
+  for (const [i, n] of ["block", "sprout", "party", "headphones"].entries()) note(await save(await sheet(300, i, [1, 0, 0, 0]), `perch-${n}.webp`, 0.88));
+}
+async function drawSet(name, scale = 1, only) {
+  const s = SETS[name], cw = Math.round(s.w * scale), ch = Math.round((cw * s.cam[3]) / s.cam[2]);
+  const frames = only === undefined ? s.frames : [s.frames[only]], across = Math.min(s.across, frames.length);
+  const out = Object.assign(document.createElement("canvas"), { width: cw * across, height: ch * Math.ceil(frames.length / across) });
+  for (const [i, f] of frames.entries()) await draw(s.layer, cw, ch, { cam: s.cam, aim: s.aim, ...f }, out, (i % across) * cw, Math.floor(i / across) * ch);
+  return out;
+}
+/** The other characters, the night world and every small set. */
+async function renderSets(note = console.log, names = Object.keys(SETS)) {
+  for (const n of names) note(await save(await drawSet(n), `set-${n}.webp`, 0.86));
+  for (const [i, n] of ["sprout", "party", "headphones"].entries()) note(await save(await sheet(480, i + 1), `mascot-${n}.webp`, 0.88));
+}
+async function renderFilms(note = console.log) {
+  for (const film of [filmWorld, filmCharacters, filmAd]) (await film()).forEach((line) => note(line));
+}
+/** One frame of each named set, side by side, for looking at. */
+async function peek(names, frame = 0, scale = 0.45) {
+  const t0 = performance.now(), log = [];
+  document.body.replaceChildren();
+  document.body.style.background = "#e9dcc6";
+  for (const n of names) {
+    document.body.append(await drawSet(n, scale, frame));
+    log.push(`${n} ${Math.round(performance.now() - t0)}`);
+    await new Promise((r) => setTimeout(r));
+  }
+  return (window.peeked = log);
+}
+</script>
+<script src="films.js"></script>
+<script src="shots.js"></script>
+<script src="eras.js"></script>
+<script>
+/* Runs by itself in a headless browser: /?films=launch,ugc or /?eras=1980s,1990s (see README.md). */
+const jobs = new URLSearchParams(location.search), names = (k) => jobs.get(k)?.split(",");
+(async () => {
+  if (location.search) { const i = gl.getExtension("WEBGL_debug_renderer_info"); fetch("/note", { method: "POST", body: i ? gl.getParameter(i.UNMASKED_RENDERER_WEBGL) : "?" }); }
+  if (names("films")) await renderLoops(names("films"));
+  if (names("eras")) await renderEras(names("eras"));
+  for (const n of names("sets") ?? []) await fetch("/note", { method: "POST", body: await save(await drawSet(n), `set-${n}.webp`, 0.86) });
+  if (names("nav")) { const lines = []; await renderNav((t) => lines.push(t)); await fetch("/note", { method: "POST", body: lines.join(" · ") + " · nav done" }); }
+  if (names("buttons")) { const lines = []; await renderButtons((t) => lines.push(t)); await fetch("/note", { method: "POST", body: lines.join(" · ") }); }
+  if (names("world")) await renderWorld(+names("world")[0], names("world")[1]);
+})().catch((e) => { document.title = String(e.stack || e); fetch("/note", { method: "POST", body: document.title }); });
+</script>

@@ -30,7 +30,7 @@ const statusFor = (mode: FlowMode) => {
   const { steps, outcome } = flowModes[mode];
   return (
     <>
-      <b>{mode === "alyzr" ? "Your startup with Alyzr" : "Your startup today"}</b>, post to customer · <b>{steps} steps</b>{" "}
+      <b>{mode === "alyzr" ? "Your startup with Alyzr" : "Your startup today"}</b>, brief to post · <b>{steps} steps</b>{" "}
       for people · <span className={mode === "alyzr" ? "good" : "bad"}>{outcome}</span>
     </>
   );
@@ -215,7 +215,7 @@ export function SwimlaneChart() {
           className="fm__canvas"
           id="fm-canvas"
           role="img"
-          aria-label="Swimlane chart comparing how a startup gets customers today with how it runs with Alyzr"
+          aria-label="Swimlane chart comparing how a startup makes content today with how it runs with Alyzr"
         >
           <div className="fm__lane fm__lane--top">
             <span>{topLaneLabel[mode]}</span>
@@ -245,7 +245,7 @@ export function SwimlaneChart() {
                 )}
                 {mode === "alyzr" && (
                   <div className="fm__empty fm__note" ref={noteRef} style={{ top: "calc(var(--fm-top) + 1.5 * var(--fm-lane) - 24px)" }}>
-                    Nothing to do here. The Social agent drafts, edits and schedules.
+                    The agents do this part.
                   </div>
                 )}
                 {nodes.map((n, i) => (
