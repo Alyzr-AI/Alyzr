@@ -1,20 +1,32 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FocusEvent, type PointerEvent } from "react";
 import { ClayActor } from "@/components/clay/clay-actor";
 import { ClayLogo } from "@/components/clay/clay-logo";
-import { growthCallUrl, homeHref, navLinks } from "@/data/navigation";
+import { agentsHref, growthCallUrl, homeHref, navLinks } from "@/data/navigation";
+import { AgentsMenu } from "./agents-menu";
+
+const Chevron = () => (
+  <svg className="nav__chevron" viewBox="0 0 12 12" aria-hidden="true">
+    <path d="M2.5 4.5 6 8l3.5-3.5" />
+  </svg>
+);
 
 /**
  * Header: a bar of clay that gets a little shorter once the page scrolls,
- * a pill slides to the hovered or current link, and on small screens
- * the links move into a full-screen sheet.
+ * a pill slides to the hovered or current link, "Agents" drops down a menu with the four
+ * characters, and on small screens the links move into a full-screen sheet.
  */
 export function SiteHeader() {
   const navRef = useRef<HTMLElement>(null);
   const linksRef = useRef<HTMLElement>(null);
   const pillRef = useRef<HTMLSpanElement>(null);
+  const agentsRef = useRef<HTMLDivElement>(null);
+  const agentsButton = useRef<HTMLButtonElement>(null);
+  const closing = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [agentsOpen, setAgentsOpen] = useState(false);
+  const [sheetAgents, setSheetAgents] = useState(false);
 
   // Floating bar + sliding pill + current-section highlight.
   useEffect(() => {
@@ -23,12 +35,14 @@ export function SiteHeader() {
     const pill = pillRef.current;
     if (!nav || !wrap || !pill) return;
 
-    const links = [...wrap.querySelectorAll<HTMLAnchorElement>("a")];
+    // data-nav holds where each one leads; the agents one is a button.
+    const links = [...wrap.querySelectorAll<HTMLElement>("[data-nav]")];
+    const target = (l: HTMLElement) => new URL(l.dataset.nav ?? "", location.href);
     // On a page of its own (not a home section), that page's link is the resting highlight.
-    const pageLink = links.find((a) => !a.hash && a.pathname === location.pathname) ?? null;
-    let current: HTMLAnchorElement | null = null;
+    const pageLink = links.find((l) => !target(l).hash && target(l).pathname === location.pathname) ?? null;
+    let current: HTMLElement | null = null;
 
-    const moveTo = (a: HTMLAnchorElement | null) => {
+    const moveTo = (a: HTMLElement | null) => {
       if (!a) {
         pill.style.opacity = "0";
         return;
@@ -37,7 +51,7 @@ export function SiteHeader() {
       pill.style.width = `${a.offsetWidth}px`;
       pill.style.transform = `translateX(${a.offsetLeft}px)`;
     };
-    const setCurrent = (a: HTMLAnchorElement | null) => {
+    const setCurrent = (a: HTMLElement | null) => {
       current = a;
       links.forEach((l) => l.classList.toggle("is-on", l === current));
       if (!wrap.matches(":hover")) moveTo(current);
@@ -66,13 +80,13 @@ export function SiteHeader() {
     // Link widths change once the web font arrives.
     document.fonts.ready.then(onResize);
 
-    const sections = links.filter((a) => a.hash && a.pathname === location.pathname);
-    const targets = sections.map((a) => document.querySelector(a.hash)).filter((t): t is Element => Boolean(t));
+    const sections = links.filter((l) => target(l).hash && target(l).pathname === location.pathname);
+    const targets = sections.map((l) => document.querySelector(target(l).hash)).filter((t): t is Element => Boolean(t));
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (!e.isIntersecting) return;
-          setCurrent(sections.find((a) => a.hash === `#${e.target.id}`) ?? null);
+          setCurrent(sections.find((l) => target(l).hash === `#${e.target.id}`) ?? null);
         });
       },
       { rootMargin: "-45% 0px -50% 0px" },
@@ -100,6 +114,34 @@ export function SiteHeader() {
     return () => removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
+  // The agents menu: Escape or a press anywhere else closes it.
+  useEffect(() => {
+    if (!agentsOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setAgentsOpen(false);
+      agentsButton.current?.focus();
+    };
+    const onPress = (e: Event) => !agentsRef.current?.contains(e.target as Node) && setAgentsOpen(false);
+    addEventListener("keydown", onKey);
+    addEventListener("pointerdown", onPress);
+    return () => {
+      removeEventListener("keydown", onKey);
+      removeEventListener("pointerdown", onPress);
+    };
+  }, [agentsOpen]);
+
+  // With a mouse it opens by pointing. A short wait forgives a pointer that slips off the edge.
+  const pointAgents = (e: PointerEvent, open: boolean) => {
+    if (e.pointerType !== "mouse") return;
+    clearTimeout(closing.current);
+    if (open) setAgentsOpen(true);
+    else closing.current = setTimeout(() => setAgentsOpen(false), 180);
+  };
+  const leaveAgents = (e: FocusEvent) => {
+    if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setAgentsOpen(false);
+  };
+
   const closeMenu = () => {
     // Unlock scroll right away so the anchor jump that follows the click works.
     document.body.style.overflow = "";
@@ -117,11 +159,31 @@ export function SiteHeader() {
         </a>
         <nav className="nav__links" aria-label="Main" ref={linksRef}>
           <span className="nav__pill" aria-hidden="true" ref={pillRef} />
-          {navLinks.map((l) => (
-            <a key={l.href} href={l.href}>
-              {l.label}
-            </a>
-          ))}
+          {navLinks.map((l) =>
+            l.href === agentsHref ? (
+              <div key={l.href} className="nav__agents" ref={agentsRef} onPointerEnter={(e) => pointAgents(e, true)} onPointerLeave={(e) => pointAgents(e, false)} onBlur={leaveAgents}>
+                <button
+                  type="button"
+                  ref={agentsButton}
+                  data-nav={l.href}
+                  aria-expanded={agentsOpen}
+                  aria-controls="agents-menu"
+                  // Pointing already opened it for a mouse; a click must not close it again.
+                  onClick={(e) => setAgentsOpen((o) => (e.nativeEvent as globalThis.PointerEvent).pointerType === "mouse" || !o)}
+                >
+                  {l.label}
+                  <Chevron />
+                </button>
+                <div className="agents-menu" id="agents-menu" hidden={!agentsOpen}>
+                  <AgentsMenu onNavigate={() => setAgentsOpen(false)} />
+                </div>
+              </div>
+            ) : (
+              <a key={l.href} href={l.href} data-nav={l.href}>
+                {l.label}
+              </a>
+            ),
+          )}
         </nav>
         <a className="nav__cta2" href={growthCallUrl}>
           <ClayActor sheet="/assets/clay/perch-headphones.webp" className="nav__friend" wait={14} />
@@ -145,11 +207,23 @@ export function SiteHeader() {
         </button>
       </div>
       <div className="sheet" id="sheet" hidden={!menuOpen}>
-        {navLinks.map((l) => (
-          <a key={l.href} href={l.href} onClick={closeMenu}>
-            {l.label}
-          </a>
-        ))}
+        {navLinks.map((l) =>
+          l.href === agentsHref ? (
+            <div key={l.href} className="sheet__agents">
+              <button type="button" aria-expanded={sheetAgents} aria-controls="sheet-agents" onClick={() => setSheetAgents((o) => !o)}>
+                {l.label}
+                <Chevron />
+              </button>
+              <div className="agents-menu" id="sheet-agents" hidden={!sheetAgents}>
+                <AgentsMenu onNavigate={closeMenu} />
+              </div>
+            </div>
+          ) : (
+            <a key={l.href} href={l.href} onClick={closeMenu}>
+              {l.label}
+            </a>
+          ),
+        )}
         <a className="btn btn--primary" href={growthCallUrl} onClick={closeMenu}>
           Start a project
         </a>

@@ -69,14 +69,6 @@ export const serviceSteps: { film: ClayFilmName; title: string; text: string }[]
   },
 ];
 
-/** The four agents, each played by a clay character. */
-export const agents = [
-  { name: "Growth Director", job: "Plans the month", sheet: "/assets/clay/mascot.webp" },
-  { name: "Strategy Agent", job: "Writes hooks and scripts", sheet: "/assets/clay/mascot-sprout.webp" },
-  { name: "Video Agent", job: "Makes the videos", sheet: "/assets/clay/mascot-party.webp" },
-  { name: "Social Agent", job: "Writes and schedules posts", sheet: "/assets/clay/mascot-headphones.webp" },
-];
-
 export const agentWork = [
   "Planning the month",
   "Researching trends and competitors, on Growth and Scale",

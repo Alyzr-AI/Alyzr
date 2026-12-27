@@ -28,12 +28,13 @@
   }
 }
 
-@media (max-width: 1139px) {
+@media (max-width: 1179px) {
   .sheet {
     padding: 16px var(--gut) max(24px, env(safe-area-inset-bottom));
   }
 
-  .sheet .btn {
+  /* Rows keep their height; a long menu scrolls. */
+  .sheet > * {
     flex: none;
   }
 }
@@ -91,7 +92,8 @@ button {
 
 /* Large tablets get the desktop layout, but still need room for a finger. */
 @media (hover: none) and (min-width: 1024px) {
-  .nav__links a {
+  .nav__links > a,
+  .nav__agents button {
     padding-block: 12px;
   }
 

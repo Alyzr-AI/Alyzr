@@ -7,19 +7,35 @@ import { frameAt, moves, TICK } from "./poses";
 
 /**
  * A character that greets when it scrolls into view, waves back at the mouse and hops when pressed. In between it stands still.
- * `label` makes it a button; without one it is only a picture. `wait` delays the greeting, in ticks.
+ * `label` makes it a button; without one it is only a picture. `wait` delays the greeting, in ticks. `lazy` fetches the pictures shortly before they are needed.
  */
-export function ClayActor({ sheet, label, wait = 0, greet = "wave", className, style }: {
+export function ClayActor({ sheet, label, wait = 0, greet = "wave", lazy, className, style }: {
   sheet: string;
   label?: string;
   wait?: number;
   greet?: "wave" | "hop" | "dance";
+  lazy?: boolean;
   className?: string;
   style?: CSSProperties;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const act = useRef<(move: readonly number[]) => void>(() => {});
   const reduced = useReducedMotion();
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !lazy) return;
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        el.style.backgroundImage = `url("${sheet}")`;
+        near.disconnect();
+      },
+      { rootMargin: "900px 0px" },
+    );
+    near.observe(el);
+    return () => near.disconnect();
+  }, [lazy, sheet]);
 
   useEffect(() => {
     const el = ref.current;
@@ -57,7 +73,7 @@ export function ClayActor({ sheet, label, wait = 0, greet = "wave", className, s
     <div
       ref={ref}
       className={cn("clay-actor", className)}
-      style={{ backgroundImage: `url("${sheet}")`, ...style }}
+      style={{ ...(!lazy && { backgroundImage: `url("${sheet}")` }), ...style }}
       onPointerEnter={(e) => {
         if (e.pointerType === "mouse" && !reduced) act.current(moves.wave);
       }}

@@ -6,7 +6,8 @@
 //   18 the footer: one letter of the name each (VAR 0..4), the ground under them (VAR 5), 19 the night world,
 //   20 rooms behind the films (VAR 0 workshop, 1 town, 2 film studio, 3 living room),
 //   21 film scenes (VAR 0 television, 1 coffee, 2 a brief arrives, 3 the billboard, 4 the whole team),
-//   22 the top bar and picture frames (VAR 0 the logo, 1 a pebble, 2 a frame for tall videos).
+//   22 the top bar and picture frames (VAR 0 the logo, 1 a pebble, 2 a frame for tall videos),
+//   23 the four agents, dressed for their work (VAR 0 Growth Director, 1 Strategy, 2 Video, 3 Social).
 // FILM 1 swaps the small stand under a set for a wooden table, ready to put in front of a room.
 #ifndef FILM
 #define FILM 0
@@ -82,7 +83,7 @@ vec2 mascot(vec3 p, float who, vec4 P, vec4 A){
   vec3 f = q - vec3(look, 1.16, .53); f.x = abs(f.x) - .25;
   // Closed eyes are two happy arcs.
   float eye = A.z < .5 ? ball(f, vec3(.078, .115, .055) * (1. + uFace.z)) : max(length(vec2(length(f.xy + vec2(0, .03)) - .08, f.z)) - .024, -f.y - .02);
-#if LAYER == 3 || LAYER == 21 || (LAYER == 16 && VAR == 2)
+#if LAYER == 3 || LAYER == 21 || LAYER == 23 || (LAYER == 16 && VAR == 2)
   if (who > 2.5) { r = pick(r, vec2(ball(f, vec3(.155, .18, .05)), 6.)); eye = A.z < .5 ? ball(f - vec3(0, 0, .035), vec3(.078, .1, .05)) : max(length(vec2(length(f.xy + vec2(0, .03)) - .08, f.z - .05)) - .024, -f.y - .02); }
 #endif
   r = pick(r, vec2(eye, 4.));
@@ -96,7 +97,8 @@ vec2 mascot(vec3 p, float who, vec4 P, vec4 A){
     r = pick(r, vec2(ball(k + vec3(0, .055 * o, -.018), vec3(.085, .05 * o + .005, .035)), 5.));
   } else r = pick(r, vec2(max(length(vec2(length(m.xy) - .105, m.z)) - .021, m.y + .045), 4.));
   if (uFace.y > .01) { vec3 b = f - vec3(0, .17 + .1 * uFace.y, -.015); r = pick(r, vec2(max(length(vec2(length(b.xy + vec2(0, .1)) - .12, b.z)) - .02, abs(b.x) - .075), 4.)); }
-  // Hats.
+  // Hats. The agents bring their own, see agent().
+#if LAYER != 23
   if (who < .5) {        // the logo's second block, worn at an angle
     vec3 h = q - vec3(.16, 1.86, -.02); h.xy = rot(.2 + P.w) * h.xy;
     r = pick(r, vec2(block(h, vec3(.44, .36, .40), .22, .16), 2.));
@@ -125,6 +127,7 @@ vec2 mascot(vec3 p, float who, vec4 P, vec4 A){
     h.x = abs(h.x) - .72;
     r = pick(r, vec2(band, 1.)); r = pick(r, vec2(ball(h, vec3(.16, .27, .25)), 1.));
   }
+#endif
 #endif
   if (uMorph < .999) {
     float lump = ball(p - vec3(.05, .62, .05), vec3(.85, .64, .72));
@@ -198,6 +201,76 @@ vec2 rocket(vec3 p){
   float fl = 1. + .22 * sin(uT * 12.566);
   r = pick(r, vec2(ball(p - vec3(0, -1.15, 0), vec3(.34, .62 * fl, .34)), 5.)); r = pick(r, vec2(ball(p - vec3(0, -1.0, .12), vec3(.2, .4 * fl, .28)), 10.));
   return r;
+}
+#endif
+
+#if LAYER == 23
+vec2 dye(vec2 r, float from, float to){ return abs(r.y - from) < .5 ? vec2(r.x, to) : r; }
+// What an agent wears and holds. Same squash, lean and hop as mascot(), so everything moves with the body.
+vec2 agent(vec3 p, vec4 P, vec4 A){
+  vec2 r = mascot(p, float(VAR), P, A);
+  p.y -= P.z; p.xy = rot(P.y) * p.xy;
+  vec3 s = vec3(1. + P.x * .5, 1. - P.x, 1. + P.x * .5), q = p / s;
+  float body = block(q - vec3(0, .98, 0), vec3(.70 - .07 * q.y, .74, .50), .52, .34);
+  // The hands, and how far each arm is lifted.
+  vec3 hl = q - vec3(-.62, 1.0, .1) - .56 * vec3(-cos(A.x), sin(A.x), .18);
+  vec3 hr = q - vec3(.62, 1.0, .1) - .56 * vec3(cos(A.y), sin(A.y), .18);
+  vec2 k = vec2(1e3, 0.);
+#if VAR == 0
+  // Growth Director: beret, scarf and a megaphone.
+  vec3 h = q - vec3(-.06, 1.7, -.02); h.xy = rot(-.2 + P.w) * h.xy;
+  k = pick(k, vec2(smin(ball(h - vec3(-.07, .13, 0), vec3(.8, .25, .66)), rod(h.xzy, .52, .1), .1), 2.));
+  k = pick(k, vec2(cap(h, vec3(-.07, .34, 0), vec3(-.03, .5, 0), .06), 2.));
+  k = pick(k, vec2(smax(body - .075, abs(q.y - .73 - .05 * q.x) - .1, .08), 5.));
+  vec3 t = q - vec3(.24, .72, .6); t.xy = rot(-.16) * t.xy;
+  k = pick(k, vec2(ball(t, vec3(.14, .12, .1)), 5.)); k = pick(k, vec2(block(t - vec3(0, -.26, -.01), vec3(.12, .25, .06), .07, .05), 5.));
+  vec3 m = hr - vec3(.12, .2, .16); m.xy = rot(-.3 - A.y * .5) * m.xy; m.xz = rot(.75) * m.xz; m /= .48;
+  float cr = mix(.26, .98, clamp((m.x + .8) / 1.7, 0., 1.)), horn = max((length(m.yz) - cr) * .86, abs(m.x - .05) - .85) - .06;
+  k = pick(k, vec2(smax(horn, -max((length(m.yz) - cr + .2) * .86, .3 - m.x), .08) * .48, 3.));
+  k = pick(k, vec2(max(length(m.yz) - cr + .14, abs(m.x - .3) - .08) * .35, 5.));
+  k = pick(k, vec2(ball(m - vec3(-.95, 0, 0), vec3(.28, .38, .38)) * .48, 2.));
+#elif VAR == 1
+  // Strategy Agent: round glasses, a sprout, a big pencil and a script.
+  vec3 h = q - vec3(0, 1.66, 0); h.xy = rot(P.w * 1.5) * h.xy;
+  k = pick(k, vec2(cap(h, vec3(0), vec3(.02, .36, 0), .05), 10.));
+  vec3 l = h - vec3(.02, .42, 0); l.x = abs(l.x) - .24; l.xy = rot(.45) * l.xy; k = pick(k, vec2(ball(l, vec3(.27, .13, .11)), 1.));
+  vec3 g = q - vec3(A.w * .07, 1.19, .6); float gx = abs(g.x);
+  k = pick(k, vec2(length(vec2(length(vec2(gx - .26, g.y)) - .182, g.z)) - .032, 20.));
+  k = pick(k, vec2(cap(vec3(gx, g.yz), vec3(0, .04, .02), vec3(.07, .03, 0), .03), 20.));
+  k = pick(k, vec2(cap(vec3(gx, g.yz), vec3(.46, .03, 0), vec3(.68, .04, -.4), .03), 20.));
+  vec3 m = hr - vec3(.05, .28, .18); m.xy = rot(.22 - A.y * .35) * m.xy;
+  k = pick(k, vec2(rod(m.xzy, .135, .56), 1.)); k = pick(k, vec2(rod((m - vec3(0, -.62, 0)).xzy, .145, .09), 3.)); k = pick(k, vec2(rod((m - vec3(0, -.77, 0)).xzy, .135, .11), 5.));
+  vec3 n = m - vec3(0, .53, 0); k = pick(k, vec2(max((length(n.xz) - .15 * (1. - n.y / .36)) * .9, -n.y) - .01, n.y > .22 ? 20. : 3.));
+  vec3 b = hl - vec3(-.2, .16, .2); b.xy = rot(-.16 + A.x * .35) * b.xy; b.xz = rot(-.25) * b.xz;
+  k = pick(k, vec2(block(b, vec3(.5, .64, .07), .12, .05), 2.)); k = pick(k, vec2(block(b - vec3(0, -.05, .07), vec3(.42, .52, .04), .06, .03), 13.));
+  k = pick(k, vec2(block(b - vec3(0, .58, .09), vec3(.2, .09, .07), .05, .04), 1.));
+  vec3 n2 = b - vec3(0, 0, .115); for (int i = 0; i < 4; i++) { float f = float(i); k = pick(k, vec2(cap(n2, vec3(-.28, .26 - .19 * f, 0), vec3(i == 0 ? .06 : i == 3 ? -.02 : .27, .26 - .19 * f, 0), i == 0 ? .042 : .026), i == 0 ? 5. : 20.)); }
+#elif VAR == 2
+  // Video Agent: a cap, a film camera and a clapperboard.
+  vec3 h = q - vec3(.0, 1.56, .0); h.xy = rot(.1 + P.w) * h.xy;
+  k = pick(k, vec2(smax(ball(h, vec3(.72, .5, .62)), -h.y, .06), 1.)); k = pick(k, vec2(ball(h - vec3(0, .5, 0), vec3(.1, .07, .1)), 5.));
+  vec3 br = h - vec3(.1, .02, .74); br.yz = rot(.3) * br.yz; k = pick(k, vec2(smax(length(br.xz / vec2(1.2, 1.)) - .5, abs(br.y + .22 * br.x * br.x) - .045, .05) * .85, 5.));
+  vec3 m = hr - vec3(.24, .26, .2); m.xy = rot(-.06 - A.y * .3) * m.xy; m.x = -m.x; m.xz = rot(-.75) * m.xz; vec2 c = movieCamera(m / .46); c.x *= .46;
+  k = pick(k, dye(c, 2., 5.));
+  vec3 b = hl - vec3(-.2, .16, .22); b.xy = rot(-.14 + A.x * .35) * b.xy; b.xz = rot(-.2) * b.xz;
+  c = clapper(b / .56, .16 + .5 * clamp(A.x, 0., 1.)); c.x *= .56; k = pick(k, dye(dye(c, 4., 20.), 2., 20.));
+#else
+  // Social Agent: a headset, a phone, a page of the calendar.
+  vec3 h = q - vec3(0, 1.22, .02);
+  k = pick(k, vec2(max(length(vec2(length(h.xy * vec2(1., .92)) - .77, h.z)) - .075, -h.y), 3.)); vec3 e = h; e.x = abs(e.x) - .72; k = pick(k, vec2(ball(e, vec3(.16, .27, .25)), 3.));
+  k = pick(k, vec2(smin(cap(q, vec3(-.76, 1.05, .16), vec3(-.62, .82, .5), .035), cap(q, vec3(-.62, .82, .5), vec3(-.36, .8, .64), .035), .05), 20.)); k = pick(k, vec2(ball(q - vec3(-.3, .8, .66), vec3(.11, .08, .08)), 5.));
+  vec3 m = hr - vec3(.14, .3, .2); m.xy = rot(-.16 - A.y * .3) * m.xy; m.xz = rot(.2) * m.xz;
+  k = pick(k, vec2(block(m, vec3(.37, .66, .08), .13, .06), 20.)); k = pick(k, vec2(block(m - vec3(0, .02, .07), vec3(.3, .55, .04), .09, .03), 13.));
+  k = pick(k, vec2(block(m - vec3(0, .16, .11), vec3(.23, .26, .03), .06, .02), 2.)); k = pick(k, vec2(tri(m - vec3(.01, .16, .16), .2), 3.));
+  k = pick(k, vec2(heart(m - vec3(-.14, -.27, .13), .16), 5.)); k = pick(k, vec2(cap(m, vec3(.04, -.27, .11), vec3(.18, -.27, .11), .028), 11.));
+  vec3 b = hl - vec3(-.16, .18, .2); b.xy = rot(.12 + A.x * .35) * b.xy; b.xz = rot(-.2) * b.xz;
+  k = pick(k, vec2(block(b, vec3(.5, .47, .08), .12, .05), 3.)); k = pick(k, vec2(block(b - vec3(0, .36, .02), vec3(.5, .14, .1), .1, .05), 5.));
+  vec3 rg = b - vec3(0, .5, .02); rg.x = abs(rg.x) - .25; k = pick(k, vec2(cap(rg, vec3(0, -.06, 0), vec3(0, .07, 0), .045), 20.));
+  vec2 id = clamp(floor((b.xy - vec2(0, -.12)) / vec2(.28, .25) + vec2(1.5, 1.)), vec2(0), vec2(2, 1)), at = (id - vec2(1., .5)) * vec2(.28, .25) + vec2(0, -.12);
+  float on = id.x + id.y * 3.; k = pick(k, vec2(block(b - vec3(at, .1), vec3(.095, .085, .04), .04, .025), on == 4. ? 1. : on == 2. ? 5. : 2.));
+#endif
+  k.x *= .8 * min(s.y, 1.);
+  return pick(r, k);
 }
 #endif
 
@@ -573,6 +646,21 @@ vec2 map(vec3 p){
   r = pick(r, vec2(smax(block(p, vec3(5.6, 9.1, .8), 1.7, .5), -box2(p.xy, vec2(4.35, 7.75), .7), .45), uVar));
 #endif
 #endif
+#if LAYER == 23
+  r = agent(p / 1.3, uPose, uPose2); r.x *= 1.3;
+#if VAR == 0
+  { // A board with a plan that goes up.
+    vec3 c = p - vec3(-2.05, 2.15, -1.15); c.xz = rot(-.22) * c.xz;
+    r = pick(r, vec2(block(c, vec3(1.22, .98, .1), .2, .07), 3.)); r = pick(r, vec2(block(c - vec3(0, 0, .09), vec3(1.05, .8, .05), .12, .04), 13.));
+    for (int i = 0; i < 4; i++) { float k = float(i), b = .13 + .13 * k; r = pick(r, vec2(block(c - vec3(-.72 + .42 * k, -.62 + b, .17), vec3(.14, b, .06), .06, .04), i == 0 ? 11. : i == 1 ? 2. : i == 2 ? 10. : 1.)); }
+    vec3 a = c - vec3(0, .12, .2); r = pick(r, vec2(cap(a, vec3(-.76, -.2, 0), vec3(.5, .4, 0), .05), 5.)); a -= vec3(.6, .45, 0); a.xy = rot(-.44) * a.xy; r = pick(r, vec2(tri(a, .3), 5.));
+    vec3 l = p - vec3(-2.05, 0, -1.3); l.x = abs(l.x) - .75; r = pick(r, vec2(cap(l, vec3(0, 1.3, 0), vec3(.2, 0, .1), .07), 19.)); }
+#elif VAR == 3
+  { // Likes on their way up.
+    vec3 c = p - vec3(1.95, 3.75 + .12 * uT, .1); c.xy = rot(-.1) * c.xy;
+    r = pick(r, vec2(smin(block(c, vec3(.62, .46, .16), .3, .1), cap(c, vec3(-.3, -.3, 0), vec3(-.48, -.66, 0), .09), .12), 5.)); r = pick(r, vec2(heart(c - vec3(0, .02, .2), .42), 13.)); }
+#endif
+#endif
 #if LAYER >= 10 && LAYER != 19 && LAYER != 20
   r.x += w * .3;
 #endif
@@ -626,7 +714,7 @@ float prints(vec2 u){
 float bump(vec3 p, vec3 n, float m){
   vec3 a = abs(n);
   vec2 u = a.z > a.x && a.z > a.y ? p.xy : (a.y > a.x ? p.xz : p.zy);
-#if LAYER == 3
+#if LAYER == 3 || LAYER == 23
   float s = 1.9;
 #else
   float s = LAYER >= 10 && LAYER != 19 ? 1.15 : .82;
@@ -699,6 +787,21 @@ void main(){
     col = pow(clamp(col, 0., 1.), vec3(1. / 2.2));
     o = vec4(col, 1.);
   }
+#if LAYER == 23
+  else {
+    // The shadow on the ground, soft at the picture's edges.
+    float tp = (.05 - ro.y) / rd.y; vec3 p = ro + rd * tp;
+    if (p.z > -2.6) {
+      float sh = shadow(p + vec3(0, .02, 0), L);
+      vec2 cc = p.xz / vec2(1.35, .95);
+      float contact = exp(-dot(cc, cc) * 2.2) * (1. - smoothstep(0., .7, uPose.z));
+      float a = 1. - (1. - (1. - sh) * .32) * (1. - contact * .3);
+      vec2 edge = smoothstep(vec2(0.), vec2(.1), f) * smoothstep(vec2(1.), vec2(.86), f);
+      a *= edge.x * edge.y;
+      o = vec4(vec3(.20, .10, .07) * a, a);
+    }
+  }
+#endif
 #if LAYER == 3
   else {
     // Only the shadow the mascot drops on the ground.

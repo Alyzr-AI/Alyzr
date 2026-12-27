@@ -18,6 +18,7 @@ To redraw only part of it, open the page with a list of names:
 - `/?eras=1980s,1990s`
 - `/?nav=all` for the clay logo, top bar and picture frames
 - `/?buttons=all` for the clay buttons
+- `/?agents=all` for the four agents in their work clothes (`/?agents=video` for one)
 - `/?sets=line` or `/?world=3000,` for the landscape
 
 Use a browser with a fast graphics card. `look([frameOf(LOOPS.ugc, 12)])` in the console shows single pictures without saving.
