@@ -7,8 +7,9 @@ export function Faq() {
     <section className="section faq-sec" id="faq" aria-labelledby="faq-h">
       <div className="wrap faq-grid">
         <div className="faq-side">
+          <span className="faq-side__mascot" aria-hidden="true" />
           <p className="faq-side__kicker">FAQ</p>
-          <h2 id="faq-h">Questions founders ask</h2>
+          <h2 id="faq-h">Good questions</h2>
           <p className="sub">Anything else, ask us on the call.</p>
           <a className="faq-side__cta" href={growthCallUrl}>
             <span>

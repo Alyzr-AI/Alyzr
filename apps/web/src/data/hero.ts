@@ -1,4 +1,4 @@
-/* Mock data for the hero's product windows. Not real people or accounts. */
+/* Mock data for the hero's product windows. Not a real client or account. */
 
 export const trendGradients = [
   "linear-gradient(160deg,#ffb020,#ff6a3d)",
@@ -9,66 +9,67 @@ export const trendGradients = [
   "linear-gradient(160deg,#818cf8,#312e81)",
 ];
 
-export const trends = [
-  { hook: "“Stop hiring SDRs before $1M ARR”", meta: "Reels · 2d", views: 1840000 },
-  { hook: "We lost our biggest customer. Here’s why", meta: "TikTok · 1d", views: 962000 },
-  { hook: "Our pricing page, before and after", meta: "LinkedIn · 3d", views: 418000 },
-  { hook: "3 tools I’d cancel today", meta: "Shorts · 9h", views: 271000 },
+/** Scenes of the launch video on the storyboard pane. */
+export const scenes = [
+  { line: "“Your launch gets one first day”", meta: "Scene 1 · Hook", length: "0:04" },
+  { line: "Founder to camera: why we built it", meta: "Scene 2 · Story", length: "0:14" },
+  { line: "The product, in three clicks", meta: "Scene 3 · Demo", length: "0:18" },
+  { line: "Try it today", meta: "Scene 4 · Call to action", length: "0:06" },
 ];
 
-/** Reel captions, shown word by word. Words at index 2 and the last word are highlighted. */
+/** Video captions, shown word by word. Words at index 2 and the last word are highlighted. */
 export const reelCaptions = [
-  ["Stop", "hiring", "SDRs", "before", "your", "content", "works"],
-  ["Your", "buyers", "are", "already", "watching", "you"],
-  ["We", "got", "184", "leads", "from", "one", "reel"],
+  ["Your", "launch", "deserves", "a", "better", "video"],
+  ["Meet", "the", "mascot", "of", "your", "brand"],
+  ["You", "brief.", "Agents", "build.", "You", "approve."],
 ];
 
-/** [initials, role, company, signal] */
-export const leadPeople: [string, string, string, string][] = [
-  ["RK", "Head of Growth", "Series A fintech", "Watched 3 reels"],
-  ["MA", "Founder", "Seed devtools", "Commented “pricing?”"],
-  ["JL", "VP Sales", "Logistics SaaS", "Saved 2 reels"],
-  ["SO", "COO", "Healthtech, 60 people", "Visited your profile"],
-  ["DN", "Marketing lead", "D2C brand", "Shared a reel"],
-  ["TB", "CEO", "HR tech, Series B", "Watched to the end twice"],
+/** [platform initials, video, platform, slot] */
+export const postQueue: [string, string, string, string][] = [
+  ["IG", "Claymation short", "Instagram", "Tue 9:00"],
+  ["YT", "Launch video", "YouTube", "Wed 17:00"],
+  ["LI", "Founder clip", "LinkedIn", "Thu 8:30"],
+  ["X", "Motion reel", "X", "Thu 12:00"],
+  ["IG", "Ad video", "Instagram", "Fri 9:00"],
+  ["YT", "Product explainer", "YouTube", "Fri 17:00"],
 ];
 
 export const calendarRows = [
-  { channel: "Reels", events: [{ label: "Pricing teardown", tone: "a", cols: "2/4" }, { label: "Founder Q&A", tone: "i", cols: "5/7" }] },
-  { channel: "LinkedIn", events: [{ label: "Hiring mistakes", tone: "i", cols: "3/5" }] },
-  { channel: "Shorts", events: [{ label: "Hook test", tone: "a", cols: "2/3" }, { label: "Launch week diary", tone: "a", cols: "4/6", live: true }] },
-  { channel: "X", events: [{ label: "Thread", tone: "i", cols: "6/7" }] },
+  { channel: "Instagram", events: [{ label: "Claymation short", tone: "a", cols: "2/4" }, { label: "Ad video", tone: "i", cols: "5/7" }] },
+  { channel: "YouTube", events: [{ label: "Launch video", tone: "i", cols: "3/5" }] },
+  { channel: "LinkedIn", events: [{ label: "Post", tone: "a", cols: "2/3" }, { label: "Founder clip", tone: "a", cols: "4/6", live: true }] },
+  { channel: "X", events: [{ label: "Post", tone: "i", cols: "6/7" }] },
 ] as const;
 
-export const inboxRows = [
-  { initials: "RK", role: "Head of Growth", company: "Series A fintech" },
-  { initials: "MA", role: "Founder", company: "Seed devtools", on: true },
-  { initials: "JL", role: "VP Sales", company: "Logistics SaaS" },
-  { initials: "SO", role: "COO", company: "Healthtech" },
-  { initials: "DN", role: "Marketing lead", company: "D2C brand" },
+export const approvalRows = [
+  { id: "LV", title: "Launch video", note: "Founder, 0:42" },
+  { id: "CS", title: "Claymation short", note: "Mascot, 0:15", on: true },
+  { id: "AD", title: "Ad video", note: "Vertical, 0:20" },
+  { id: "MR", title: "Motion reel", note: "Feature drop, 0:18" },
+  { id: "EX", title: "Product explainer", note: "Demo, 0:35" },
 ];
 
-/** "Before" side of the hero landing: the lead sheet and notes a founder keeps by hand. Mock data. */
+/** "Before" side of the hero landing: the tracker and notes a founder keeps by hand. Mock data. */
 export const beforeSheet = {
-  file: "leads_final_v3.csv",
-  columns: ["Name", "Company", "Email", "Status"],
+  file: "video_plan_v3.csv",
+  columns: ["Video", "Who", "Due", "Status"],
   rows: [
-    ["R. Kapoor", "Fintech, Series A", "r.kapoor@…", "Bounced"],
-    ["M. Alvarez", "Devtools, seed", "info@…", "No reply"],
-    ["J. Lin", "Logistics SaaS", "jlin@…", "Bounced"],
-    ["S. Okafor", "Healthtech", "contact@…", "Wrong person"],
-    ["D. Novak", "D2C brand", "d.novak@…", "No reply"],
-    ["T. Brooks", "HR tech", "tb@…", "Bounced"],
-    ["A. Rossi", "?", "", "?"],
+    ["Launch video", "Freelancer 1", "Mon", "Late"],
+    ["Ad video, v4", "Agency", "Tue", "Waiting"],
+    ["Mascot", "Nobody yet", "?", "Late"],
+    ["Demo clip", "Me", "Wed", "Not started"],
+    ["Podcast cut", "Freelancer 2", "Thu", "Waiting"],
+    ["Product reel", "Me", "Fri", "Late"],
+    ["LinkedIn posts", "Me", "", "?"],
   ],
 } as const;
 
 export const beforeNotes = {
   file: "post-ideas.txt",
   lines: [
-    { text: "what is trending this week??", done: false },
-    { text: "pricing reel (film tues)", done: true },
+    { text: "what do we post this week??", done: false },
+    { text: "record launch video (tues)", done: true },
     { text: "find an editor", done: false },
-    { text: "buy a new lead list", done: false },
+    { text: "ask about claymation prices", done: false },
   ],
 } as const;

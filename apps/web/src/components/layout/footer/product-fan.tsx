@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { boardColumns, captionBlocks, hookStyles, verifiedInbox, videoClips } from "@/data/closing";
+import { boardColumns, captionBlocks, hookStyles, readyPosts, videoClips } from "@/data/closing";
 import { useReducedMotion } from "@/hooks/use-media-query";
 
 function WindowBar({ title, children }: { title: string; children?: React.ReactNode }) {
@@ -31,21 +31,21 @@ function pointAt(win: HTMLElement | null, el: HTMLElement | null) {
 }
 
 /**
- * Three product windows (content board, verified leads, reel editor) that rise once the band scrolls into view.
- * A cursor then works in the editor (tries hook styles, approves the reel) and in the leads inbox (sends intros).
+ * Three product windows (content board, posts to schedule, reel editor) that rise once the band scrolls into view.
+ * A cursor then works in the editor (tries hook styles, approves the reel) and in the posts window (schedules them).
  */
 export function ProductFan() {
   const reduce = useReducedMotion();
   const fanRef = useRef<HTMLDivElement>(null);
   const editorWin = useRef<HTMLDivElement>(null);
-  const inboxWin = useRef<HTMLDivElement>(null);
+  const postsWin = useRef<HTMLDivElement>(null);
   const chips = useRef<(HTMLElement | null)[]>([]);
   const approve = useRef<HTMLElement>(null);
   const badges = useRef<(HTMLElement | null)[]>([]);
   const [seen, setSeen] = useState(false);
   const [hook, setHook] = useState(0);
   const [approved, setApproved] = useState(false);
-  const [lead, setLead] = useState({ on: 1, sent: [] as number[] });
+  const [posts, setPosts] = useState({ on: 1, sent: [] as number[] });
   const [curC, setCurC] = useState<Cursor>({ x: 520, y: 250, press: false });
   const [curR, setCurR] = useState<Cursor>({ x: 300, y: 150, press: false });
 
@@ -101,7 +101,7 @@ export function ProductFan() {
     return () => timers.forEach(clearTimeout);
   }, [seen, reduce]);
 
-  // The inbox script: open a lead and send the intro, three leads in turn.
+  // The posts script: open an approved post and schedule it, three posts in turn.
   useEffect(() => {
     if (!seen || reduce) return;
     const timers: ReturnType<typeof setTimeout>[] = [];
@@ -110,16 +110,16 @@ export function ProductFan() {
       [1, 2, 3].forEach((row, i) => {
         const t = 1600 + i * 2600;
         at(t, () => {
-          const p = pointAt(inboxWin.current, badges.current[row]);
+          const p = pointAt(postsWin.current, badges.current[row]);
           if (p) setCurR((c) => ({ ...c, ...p }));
         });
         at(t + 900, () => setCurR((c) => ({ ...c, press: true })));
         at(t + 1040, () => {
           setCurR((c) => ({ ...c, press: false }));
-          setLead((l) => ({ on: row, sent: [...l.sent, row] }));
+          setPosts((l) => ({ on: row, sent: [...l.sent, row] }));
         });
       });
-      at(1600 + 3 * 2600 + 600, () => setLead({ on: 1, sent: [] }));
+      at(1600 + 3 * 2600 + 600, () => setPosts({ on: 1, sent: [] }));
       at(1600 + 3 * 2600 + 900, run);
     };
     run();
@@ -149,23 +149,23 @@ export function ProductFan() {
         </div>
         <span className="cursor cursor--l" />
       </div>
-      <div className="win win--r" ref={inboxWin}>
-        <WindowBar title="Verified leads" />
+      <div className="win win--r" ref={postsWin}>
+        <WindowBar title="Ready to schedule" />
         <ul className="inbox">
-          {verifiedInbox.map(([initials, role, company], i) => (
-            <li key={initials} className={i === lead.on ? "on" : undefined}>
+          {readyPosts.map(([initials, title, slot], i) => (
+            <li key={title} className={i === posts.on ? "on" : undefined}>
               <span className="avatar">{initials}</span>
               <span>
-                <b>{role}</b>
-                <small>{company}</small>
+                <b>{title}</b>
+                <small>{slot}</small>
               </span>
               <em
-                className={lead.sent.includes(i) ? "is-sent" : undefined}
+                className={posts.sent.includes(i) ? "is-sent" : undefined}
                 ref={(el) => {
                   badges.current[i] = el;
                 }}
               >
-                {lead.sent.includes(i) ? "Intro sent" : "Verified"}
+                {posts.sent.includes(i) ? "Scheduled" : "Approved"}
               </em>
             </li>
           ))}

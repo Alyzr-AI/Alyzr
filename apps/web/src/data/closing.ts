@@ -24,18 +24,18 @@ export const boardColumns = [
     count: 4,
     cards: [
       { thumb: 6, title: "Our first 100 users" },
-      { thumb: 1, title: "Cold email is dead" },
+      { thumb: 1, title: "Claymation teaser" },
     ],
   },
 ];
 
-/** [initials, role, company]. The second row is the one being hovered. */
-export const verifiedInbox: [string, string, string][] = [
-  ["RK", "Head of Growth", "Series A fintech"],
-  ["MA", "Founder", "Seed devtools"],
-  ["JL", "VP Sales", "Logistics SaaS"],
-  ["SO", "COO", "Healthtech"],
-  ["TB", "CEO", "HR tech"],
+/** [platform initials, video, platform and slot]. The second row is the one being hovered. */
+export const readyPosts: [string, string, string][] = [
+  ["IG", "Claymation short", "Instagram · Tue 9:00"],
+  ["YT", "Launch video", "YouTube · Wed 17:00"],
+  ["LI", "Founder clip", "LinkedIn · Thu 8:30"],
+  ["X", "Motion reel", "X · Thu 12:00"],
+  ["IG", "Ad video", "Instagram · Fri 9:00"],
 ];
 
 /** Editor timeline: relative widths of the clips and caption blocks. */

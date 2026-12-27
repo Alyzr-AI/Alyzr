@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowIcon } from "@/components/icons/arrow-icon";
+import { ClaySet } from "@/components/clay/clay-set";
 import { situations } from "@/data/managed-service";
 import { formatUsd, plans } from "@/data/pricing";
 
@@ -8,15 +9,16 @@ export function Situations() {
   return (
     <section className="ms-sec ms-sec--alt" aria-labelledby="fit-h">
       <div className="wrap">
-        <div className="section-head">
-          <h2 id="fit-h">Which one sounds like you?</h2>
-        </div>
+        <h2 id="fit-h" className="big-h">
+          Which one sounds like you?
+        </h2>
         <ul className="ms-fit">
           {situations.map((s) => {
             const plan = plans.find((p) => p.id === s.plan)!;
             return (
               <li key={s.plan}>
-                <Link className="panel ms-fit__card" href="/#pricing">
+                <Link className={`panel ms-fit__card ms-fit__card--${s.plan}`} href="/#pricing">
+                  <ClaySet name={`plan-${s.plan}`} hoverRoot=".ms-fit__card" />
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
                   <span className="ms-fit__plan">

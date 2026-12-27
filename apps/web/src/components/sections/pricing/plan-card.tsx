@@ -1,60 +1,43 @@
-import { Spotlight } from "@alyzr/ui/components/spotlight";
+import { ClaySet } from "@/components/clay/clay-set";
 import { ArrowIcon } from "@/components/icons/arrow-icon";
 import { formatUsd, type Plan } from "@/data/pricing";
-import { AgentGlyph } from "./agent-glyph";
 
-/** One monthly plan: what it is, who it is for, the price, what is included and the fine print. */
-export function PlanCard({ plan, index }: { plan: Plan; index: number }) {
-  const [currency, amount] = [formatUsd(plan.price).slice(0, 1), formatUsd(plan.price).slice(1)];
+/** One monthly plan: a clay scene with the name and price, the button, then everything included. */
+export function PlanCard({ plan }: { plan: Plan }) {
   const featured = Boolean(plan.badge);
   return (
-    <Spotlight
-      as="article"
-      className={`plan plan--${plan.agent}${featured ? " plan--featured" : ""}`}
-      aria-labelledby={`plan-${plan.id}`}
-    >
-      <div className="plan__top">
-        <AgentGlyph agent={plan.agent} />
-        <span className="plan__kicker">
-          {String(index + 1).padStart(2, "0")} / {plan.label}
-        </span>
-        {plan.badge && <span className="plan__badge">{plan.badge}</span>}
-      </div>
-
-      <h3 className="plan__name" id={`plan-${plan.id}`}>
-        {plan.name}
-      </h3>
-      <p className="plan__desc">{plan.description}</p>
-
-      <div className="plan__pricing">
+    <article className={`plan plan--${plan.id}${featured ? " plan--featured" : ""}`} aria-labelledby={`plan-${plan.id}`}>
+      <div className="plan__scene">
+        <ClaySet name={`plan-${plan.id}`} hoverRoot=".plan" />
+        <div className="plan__head">
+          <h3 id={`plan-${plan.id}`}>{plan.name}</h3>
+          {plan.badge && <span className="plan__badge">{plan.badge}</span>}
+          <p>{plan.description}</p>
+        </div>
         <p className="plan__price">
-          <span className="plan__cur">{currency}</span>
-          <span className="plan__amount">{amount}</span>
-          <span className="plan__per">/month</span>
+          <b>{formatUsd(plan.price)}</b>
+          <span>per month</span>
         </p>
-        <p className="plan__annual">or {formatUsd(plan.annual)}/mo billed annually</p>
       </div>
-
-      <p className="plan__best">
-        <span className="plan__label">Best for</span>
-        {plan.bestFor}
-      </p>
-
-      <ul className="plan__list">
-        {plan.features.map((f) => (
-          <li key={f}>{f}</li>
-        ))}
-      </ul>
-
-      <p className="plan__note">
-        <span className="plan__label">Your time</span>
-        {plan.yourTime}
-      </p>
-
       <a className={`btn ${featured ? "btn--primary" : "btn--secondary"} plan__btn`} href={plan.cta.href}>
         {plan.cta.label}
         <ArrowIcon />
       </a>
-    </Spotlight>
+      <p className="plan__label">What’s included</p>
+      <ul className="plan__list">
+        {plan.features.map((f) => (
+          <li key={f.text} className={f.tag === "Coming soon" ? "is-soon" : undefined}>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3.4 8.6 6.5 11.6 12.8 4.8" />
+            </svg>
+            <span>
+              {f.lead && <b>{f.lead} </b>}
+              {f.text}{" "}
+              {f.tag && <i>{f.tag}</i>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </article>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Manrope, Outfit } from "next/font/google";
+import { Abril_Fatface, Anton, JetBrains_Mono, Manrope, Outfit } from "next/font/google";
 import { BrandSprite } from "@alyzr/ui/brand";
 import "./globals.css";
 
@@ -29,17 +29,23 @@ const jetbrainsMono = JetBrains_Mono({
   adjustFontFallback: false,
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+// Only for two years in the timeline of ads, so they load when that section needs them.
+const abril = Abril_Fatface({ subsets: ["latin"], weight: "400", variable: "--font-abril", display: "swap", preload: false });
+const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton", display: "swap", preload: false });
+
+/** Base for absolute links in the meta tags, such as og:image. Always the public address, also in previews. */
+const siteUrl = "https://alyzr.tech";
+const title = "Alyzr: A specialized team of AI agents building your brand";
+const description =
+  "Launch videos, ads, claymation, mascots and social content. Made by our agents, finished by our team, posted for you.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Alyzr: AI Growth team for startups",
-  description:
-    "Two AI agents for founders: one builds your audience on Instagram, LinkedIn and X, the other finds verified buyers and books meetings.",
+  title,
+  description,
   openGraph: {
-    title: "Alyzr: AI growth team for startups",
-    description:
-      "A Social agent that builds your founder brand on X, LinkedIn and Instagram, and a Leads agent that finds verified buyers and books meetings.",
+    title,
+    description,
     type: "website",
     images: ["/brand/icon.png"],
   },
@@ -61,7 +67,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${manrope.variable} ${outfit.variable} ${jetbrainsMono.variable}`}
+      className={`${manrope.variable} ${outfit.variable} ${jetbrainsMono.variable} ${abril.variable} ${anton.variable}`}
     >
       <body>
         <BrandSprite />

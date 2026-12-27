@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { LogoMark } from "@alyzr/ui/brand";
 import { ArrowIcon } from "@/components/icons/arrow-icon";
-import { bookCallHref, howItWorksHref } from "@/data/navigation";
-import { beforeNotes, beforeSheet, calendarRows, inboxRows } from "@/data/hero";
+import { growthCallUrl, howItWorksHref } from "@/data/navigation";
+import { approvalRows, beforeNotes, beforeSheet, calendarRows } from "@/data/hero";
 import { HeroPlatforms } from "./hero-platforms";
 import { HeroStage } from "./hero-stage";
-import { LeadRows } from "./lead-rows";
+import { PostRows } from "./post-rows";
 import { ReelPreview } from "./reel-preview";
-import { TrendList } from "./trend-list";
+import { SceneList } from "./scene-list";
 
 export function Hero() {
   return (
@@ -17,24 +17,24 @@ export function Hero() {
           <>
             <p className="pill-label hero__label e1">
               <LogoMark />
-              AI growth team for startups
+              AI agents, reviewed by people
             </p>
             <h1 id="hero-h" className="e2">
               <span className="hero__line">
-                We build your <span className="c-amber">audience</span>
+                A specialized team of <span className="c-amber">AI agents</span>,
               </span>{" "}
               <span className="hero__line">
-                and find your <span className="c-indigo">buyers</span>.
+                building your <span className="c-indigo">brand</span>.
               </span>
             </h1>
             <HeroPlatforms className="e3" />
             <p className="lead hero__sub e3">
-              AI agents that write your posts, join the right conversations, find verified buyers and book meetings.
-              Checked by our team, approved by you.
+              Launch videos, ad videos, claymation and social content for seed to Series A tech startups.
             </p>
+            <p className="hero__how e3">You brief. Agents build. We review. You approve.</p>
             <div className="btn-row e4">
-              <a className="btn btn--primary" href={bookCallHref}>
-                Get your free Growth Snapshot
+              <a className="btn btn--primary" href={growthCallUrl}>
+                Book a call
                 <ArrowIcon />
               </a>
               <Link className="btn btn--secondary" href={howItWorksHref}>
@@ -45,10 +45,10 @@ export function Hero() {
         }
         left={<ContentCalendar />}
         center={<GrowthConsole />}
-        right={<LeadInbox />}
+        right={<ApprovalList />}
         landing={
           <h2 className="hs__title" id="hs-h">
-            Most founders do growth by hand. <span className="muted">With Alyzr, you just approve.</span>
+            Most founders make every video by hand. <span className="muted">With Alyzr, you just approve.</span>
           </h2>
         }
         before={<BeforeDesk />}
@@ -99,19 +99,19 @@ function ContentCalendar() {
   );
 }
 
-function LeadInbox() {
+function ApprovalList() {
   return (
     <>
-      <WindowBar title="Lead inbox" chip="12 new" ok />
+      <WindowBar title="Ready for you" chip="5 to approve" ok />
       <ul className="inbox">
-        {inboxRows.map((r) => (
-          <li key={r.initials} className={"on" in r && r.on ? "on" : undefined}>
-            <span className="avatar">{r.initials}</span>
+        {approvalRows.map((r) => (
+          <li key={r.id} className={"on" in r && r.on ? "on" : undefined}>
+            <span className="avatar">{r.id}</span>
             <span>
-              <b>{r.role}</b>
-              <small>{r.company}</small>
+              <b>{r.title}</b>
+              <small>{r.note}</small>
             </span>
-            <em>Verified</em>
+            <em>Reviewed</em>
           </li>
         ))}
       </ul>
@@ -125,7 +125,7 @@ function GrowthConsole() {
     <div
       className="app"
       role="img"
-      aria-label="The Alyzr console: trending posts in a niche, a reel being edited from one of them, and viewers turning into verified leads"
+      aria-label="The Alyzr console: the storyboard of a launch video, the video being edited, and approved posts being scheduled"
     >
       <div className="app__bar">
         <span className="app__dots">
@@ -133,36 +133,36 @@ function GrowthConsole() {
           <i />
           <i />
         </span>
-        <span className="app__path">alyzr / your-startup / growth</span>
+        <span className="app__path">alyzr / your-startup / launch</span>
         <span className="app__status">
-          <span className="live-dot" />2 agents running
+          <span className="live-dot" />4 agents working
         </span>
       </div>
       <div className="app__body">
         <div className="pane pane--trends">
           <div className="pane__head">
-            <span className="tag tag--amber">Social agent</span>
-            <span className="mono dim">Trending · B2B SaaS</span>
+            <span className="tag tag--amber">Strategy Agent</span>
+            <span className="mono dim">Storyboard</span>
           </div>
-          <TrendList />
+          <SceneList />
         </div>
         <ReelPreview />
-        <div className="pane pane--leads">
+        <div className="pane pane--posts">
           <div className="pane__head">
-            <span className="tag tag--indigo">Leads agent</span>
-            <span className="mono dim">Viewers → verified leads</span>
+            <span className="tag tag--indigo">Social Agent</span>
+            <span className="mono dim">Approved → scheduled</span>
           </div>
-          <LeadRows />
+          <PostRows />
         </div>
       </div>
     </div>
   );
 }
 
-/** The "Before" picture: a lead sheet full of bounces and a notes file of post ideas. */
+/** The "Before" picture: a video tracker full of late items and a notes file of post ideas. */
 function BeforeDesk() {
   return (
-    <div className="desk" aria-label="Before Alyzr: a spreadsheet of leads, many bounced, and a notes file of post ideas" role="img">
+    <div className="desk" aria-label="Before Alyzr: a spreadsheet of videos, many of them late, and a notes file of post ideas" role="img">
       <div className="xl">
         <div className="xl__bar">
           <span>{beforeSheet.file}</span>
@@ -172,7 +172,7 @@ function BeforeDesk() {
         </div>
         <div className="xl__fx">
           <b>fx</b>
-          {'=IF(D2="Bounced", "find new email", "")'}
+          {'=IF(D2="Late", "ask again", "")'}
         </div>
         <table>
           <thead>
@@ -188,7 +188,7 @@ function BeforeDesk() {
               <tr key={row[0]}>
                 <td>{i + 2}</td>
                 {row.map((cell, j) => (
-                  <td key={j} className={j === 3 ? `st st--${cell === "Bounced" ? "bad" : "meh"}` : undefined}>
+                  <td key={j} className={j === 3 ? `st st--${cell === "Late" ? "bad" : "meh"}` : undefined}>
                     {cell}
                   </td>
                 ))}

@@ -1,48 +1,26 @@
-/* Copy and mock data for the two agent sections (social and leads). */
+/* The four agents, in the order they work. The sample plan, storyboard and posts are mock data. */
 
-export type AgentStep = { title: string; text: string };
+export type AgentId = "director" | "strategy" | "video" | "social";
 
-/* ---------- Social agent ---------- */
-
-export const socialSteps: AgentStep[] = [
-  {
-    title: "Learns your voice",
-    text: "We capture your story, tone, goals and audience into a Founder Profile, including topics you never want to touch. Every draft sounds like you, not like generic AI.",
-  },
-  {
-    title: "Turns your week into content",
-    text: "Your weekly voice note becomes post ideas, then platform-specific content: X threads, LinkedIn stories and carousels, Instagram reels and captions. It also spots trending topics so you join conversations at the right time.",
-  },
-  {
-    title: "Grows your reach",
-    text: "It drafts thoughtful comments on posts by founders, investors and customers you want to reach, suggests replies to your comments and DMs, and reports monthly on reach, followers, inbound DMs and what worked.",
-  },
+/** tone: a = amber, i = indigo. */
+export const agents: { id: AgentId; name: string; text: string; tone: "a" | "i" }[] = [
+  { id: "director", name: "Growth Director", text: "Leads the team, plans your month and checks the work.", tone: "a" },
+  { id: "strategy", name: "Strategy Agent", text: "Research, hooks, scripts and storyboards.", tone: "i" },
+  { id: "video", name: "Video Agent", text: "Launch videos, ad videos, claymation and motion reels.", tone: "a" },
+  { id: "social", name: "Social Agent", text: "Writes posts and auto-schedules them after your approval.", tone: "i" },
 ];
 
-/* ---------- Leads agent ---------- */
-
-export const leadChecks = [
-  "Watched 3 of your reels, commented on one",
-  "Works there: found on the company’s team page",
-  "Email pattern matched, mailbox answers",
-  "Fits your buyer: role, size, stage",
+export const monthPlan = [
+  { week: "Week 1", items: ["Launch video"] },
+  { week: "Week 2", items: ["Ad video", "Motion reel"] },
+  { week: "Week 3", items: ["Claymation short", "Ad video"] },
+  { week: "Week 4", items: ["Product clip", "Motion reel"] },
 ];
 
-/** The funnel on the left of the flow panel. */
-export const leadSources = [
-  { count: "12,480", label: "Viewers" },
-  { count: "1,906", label: "Engaged" },
-  { count: "611", label: "Match your buyer" },
-];
+export const storyboard = ["Hook", "Problem", "Product", "Call to action"];
 
-/** Verified leads shown before the counter starts ticking up. */
-export const VERIFIED_START = 184;
-
-export const leadsSteps: AgentStep[] = [
-  { title: "Reads the audience", text: "Likes, comments, saves and profile visits on your content become buying signals." },
-  {
-    title: "Verifies every person",
-    text: "Role, company and inbox are checked before a lead reaches you. Guesses are dropped.",
-  },
-  { title: "Starts the conversation", text: "Writes a first message from what they watched, sent only after you approve it." },
+export const scheduledPosts = [
+  { platform: "Instagram", title: "Claymation short", time: "Tue 9:00" },
+  { platform: "YouTube", title: "Launch video", time: "Wed 17:00" },
+  { platform: "LinkedIn", title: "Founder post", time: "Thu 8:30" },
 ];

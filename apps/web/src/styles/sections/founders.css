@@ -1,0 +1,141 @@
+/* Founders: a short hello next to their two films in clay picture frames. */
+
+.founders {
+  background: linear-gradient(color-mix(in srgb, var(--amber) 14%, var(--bg)) 40%, var(--bg));
+}
+
+.founders__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(32px, 6vw, 110px);
+}
+
+.founders__copy .big-h {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.founders__copy p {
+  max-width: 24ch;
+  margin: 0 0 32px;
+  font-size: 21px;
+  line-height: 1.4;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+.founders__films {
+  /* Both frames, their characters and names fit on the screen. */
+  --w: min(25vw / var(--z), 62vh / var(--z) * 11.8 / 18.8, 370px);
+  list-style: none;
+  margin: 0;
+  padding: calc(var(--w) * .28) 0 0;
+  display: flex;
+  gap: clamp(16px, 2.4vw, 40px);
+}
+
+.founders__film {
+  position: relative;
+  width: var(--w);
+  --size: 46%;
+}
+
+.founders__film--amber {
+  rotate: -1.6deg;
+}
+
+.founders__film--indigo {
+  rotate: 1.6deg;
+  translate: 0 18px;
+}
+
+/* The frame lies over the film's edges. Same proportions as frame() in tools/clay/render.html. */
+.founders__film .work-video__btn {
+  aspect-ratio: 11.8/18.8;
+  background: none;
+  border-radius: calc(var(--w) * .15);
+  overflow: visible;
+  filter: drop-shadow(0 26px 26px rgba(90, 50, 10, .24));
+}
+
+.founders__film .work-video__btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--frame) center/100% 100% no-repeat;
+}
+
+.founders__film--amber {
+  --frame: url("/assets/clay/frame-amber.webp");
+}
+
+.founders__film--indigo {
+  --frame: url("/assets/clay/frame-indigo.webp");
+}
+
+.founders__film .work-video video {
+  position: absolute;
+  left: 10.5%;
+  top: 7%;
+  width: 79%;
+  height: 86%;
+  border-radius: calc(var(--w) * .07);
+}
+
+.founders__film .work-video__icon {
+  z-index: 1;
+  left: auto;
+  right: 17%;
+  bottom: 11%;
+}
+
+.founders__film figcaption {
+  padding-top: 12px;
+  text-align: center;
+}
+
+.founders__film figcaption b {
+  font-size: 24px;
+  letter-spacing: -.02em;
+}
+
+.founders__film figcaption span {
+  font-size: 16px;
+}
+
+@media (max-width: 899px) {
+  .founders__grid {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 8px;
+  }
+
+  .founders__copy,
+  .founders__copy .big-h {
+    text-align: center;
+  }
+
+  .founders__copy p {
+    max-width: none;
+    margin-bottom: 24px;
+    font-size: 18px;
+  }
+
+  .founders__films {
+    --w: min(43vw, 320px);
+    gap: 3vw;
+  }
+}
+
+@media (max-width: 519px) {
+  .founders__film .work-video__icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+  }
+
+  .founders__film figcaption b {
+    font-size: 20px;
+  }
+}

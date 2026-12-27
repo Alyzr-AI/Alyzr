@@ -1,24 +1,24 @@
-/** Before / after Alyzr. "hire" marks steps that mean a new hire. */
+/** Before / after Alyzr. "hire" marks steps that mean a new hire. The section head counts both lists. */
 export const beforeSteps = [
-  { text: "Hire a content marketer", hire: true },
+  { text: "Hire a content strategist", hire: true },
   { text: "Hire a video editor", hire: true },
-  { text: "Guess what to post this week" },
-  { text: "Film, edit and caption every reel" },
-  { text: "Post and hope buyers see it" },
-  { text: "Buy a lead list" },
-  { text: "Hire an SDR to clean it up", hire: true },
-  { text: "Send cold emails, half of them bounce" },
-  { text: "Never learn which viewer was a buyer" },
+  { text: "Hire a motion designer", hire: true },
+  { text: "Guess what to make this month" },
+  { text: "Write every script yourself" },
+  { text: "Chase everyone for one launch video" },
+  { text: "Pay an agency for the ad videos" },
+  { text: "Post by hand on four platforms" },
+  { text: "Run out of ideas and start over" },
 ];
 
 export const afterSteps = [
-  { text: "Tell us your niche and your buyer", by: "One call" },
-  { text: "Approve posts and reels written from your weekly voice note", by: "Social agent" },
-  { text: "Get verified leads from the people who watched them", by: "Leads agent" },
+  { text: "Send us your brief", by: "You" },
+  { text: "Agents script, build and edit it, and our team reviews it", by: "Four agents and our team" },
+  { text: "Approve it, and your posts go out on schedule", by: "Social Agent" },
 ];
 
 export const afterGains = [
-  { label: "Content ideas", was: "guesswork", now: "your weekly voice note" },
-  { label: "Leads", was: "bought lists", now: "people who watched you" },
-  { label: "Checked", was: "after the bounce", now: "before anything is sent" },
+  { label: "Ideas", was: "guesswork", now: "a plan for the month" },
+  { label: "Videos", was: "when there is time", now: "a set number every month" },
+  { label: "Posting", was: "by hand", now: "scheduled once you approve" },
 ];

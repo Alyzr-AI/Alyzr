@@ -10,7 +10,7 @@ export function BeforeAfter() {
       <div className="wrap">
         <div className="section-head">
           <h2 id="compare-h">
-            Your growth work, before and after Alyzr.{" "}
+            Your content, before and after Alyzr.{" "}
             <span className="muted">Same goal, a third of the steps and nobody new on payroll.</span>
           </h2>
         </div>

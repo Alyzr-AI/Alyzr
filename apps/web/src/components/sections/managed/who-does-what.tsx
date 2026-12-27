@@ -1,14 +1,23 @@
-import { agentWork, peopleWork } from "@/data/managed-service";
+import { ClayActor } from "@/components/clay/clay-actor";
+import { agents, agentWork, peopleWork } from "@/data/managed-service";
 
+/** Four agents, each a clay character, then what they do next to what the team does. */
 export function WhoDoesWhat() {
   return (
     <section className="ms-sec ms-sec--alt" aria-labelledby="who-h">
       <div className="wrap">
-        <div className="section-head">
-          <h2 id="who-h">
-            Agents do the repetitive part. <span className="muted">People make the calls.</span>
-          </h2>
-        </div>
+        <h2 id="who-h" className="big-h">
+          Four agents make it. People check it.
+        </h2>
+        <ul className="ms-crew">
+          {agents.map((a, i) => (
+            <li key={a.name}>
+              <ClayActor sheet={a.sheet} label={`Make the ${a.name} jump`} wait={i * 5} />
+              <h3>{a.name}</h3>
+              <p>{a.job}</p>
+            </li>
+          ))}
+        </ul>
         <div className="ms-who">
           <div className="panel ms-who__agents">
             <h3>What the agents do</h3>
@@ -28,7 +37,6 @@ export function WhoDoesWhat() {
                 </div>
               ))}
             </dl>
-            <p>On Growth, one dedicated operator runs your account and coordinates both agents.</p>
           </div>
         </div>
       </div>

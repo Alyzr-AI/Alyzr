@@ -2,6 +2,8 @@
   Copy for the Managed service page. Every deliverable here comes from the plans in data/pricing.ts;
   change it there first. The week and the plays are examples, and the page labels them that way.
 */
+import type { ClayFilmName } from "@/components/clay/clay-film";
+import type { PlanId } from "./pricing";
 
 export type Lane = "you" | "people" | "agents";
 
@@ -15,114 +17,130 @@ export const weekLanes: { id: Lane; name: string; items: WeekItem[] }[] = [
     id: "you",
     name: "You",
     items: [
-      { day: 1, span: 1, text: "5-minute voice note" },
-      { day: 3, span: 1, text: "Approve the drafts" },
-      { day: 5, span: 1, text: "20-minute call" },
+      { day: 1, span: 1, text: "Send your brief" },
+      { day: 4, span: 1, text: "Approve the work" },
     ],
   },
   {
     id: "people",
     name: "Our team",
     items: [
-      { day: 2, span: 2, text: "Check voice, facts and brand risk" },
-      { day: 4, span: 2, text: "Handle replies and book meetings" },
+      { day: 2, span: 1, text: "Check the scripts" },
+      { day: 3, span: 1, text: "Review the videos" },
     ],
   },
   {
     id: "agents",
     name: "AI agents",
     items: [
-      { day: 1, span: 2, row: 1, text: "Draft posts, threads and carousels" },
-      { day: 4, span: 2, row: 1, text: "Publish what you approved" },
-      { day: 1, span: 3, row: 2, text: "Find buyers and verify every contact" },
-      { day: 4, span: 2, row: 2, text: "Send outreach, build the weekly report" },
+      { day: 1, span: 2, row: 1, text: "Research, hooks and storyboards" },
+      { day: 4, span: 2, row: 1, text: "Schedule what you approved" },
+      { day: 2, span: 2, row: 2, text: "Build and edit the videos" },
+      { day: 4, span: 2, row: 2, text: "Make your revisions" },
     ],
   },
 ];
 
-export const serviceSteps = [
+export const serviceSteps: { film: ClayFilmName; title: string; text: string }[] = [
   {
+    film: "talk",
     title: "We talk for 30 minutes",
-    text: "You tell us about your product, your buyers and what you have tried. We recommend a plan, or tell you which half to start with.",
+    text: "You tell us about your product, your audience and what you are launching. We recommend a plan.",
   },
   {
-    title: "We set everything up",
-    text: "In week 1 we write your Founder Profile, define your ideal customer, connect your accounts and set up your email domains. There is no setup fee.",
+    film: "step-1",
+    title: "You brief",
+    text: "Send a short brief in plain words. For a founder launch video, send us a recording and we edit it.",
   },
   {
-    title: "Agents draft, people check",
-    text: "The Social agent turns your voice note into posts, threads, carousels and reel scripts. The Leads agent finds buyers and verifies them. A person on our team reviews the work before you see it.",
+    film: "step-2",
+    title: "Agents build",
+    text: "The Growth Director plans the month. The Strategy Agent writes the hooks, scripts and storyboards. The Video Agent makes the videos, and the Social Agent writes the posts.",
   },
   {
+    film: "review",
+    title: "We review",
+    text: "A person on our team checks every script, video and post before you see it.",
+  },
+  {
+    film: "step-3",
     title: "You approve",
-    text: "Say yes, ask for a change or drop it. Nothing is posted or sent without your approval.",
+    text: "Say yes or ask for a change. Then the Social Agent schedules your posts on Instagram, YouTube, LinkedIn and X. Nothing goes out without your approval.",
   },
-  {
-    title: "We publish, reply and report",
-    text: "Approved work goes out on schedule. We handle replies, put meetings on your calendar with a short brief before each one, and send you a report on what worked.",
-  },
+];
+
+/** The four agents, each played by a clay character. */
+export const agents = [
+  { name: "Growth Director", job: "Plans the month", sheet: "/assets/clay/mascot.webp" },
+  { name: "Strategy Agent", job: "Writes hooks and scripts", sheet: "/assets/clay/mascot-sprout.webp" },
+  { name: "Video Agent", job: "Makes the videos", sheet: "/assets/clay/mascot-party.webp" },
+  { name: "Social Agent", job: "Writes and schedules posts", sheet: "/assets/clay/mascot-headphones.webp" },
 ];
 
 export const agentWork = [
-  "Drafting posts, threads, carousels and reel scripts",
-  "Building the content calendar",
-  "Drafting comments on posts by people you want to reach",
-  "Finding prospects with a “why now” reason",
-  "Checking role, company and email",
-  "Writing 3-step outreach for email and LinkedIn",
-  "Preparing a brief before every call",
+  "Planning the month",
+  "Researching trends and competitors, on Growth and Scale",
+  "Writing hooks, scripts and storyboards",
+  "Making launch videos, ads, UGC, explainers and motion reels",
+  "Animating claymation and your brand mascot",
+  "Writing social posts",
+  "Scheduling posts after your approval",
 ];
 
 export const peopleWork = [
-  { title: "Your voice and your facts", text: "A Social Strategist reads every piece for tone, accuracy and brand risk." },
-  { title: "Who to go after", text: "An Outbound Specialist decides the targeting and checks outreach quality." },
-  { title: "Real conversations", text: "When a buyer replies, a person handles it and forwards the interested ones to you." },
+  { title: "Your voice and your facts", text: "We read every script and post for tone, accuracy and brand risk." },
+  { title: "The quality of every video", text: "We watch each cut before you do, and send it back when it isn’t good enough." },
+  { title: "Your feedback", text: "You ask for a change, and we make sure the next version has it." },
 ];
 
-export type Play = { id: string; name: string; goal: string; audience: string; channels: string; work: string[]; you: string };
+export type Play = { id: string; film: ClayFilmName; name: string; goal: string; goodFor: string; channels: string; work: string[]; you: string };
 
 export const plays: Play[] = [
   {
     id: "launch",
-    name: "Launch a product",
-    goal: "Get your launch in front of people who could buy it, then follow up with the ones who react.",
-    audience: "Founders and buyers already talking about the problem you solve.",
-    channels: "X, LinkedIn and Instagram first. Email and LinkedIn for follow-up.",
-    work: ["A thread and LinkedIn post that tell the story", "A reel from a script we write and edit", "Outreach that references the post they saw"],
-    you: "Record the reel, approve the posts.",
+    film: "launch",
+    name: "Launch videos",
+    goal: "Show people who you are and what you built, on day one.",
+    goodFor: "A new product, a funding round, a big release or a new website.",
+    channels: "Your website, YouTube, LinkedIn, X and Instagram.",
+    work: ["A founder launch or funding announcement video on every plan", "A website product launch video on Growth and Scale", "A 45-60 second claymation launch film on Scale"],
+    you: "Record yourself once. We edit the rest.",
   },
   {
-    id: "voice",
-    name: "Build a founder brand",
-    goal: "Turn what you already know into a steady presence, without writing every post yourself.",
-    audience: "Founders, investors and customers you want to be known by.",
-    channels: "X, LinkedIn and Instagram.",
-    work: ["Posts, threads and carousels from your weekly voice note", "A weekly list of people to comment on, with drafts", "A monthly report on reach, followers and inbound DMs"],
-    you: "Send one 5-minute voice note a week.",
+    id: "ads",
+    film: "ads",
+    name: "Ad videos",
+    goal: "Have fresh ads ready every month, so you are not running the same one all year.",
+    goodFor: "Brands that run ads, or are about to start.",
+    channels: "Any ad account. You run the ads yourself.",
+    work: ["UGC videos and product showcases", "2 a month on Starter, 4 on Growth and 6 on Scale"],
+    you: "Tell us what to promote, and approve the videos.",
   },
   {
-    id: "outbound",
-    name: "Hand over founder-led sales",
-    goal: "Keep the pipeline moving while you go back to building.",
-    audience: "Decision-makers who match your buyer and have a reason to act now.",
-    channels: "Email from warmed-up domains, and LinkedIn.",
-    work: ["Verified leads, each with a “why now” reason", "3-step personalised outreach", "Replies handled and meetings booked"],
-    you: "Join the calls we book.",
+    id: "claymation",
+    film: "claymation",
+    name: "Claymation",
+    goal: "Explain a technical product with something people want to watch.",
+    goodFor: "Products that are hard to show in a screen recording.",
+    channels: "Instagram, YouTube, LinkedIn and X.",
+    work: ["A brand mascot on every plan, plus its own world on Growth and Scale", "Claymation shorts every month: 1 on Starter, 2 on Growth and Scale", "Scripts and storyboards for each one"],
+    you: "Approve the mascot, then each short.",
   },
   {
-    id: "warm",
-    name: "Turn followers into meetings",
-    goal: "Find the buyers among the people who already engage with you.",
-    audience: "People who like, comment on or reply to your content.",
-    channels: "Your own posts and DMs, then email and LinkedIn.",
-    work: ["Engaged people checked against your buyer profile", "Matches added to your pipeline as warm leads", "A first message about the post they engaged with"],
-    you: "Approve the messages.",
+    id: "social",
+    film: "social",
+    name: "Social content",
+    goal: "Stay visible between launches without writing every post yourself.",
+    goodFor: "Anyone who means to post every week and never gets to it.",
+    channels: "Instagram, YouTube, LinkedIn and X.",
+    work: ["Posts written for each platform", "Motion graphics reels, explainers and clips every month", "Everything scheduled after you approve it"],
+    you: "Say yes, or ask for a change.",
   },
 ];
 
-/** Matches a starting point to a plan id in data/pricing.ts. */
-export const situations = [
-  { plan: "social", title: "Nobody knows you yet", text: "You mean to post every week and never get to it. Start with an audience." },
-  { plan: "leads", title: "You are the whole sales team", text: "You find, email and chase every lead yourself. Hand over the pipeline." },
-  { plan: "growth", title: "You want both working together", text: "Content brings people in, outreach follows up, and one operator runs the lot." },
+/** Matches a starting point to a plan in data/pricing.ts. */
+export const situations: { plan: PlanId; title: string; text: string }[] = [
+  { plan: "starter", title: "You are about to launch", text: "You need a launch video, and enough content to stay visible after it." },
+  { plan: "growth", title: "You launched, and it went quiet", text: "You need a video for your website and fresh content every month." },
+  { plan: "scale", title: "You want the full launch package", text: "You need three launch videos, more ads and more of everything each month." },
 ];

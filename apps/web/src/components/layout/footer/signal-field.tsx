@@ -4,9 +4,9 @@ import { useEffect, useRef } from "react";
 
 const CELL = 22;
 const FRAME_MS = 50;
-/** Posts and mentions on the left turn into confirmed buyers on the right. */
+/** Posts and mentions on the left turn into approved ones on the right. */
 const POSTS = ["#", "@", "+", "?", "/"];
-const BUYERS = ["✓", "✓", "✓", "→", "+"];
+const APPROVED = ["✓", "✓", "✓", "→", "+"];
 
 /** Stable pseudo-random number from 0 to 1 for a cell. */
 const hash = (x: number, y: number, seed = 0) => {
@@ -43,10 +43,10 @@ export function SignalField() {
           const near = glow * Math.max(0, 1 - Math.hypot(cx - px, cy - py) / 190);
           const alpha = rise * (0.16 + 0.7 * wave * hash(x, y)) + near * 0.75;
           if (alpha < 0.03) continue;
-          const buyer = hash(x, y, 1) < (x / cols) * 1.3 - 0.15;
-          const set = buyer ? BUYERS : POSTS;
+          const approved = hash(x, y, 1) < (x / cols) * 1.3 - 0.15;
+          const set = approved ? APPROVED : POSTS;
           const turn = Math.floor(t / 2600 + hash(x, y, 2) * 9);
-          ctx.fillStyle = buyer ? `rgba(129,132,255,${Math.min(1, alpha)})` : `rgba(255,176,32,${Math.min(1, alpha)})`;
+          ctx.fillStyle = approved ? `rgba(129,132,255,${Math.min(1, alpha)})` : `rgba(255,176,32,${Math.min(1, alpha)})`;
           ctx.fillText(set[Math.floor(hash(x, y, turn) * set.length)], cx, cy);
         }
       }

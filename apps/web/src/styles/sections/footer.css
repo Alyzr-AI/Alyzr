@@ -1,4 +1,4 @@
-/* Dark footer: link columns, then the wordmark at full width over the signal field. */
+/* Dark footer: link columns, then the name in clay at night. */
 
 .closing {
   padding-bottom: 0;
@@ -68,34 +68,134 @@
 }
 
 .foot__stage {
-  position: relative;
-  margin-top: 8px;
-  padding-top: clamp(40px, 7vw, 96px);
+  margin-top: clamp(8px, 3vw, 48px);
 }
 
-.foot__field {
+/* The name in clay. Same frame as FOOT in tools/clay/render.html. */
+.clay-name {
+  background: linear-gradient(var(--ink), #23256b 62%);
+}
+
+.clay-name__scene {
+  position: relative;
+  aspect-ratio: 24/11.5;
+  max-width: 2200px;
+  margin-inline: auto;
+}
+
+/* Beyond the drawing's edges, very wide screens see the ground go on. */
+@media (min-width: 2201px) {
+  .clay-name {
+    background: linear-gradient(var(--ink), #23256b 62%, #45428c 92%);
+  }
+}
+
+.clay-name__letter {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-/* The word is sized by its container, so it always spans the page width. */
-.foot__fit {
-  position: relative;
-  container-type: inline-size;
+  top: 0;
+  bottom: 0;
   pointer-events: none;
 }
 
-.foot__word {
-  display: flex;
-  justify-content: center;
-  height: 43.5cqw;
+.clay-name__letter span {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 76%;
 }
 
-.foot__word .wm {
-  font-size: 43cqw;
-  letter-spacing: -.045em;
+/* The part of the picture that reacts to the mouse. */
+.clay-name__letter i {
+  position: absolute;
+  inset: 24% 14% 22%;
+  pointer-events: auto;
+}
+
+.clay-name__letter .is-pressed {
+  animation: clay-squash .6s steps(1);
+}
+
+.is-waiting .clay-name__letter span {
+  transform: scale(1.2, 0);
+}
+
+.is-growing .clay-name__letter span:not(.is-pressed) {
+  animation: clay-grow .9s steps(1) both;
+  animation-delay: calc(var(--i) * .13s);
+}
+
+.clay-name .clay-actor {
+  --size: 17%;
+  transition: opacity .1s;
+}
+
+.is-waiting .clay-actor {
+  opacity: 0;
+}
+
+.is-growing .clay-actor {
+  transition-delay: 1.15s;
+}
+
+@keyframes clay-grow {
+  0% {
+    transform: scale(1.2, 0);
+  }
+
+  14% {
+    transform: scale(1.24, .2);
+  }
+
+  28% {
+    transform: scale(1.12, .55);
+  }
+
+  42% {
+    transform: scale(.96, .95);
+  }
+
+  56% {
+    transform: scale(.92, 1.13);
+  }
+
+  70% {
+    transform: scale(1.05, .93);
+  }
+
+  85% {
+    transform: scale(.985, 1.03);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes clay-squash {
+  0% {
+    transform: scale(1.07, .88);
+  }
+
+  20% {
+    transform: scale(1.1, .82);
+  }
+
+  40% {
+    transform: scale(.95, 1.09);
+  }
+
+  60% {
+    transform: scale(1.03, .96);
+  }
+
+  80% {
+    transform: scale(.99, 1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clay-name__letter span {
+    animation: none !important;
+  }
 }
 
 @media (max-width: 767px) {
@@ -109,5 +209,8 @@
   }
   .foot__copy {
     margin-top: 40px;
+  }
+  .clay-name .clay-actor {
+    --size: 22%;
   }
 }

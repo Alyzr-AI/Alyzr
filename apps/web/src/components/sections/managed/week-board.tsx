@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useReducedMotion } from "@/hooks/use-media-query";
+import { frameAt } from "@/components/clay/poses";
 import { weekDays, weekLanes, type WeekItem } from "@/data/managed-service";
 
 /** Timings, in ms: one day, the finished week on hold, the fade before it starts over. */
@@ -9,6 +10,9 @@ const DAY = 1500, HOLD = 2600, FADE = 450;
 const DAYS = weekDays.length;
 /** A little past Friday, so the last ticks finish. */
 const END = DAYS + 0.25;
+
+/** The character hops along with the week, then celebrates. */
+const HOP = [8, 9, 10, 10, 9, 11], CHEER = [10, 10, 9, 11, 6, 7, 6, 7], POSE_MS = 125;
 
 const dayRange = ({ day, span }: WeekItem) =>
   span === 1 ? weekDays[day - 1] : `${weekDays[day - 1]} to ${weekDays[day + span - 2]}`;
@@ -29,6 +33,7 @@ function ItemText({ item }: { item: WeekItem }) {
  */
 export function WeekBoard() {
   const boardRef = useRef<HTMLElement>(null);
+  const riderRef = useRef<HTMLElement>(null);
   const elapsed = useRef(0);
   const [paused, setPaused] = useState(false);
   const reduce = useReducedMotion();
@@ -42,7 +47,11 @@ export function WeekBoard() {
       board.style.setProperty("--fade", fade.toFixed(3));
       days.forEach((d, i) => d.classList.toggle("is-now", t < DAYS && Math.floor(t) === i));
     };
+    const pose = (frame: number) => {
+      if (riderRef.current) riderRef.current.style.backgroundPosition = frameAt(frame);
+    };
     if (reduce) {
+      pose(6);
       show(END, 1);
       return;
     }
@@ -58,6 +67,8 @@ export function WeekBoard() {
       const raw = Math.min(END, elapsed.current / DAY), day = Math.floor(raw), part = raw - day;
       // Each day eases in and out, so the playhead settles briefly at every day line.
       const t = raw >= DAYS ? raw : day + part * 0.4 + part * part * (3 - 2 * part) * 0.6;
+      const moves = raw < DAYS ? HOP : CHEER;
+      pose(moves[Math.floor(elapsed.current / POSE_MS) % moves.length]);
       show(t, 1 - Math.max(0, (elapsed.current - run - HOLD) / FADE));
     };
     const io = new IntersectionObserver(([e]) => {
@@ -83,9 +94,13 @@ export function WeekBoard() {
         ))}
       </div>
       <i className="week__head" aria-hidden="true" />
+      <i className="week__rider" ref={riderRef} aria-hidden="true" />
       {weekLanes.map((lane) => (
         <div key={lane.id} className={`week__lane week__lane--${lane.id}`}>
-          <h2 className="week__name">{lane.name}</h2>
+          <h2 className="week__name">
+            <i aria-hidden="true" />
+            {lane.name}
+          </h2>
           <ul>
             {lane.items.map((item) => (
               <li

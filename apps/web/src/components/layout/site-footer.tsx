@@ -1,26 +1,25 @@
 import { LogoMark, Wordmark } from "@alyzr/ui/brand";
+import { ClayWorld } from "@/components/clay/clay-world";
 import { ArrowIcon } from "@/components/icons/arrow-icon";
 import { footerColumns, growthCallUrl, homeHref } from "@/data/navigation";
-import { LiquidHeading } from "./footer/liquid-heading";
-import { ProductFan } from "./footer/product-fan";
-import { SignalField } from "./footer/signal-field";
+import { ClayName } from "./footer/clay-name";
 
-/** Closing call to action (the #book target) and the footer: links, then the big wordmark. */
+/** Closing call to action in the clay world (the #book target), then the footer: links and the name in clay. */
 export function SiteFooter() {
   return (
     <footer className="closing" id="book" aria-labelledby="close-h">
-      <div className="wrap">
-        <div className="close-band">
-          <LiquidHeading id="close-h">Content that turns into customers.</LiquidHeading>
-          <p className="sub">
-            Book a 30-minute call. We will look at your audience and your buyers, and show you how both agents would work for you.
-          </p>
+      <div className="close-clay">
+        <div className="wrap close-clay__copy">
+          <h2 id="close-h" className="big-h">
+            Bring the idea. We have the clay.
+          </h2>
+          <p>Book a 30-minute call and tell us what you want to make.</p>
           <a className="btn btn--primary btn--xl" href={growthCallUrl}>
-            Book a growth call
+            Start a project
             <ArrowIcon />
           </a>
-          <ProductFan />
         </div>
+        <ClayWorld />
       </div>
       <div className="foot">
         <div className="wrap">
@@ -30,7 +29,7 @@ export function SiteFooter() {
                 <LogoMark />
                 <Wordmark />
               </a>
-              <p>A team of AI agents that build your audience and find your buyers.</p>
+              <p>A specialized team of AI agents building your brand.</p>
             </div>
             {footerColumns.map((col) => (
               <nav key={col.title} className="foot__col" aria-label={col.title}>
@@ -48,14 +47,7 @@ export function SiteFooter() {
           <p className="foot__copy">© 2026 Alyzr</p>
         </div>
         <div className="foot__stage">
-          <SignalField />
-          <div className="wrap">
-            <div className="foot__fit">
-              <div className="foot__word">
-                <Wordmark />
-              </div>
-            </div>
-          </div>
+          <ClayName />
         </div>
       </div>
     </footer>

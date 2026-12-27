@@ -8,7 +8,7 @@ export function FlowMap() {
         <div className="fm-pin">
           <div className="wrap">
             <div className="section-head">
-              <h2 id="flow-h">Alyzr maps how your startup grows, then runs it.</h2>
+              <h2 id="flow-h">From brief to published, with four steps for people.</h2>
             </div>
             <SwimlaneChart />
           </div>

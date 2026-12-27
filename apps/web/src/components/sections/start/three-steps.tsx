@@ -5,7 +5,7 @@ import { growthCallUrl } from "@/data/navigation";
 import { peekInsights, peekMenu } from "@/data/start";
 import { OnboardingCard } from "./onboarding-card";
 
-/** Small window showing the Founder Profile Alyzr builds during setup. */
+/** Small window showing the brand profile Alyzr builds during setup. */
 function SetupPeek() {
   return (
     <div className="peek" aria-hidden="true">
@@ -22,7 +22,7 @@ function SetupPeek() {
       </div>
       <div className="peek__main">
         <p className="peek__title">
-          Founder Profile <span>From your voice notes</span>
+          Brand profile <span>From your brief</span>
         </p>
         <svg className="peek__chart" viewBox="0 0 300 120" preserveAspectRatio="none">
           <path className="grid" d="M0 30H300M0 60H300M0 90H300" />
@@ -42,19 +42,19 @@ function SetupPeek() {
   );
 }
 
-/** Book a call, Alyzr sets up, then approve reels and meet buyers. */
+/** Book a call, Alyzr sets up, then approve what goes out. */
 export function ThreeSteps() {
   return (
     <section className="section" id="start" aria-labelledby="start-h">
       <div className="wrap">
         <div className="section-head">
-          <h2 id="start-h">Three steps to a growth team you never hired.</h2>
+          <h2 id="start-h">Three steps to a team you never hired.</h2>
         </div>
         <div className="stepx">
           <Spotlight as="article" className="panel card stepx__card">
             <span className="stepx__n stepx__n--a">1</span>
             <h3>Book a call</h3>
-            <p>We learn your product, your buyer and your voice, then connect the accounts you post from.</p>
+            <p>We learn your product, your audience and your voice, then connect the accounts you post from.</p>
             <OnboardingCard />
             <a className="btn btn--primary stepx__btn" href={growthCallUrl}>
               Book a call
@@ -65,16 +65,19 @@ export function ThreeSteps() {
             <span className="stepx__n stepx__n--i">2</span>
             <h3>Alyzr sets up your team</h3>
             <p>
-              The Social agent learns your voice, your topics and your audience. The leads agent learns exactly who your buyer is.
+              The Growth Director plans your month. The Strategy Agent turns your brief into hooks, scripts and storyboards.
             </p>
             <SetupPeek />
           </Spotlight>
           <Spotlight as="article" className="panel card stepx__card">
             <span className="stepx__n stepx__n--g">3</span>
             <h3>
-              Approve reels, meet buyers <span className="muted">(the fun part)</span>
+              Approve, and it goes out <span className="muted">(the fun part)</span>
             </h3>
-            <p>Reels go out only after your yes. Verified leads arrive every week with what they watched and why they fit.</p>
+            <p>
+              Watch each video, ask for a change or say yes. The Social Agent schedules it on Instagram, YouTube, LinkedIn
+              and X.
+            </p>
             <p className="stepx__big">0</p>
             <p className="stepx__under">people to hire</p>
             <a className="btn btn--primary stepx__btn" href="#pricing">

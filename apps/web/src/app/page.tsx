@@ -1,31 +1,29 @@
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { LeadsAgent } from "@/components/sections/agents/leads-agent";
-import { SocialAgent } from "@/components/sections/agents/social-agent";
-import { BeforeAfter } from "@/components/sections/before-after";
 import { Faq } from "@/components/sections/faq/faq";
-import { FlowMap } from "@/components/sections/flow-map/flow-map";
-import { GrowthTeam } from "@/components/sections/growth-team";
-import { Hero } from "@/components/sections/hero/hero";
-import { TwoAgentLoop } from "@/components/sections/loop/two-agent-loop";
-import { Marquee } from "@/components/sections/marquee";
+import { Eras } from "@/components/sections/eras/eras";
+import { Founders } from "@/components/sections/founders/founders";
+import { ClayHero } from "@/components/sections/hero/clay-hero";
+import { How } from "@/components/sections/how/how";
+import { Make } from "@/components/sections/make/make";
+import { MascotWorld } from "@/components/sections/mascot-world/mascot-world";
 import { Pricing } from "@/components/sections/pricing/pricing";
-import { ThreeSteps } from "@/components/sections/start/three-steps";
+import { VideoTypes } from "@/components/sections/video-types/video-types";
+import { Work } from "@/components/sections/work/work";
 
 export default function HomePage() {
   return (
     <>
       <SiteHeader />
       <main id="top">
-        <Hero />
-        <Marquee />
-        <BeforeAfter />
-        <GrowthTeam />
-        <FlowMap />
-        <SocialAgent />
-        <LeadsAgent />
-        <TwoAgentLoop />
-        <ThreeSteps />
+        <ClayHero />
+        <Work />
+        <Eras />
+        <VideoTypes />
+        <Make />
+        <How />
+        <MascotWorld />
+        <Founders />
         <Pricing />
         <Faq />
       </main>

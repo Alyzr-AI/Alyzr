@@ -1,0 +1,131 @@
+/* The clay world: stacked layers drawn by tools/clay, a stop-motion character and a pause button. */
+
+.clay {
+  --w: max(100vw / var(--z), 1150px);
+  position: relative;
+  width: 100%;
+  height: calc(var(--w) / 3);
+  overflow: hidden;
+}
+
+/* A little larger than the frame, so parallax never shows an edge. */
+.clay__stage {
+  position: absolute;
+  left: 50%;
+  top: -2%;
+  width: calc(var(--w) * 1.04);
+  height: 104%;
+  margin-left: calc(var(--w) * -.52);
+  pointer-events: none;
+}
+
+.clay__layer,
+.clay__mascot {
+  transform: translate3d(calc(var(--px, 0) * var(--depth) * -1px), calc(var(--py, 0) * var(--depth) * -.4px), 0);
+}
+
+.clay__layer--far {
+  --depth: 3;
+}
+
+.clay__layer--blocks {
+  --depth: 8;
+}
+
+.clay__layer--near {
+  --depth: 18;
+}
+
+.clay__art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* MASCOT_RECT in tools/clay/render.html, inside the wider frame of WORLD. */
+.clay__mascot {
+  --depth: 9;
+  position: absolute;
+  left: 40%;
+  bottom: 7%;
+  width: 20%;
+  height: 50%;
+  background: url("/assets/clay/mascot.webp") 0 0/400% 300% no-repeat;
+  /* The character waits for its landscape. */
+  visibility: hidden;
+}
+
+.clay.is-ready .clay__mascot {
+  visibility: visible;
+}
+
+/* The button covers the character, not the empty clay around it. */
+.clay__poke {
+  position: absolute;
+  inset: 16% 26% 10%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.clay__poke:focus-visible {
+  outline: 3px solid var(--indigo-2);
+  border-radius: var(--r-lg);
+}
+
+.clay__cloud {
+  position: absolute;
+  width: 10.4%;
+  aspect-ratio: 480/260;
+  background: url("/assets/clay/cloud.webp") center/contain no-repeat;
+  /* Moves in small steps, like clay nudged between photos. */
+  animation: clay-drift 24s steps(48) infinite alternate;
+}
+
+.clay__cloud--a {
+  left: 3%;
+  top: 5%;
+}
+
+.clay__cloud--b {
+  left: 84%;
+  top: 1%;
+  width: 8%;
+  animation-direction: alternate-reverse;
+}
+
+.clay.is-still .clay__cloud {
+  animation-play-state: paused;
+}
+
+.clay__pause {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.clay__pause svg {
+  width: 12px;
+  height: 12px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes clay-drift {
+  to {
+    transform: translateX(48px);
+  }
+}

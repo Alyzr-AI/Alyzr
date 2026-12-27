@@ -1,0 +1,31 @@
+/*
+  Page size on desktop. The design is drawn a little large, so at 100% browser zoom the whole page is shown at --z.
+  Inside the zoomed parts, 100vw and 100vh also shrink: divide by var(--z) wherever something must fill the window.
+*/
+:root {
+  --z: 1;
+}
+
+/* Characters may lean over the edge without making the page wider. */
+main {
+  overflow-x: clip;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --z: .924;
+    /* Room between sections. */
+    --padt: 120px;
+    --padb: 104px;
+  }
+
+  .nav,
+  main,
+  footer {
+    zoom: var(--z);
+  }
+
+  .wrap {
+    max-width: calc(1360px + 2*var(--gut));
+  }
+}

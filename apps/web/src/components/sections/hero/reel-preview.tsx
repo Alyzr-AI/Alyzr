@@ -57,7 +57,7 @@ export function ReelPreview() {
             })}
           </div>
           <div className="reel-meta">
-            <span className="mono">Reel 07 · 0:23</span>
+            <span className="mono">Launch video · 0:42</span>
           </div>
           <div className="reel-progress">
             <i id="reel-bar" style={state ? { width: `${state.progress}%` } : undefined} />

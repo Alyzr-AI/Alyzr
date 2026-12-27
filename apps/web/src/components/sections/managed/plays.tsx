@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { ClayFilm } from "@/components/clay/clay-film";
 import { plays } from "@/data/managed-service";
 
 /** Must match the pinned block in managed.css. */
@@ -35,7 +36,7 @@ export function Plays() {
       return card + clamp((q - card - 0.25) / 0.5, 0, 1);
     };
     const tick = (now: number) => {
-      const to = goal(), dt = Math.min(now - last, 100);
+      const to = goal(), dt = clamp(now - last, 0, 100);
       last = now;
       shown = shown < 0 || Math.abs(to - shown) < 0.001 ? to : shown + (to - shown) * (1 - Math.exp(-dt / 80));
       track.style.setProperty("--at", shown.toFixed(4));
@@ -80,10 +81,9 @@ export function Plays() {
       <div className="ms-plays__track" ref={trackRef}>
         <div className="ms-plays__pin">
           <div className="wrap">
-            <div className="section-head">
-              <h2 id="plays-h">What we could run for you</h2>
-              <p className="sub">Four examples. On the call we work out which one fits where you are now.</p>
-            </div>
+            <h2 id="plays-h" className="big-h">
+              What we can make for you
+            </h2>
             <div className="ms-plays__grid">
               <div className="ms-plays__nav" role="group" aria-label="Go to an example">
                 {plays.map((p, i) => (
@@ -99,33 +99,36 @@ export function Plays() {
               </div>
               <div className="ms-plays__deck">
                 {plays.map((play, i) => (
-                  <article key={play.id} className="panel ms-plays__card" style={{ "--i": i } as CSSProperties}>
-                    <h3>{play.name}</h3>
-                    <p className="ms-plays__goal">{play.goal}</p>
-                    <dl>
-                      <div>
-                        <dt>Who we reach</dt>
-                        <dd>{play.audience}</dd>
-                      </div>
-                      <div>
-                        <dt>Where</dt>
-                        <dd>{play.channels}</dd>
-                      </div>
-                      <div>
-                        <dt>What we do</dt>
-                        <dd>
-                          <ul>
-                            {play.work.map((w) => (
-                              <li key={w}>{w}</li>
-                            ))}
-                          </ul>
-                        </dd>
-                      </div>
-                      <div className="ms-plays__you">
-                        <dt>What you do</dt>
-                        <dd>{play.you}</dd>
-                      </div>
-                    </dl>
+                  <article key={play.id} className={`ms-plays__card ms-plays__card--${play.id}`} style={{ "--i": i } as CSSProperties}>
+                    <div className="ms-plays__text">
+                      <h3>{play.name}</h3>
+                      <p className="ms-plays__goal">{play.goal}</p>
+                      <dl>
+                        <div>
+                          <dt>Good for</dt>
+                          <dd>{play.goodFor}</dd>
+                        </div>
+                        <div>
+                          <dt>Where it goes</dt>
+                          <dd>{play.channels}</dd>
+                        </div>
+                        <div>
+                          <dt>What we make</dt>
+                          <dd>
+                            <ul>
+                              {play.work.map((w) => (
+                                <li key={w}>{w}</li>
+                              ))}
+                            </ul>
+                          </dd>
+                        </div>
+                        <div className="ms-plays__you">
+                          <dt>What you do</dt>
+                          <dd>{play.you}</dd>
+                        </div>
+                      </dl>
+                    </div>
+                    <ClayFilm name={play.film} />
                   </article>
                 ))}
               </div>
