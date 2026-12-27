@@ -11,9 +11,15 @@ main {
   overflow-x: clip;
 }
 
-@media (min-width: 1024px) {
+/* Only where there is a mouse: tablets keep full-size text and buttons. */
+@media (min-width: 1024px) and (hover: hover) {
   :root {
     --z: .924;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
     /* Room between sections. */
     --padt: 120px;
     --padb: 104px;

@@ -24,9 +24,18 @@
   border: 0 solid transparent;
   border-width: 0 calc(var(--h) / 2);
   border-image: var(--clay) 0 var(--end) fill / 0 calc(var(--h) / 2) stretch;
-  /* The same colour behind the picture, so no hairline shows where the ends meet the middle. */
-  background: linear-gradient(90deg, transparent calc(var(--h) / 2 - 3px), var(--tone) 0 calc(100% - var(--h) / 2 + 3px), transparent 0) center/100% calc(100% - 8px) no-repeat border-box;
-  filter: drop-shadow(0 5px 6px rgba(120, 66, 0, .26));
+}
+
+/* A plain pill of the same colour, under the clay: it shows until the picture has loaded, and hides the hairlines where the ends meet the middle. */
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  z-index: -2;
+  border-radius: 999px;
+  background: var(--tone);
+  /* A plain shadow: filters over stretched pictures leave dark corners on some phones. */
+  box-shadow: 0 7px 9px rgba(120, 66, 0, .26);
 }
 
 .btn--primary,
@@ -64,7 +73,8 @@
   stroke: #fff;
   stroke-width: 1.8;
   background: url("/assets/clay/nav-ball.webp") center/100% no-repeat;
-  filter: drop-shadow(0 2px 2px rgba(60, 30, 0, .3));
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(60, 30, 0, .3);
 }
 
 .plan__btn {

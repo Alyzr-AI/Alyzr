@@ -3,7 +3,8 @@
   Files live in public/assets. Tall videos are 9:16, the film is 16:9, all without sound.
 */
 
-export type WorkItem = { id: string; title: string; kind: string; src: string; poster: string };
+/** `phone` is a 4:5 cut with larger words, shown on narrow screens. */
+export type WorkItem = { id: string; title: string; kind: string; src: string; poster: string; phone?: { src: string; poster: string } };
 
 export const workFilm: WorkItem = {
   id: "story",
@@ -11,6 +12,7 @@ export const workFilm: WorkItem = {
   kind: "Claymation film, made for Alyzr",
   src: "/assets/clay/film-story.mp4",
   poster: "/assets/clay/film-story.webp",
+  phone: { src: "/assets/clay/film-story-tall.mp4", poster: "/assets/clay/film-story-tall.webp" },
 };
 
 export const workItems: WorkItem[] = [

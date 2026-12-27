@@ -70,6 +70,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       className={`${manrope.variable} ${outfit.variable} ${jetbrainsMono.variable} ${abril.variable} ${anton.variable}`}
     >
       <body>
+        {/* The clay bar and buttons are the first thing people see, so their pictures come early. */}
+        <link rel="preload" as="image" type="image/webp" href="/assets/clay/nav-bar-small.webp" media="(max-width: 639px)" />
+        <link rel="preload" as="image" type="image/webp" href="/assets/clay/btn-amber-wide.webp" media="(max-width: 639px)" />
+        <link rel="preload" as="image" type="image/webp" href="/assets/clay/btn-cream-wide.webp" media="(max-width: 639px)" />
+        <link rel="preload" as="image" type="image/webp" href="/assets/clay/nav-bar.webp" media="(min-width: 640px)" />
+        <link rel="preload" as="image" type="image/webp" href="/assets/clay/btn-amber.webp" media="(min-width: 640px)" />
+        <link rel="preload" as="image" type="image/webp" href="/assets/clay/btn-cream.webp" media="(min-width: 640px)" />
+        <link rel="preload" as="image" type="image/webp" href="/assets/clay/nav-logo.webp" />
         <BrandSprite />
         {children}
       </body>

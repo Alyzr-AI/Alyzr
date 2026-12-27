@@ -130,6 +130,11 @@
 }
 
 @media (max-width: 639px) {
+  /* The moon is off screen here, so the character can stand close to its buttons. */
+  .mworld__view {
+    margin-top: calc(var(--w) * -.1);
+  }
+
   .mworld__pick button {
     width: 64px;
     height: 64px;

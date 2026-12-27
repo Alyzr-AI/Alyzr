@@ -110,7 +110,7 @@ async function renderAll() {
   await renderNav(note);
   await renderButtons(note);
   await renderFilms(note);
-  await renderLoops([...Object.keys(LOOPS), "story"]);
+  await renderLoops([...Object.keys(LOOPS), "story", "story-tall"]);
   await renderEras();
   note("done");
 }

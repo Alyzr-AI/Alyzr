@@ -26,7 +26,7 @@ type Pose = { frame: number; x?: number };
 
 /** A night scene to play in: choose a character, make it move, or press the ground and it hops there. */
 export function MascotWorld() {
-  const stageRef = useRef<HTMLDivElement>(null);
+  const viewRef = useRef<HTMLDivElement>(null);
   const mascotRef = useRef<HTMLDivElement>(null);
   const queue = useRef<Pose[]>([]);
   const x = useRef(0.5);
@@ -45,8 +45,9 @@ export function MascotWorld() {
 
   // Plays whatever is queued, one pose per tick, then stands still with a blink now and then.
   useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage || reduced) return;
+    // The window onto the scene, not the scene: on phones that is far wider than the screen and never counts as visible.
+    const view = viewRef.current;
+    if (!view || reduced) return;
     let timer: ReturnType<typeof setInterval> | undefined;
     let greeted = false;
     const io = new IntersectionObserver(
@@ -66,7 +67,7 @@ export function MascotWorld() {
       },
       { threshold: 0.3 },
     );
-    io.observe(stage);
+    io.observe(view);
     return () => {
       io.disconnect();
       clearInterval(timer);
@@ -132,8 +133,8 @@ export function MascotWorld() {
           </div>
         </div>
       </div>
-      <div className="mworld__view">
-        <div ref={stageRef} className="mworld__stage" onClick={onGround}>
+      <div ref={viewRef} className="mworld__view">
+        <div className="mworld__stage" onClick={onGround}>
           <Image src="/assets/clay/night.webp" alt="" fill unoptimized draggable={false} />
           <div ref={mascotRef} className="mworld__mascot" style={{ backgroundImage: `url("${character.sheet}")` }}>
             <button
