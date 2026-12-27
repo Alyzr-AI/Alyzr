@@ -98,21 +98,23 @@ const STORY = [
   { say: "Soon, the whole town is watching.", n: 18, shot: (i, k) => ({ layer: 21, v: 3, bg: "town", cam: [mix(0.14, -0.02, k), 0.1, mix(12, 15, k)], aim: [0, mix(2.6, 3.1, k)], dist: 24, seed: (i % 3) * 0.5, t: i / 9, face: [0.5, 0, 0, 0] }) },
   { say: "Your story, made in clay.", end: true, n: 18, shot: (i, k) => ({ layer: 21, v: 4, bg: "studio", cam: [mix(-0.08, 0.06, k), 0.08, mix(12.4, 11.2, k)], aim: [0, 2.2], dist: 24, seed: (i % 3) * 0.5, t: i / 9, face: [0.6, 0.5, 0, 0] }) },
 ];
-function caption(c, w, h, text) {
-  c.font = "600 42px Manrope"; c.letterSpacing = "-1px"; c.textAlign = "center"; c.textBaseline = "alphabetic";
-  c.shadowColor = "rgba(20,8,0,.75)"; c.shadowBlur = 16; c.fillStyle = "#fff"; c.fillText(text, w / 2, h - 46); c.fillText(text, w / 2, h - 46); c.shadowBlur = 0;
+function caption(c, w, h, text, size = 42, up = 46) {
+  c.font = `600 ${size}px Manrope`; c.letterSpacing = "-1px"; c.textAlign = "center"; c.textBaseline = "alphabetic";
+  c.shadowColor = "rgba(20,8,0,.75)"; c.shadowBlur = 16; c.fillStyle = "#fff"; c.fillText(text, w / 2, h - up); c.fillText(text, w / 2, h - up); c.shadowBlur = 0;
 }
-async function filmStory(w = 1280, h = 720) {
+/** `tall` is the 4:5 cut for phones: closer cameras, and words that stay readable on a small screen. */
+async function filmStory(tall = false) {
+  const [w, h] = tall ? [720, 900] : [1280, 720], name = tall ? "film-story-tall" : "film-story";
   await loadFont();
   const pics = [];
-  for (const [n, s] of STORY.entries()) for (let i = 0; i < s.n; i++) { const p = await shoot(w, h, s.shot(i, i / (s.n - 1))); const c = p.getContext("2d"); caption(c, w, h, s.say); if (s.end) mark(c, w / 2 - 38, 64, 76); pics.push(p); window.busy = `story ${n + 1}/${STORY.length} ${i + 1}/${s.n}`; }
+  for (const [n, s] of STORY.entries()) for (let i = 0; i < s.n; i++) { const o = s.shot(i, i / (s.n - 1)); if (tall) o.cam = [o.cam[0], o.cam[1], o.cam[2] * 0.8]; const p = await shoot(w, h, o); const c = p.getContext("2d"); caption(c, w, h, s.say, ...(tall ? [40, 132] : [])); if (s.end) mark(c, w / 2 - 38, 64, 76); pics.push(p); window.busy = `story ${n + 1}/${STORY.length} ${i + 1}/${s.n}`; }
   const blob = await encode(w, h, pics.length * 2, (ctx, i) => ctx.drawImage(pics[i >> 1], 0, 0), 1_500_000);
-  return [await post("film-story.mp4", blob), await save(pics[pics.length - 30], "film-story.webp", 0.85)];
+  return [await post(`${name}.mp4`, blob), await save(pics[pics.length - 30], `${name}.webp`, 0.85)];
 }
 /** Shoots the films by name, or all of them. Progress is in window.busy and window.shotLog. */
 async function renderLoops(names = Object.keys(LOOPS)) {
   window.shotLog = []; const t = performance.now();
-  for (const n of names) window.shotLog.push(...(n === "story" ? await filmStory() : await filmLoop(n)), Math.round((performance.now() - t) / 1000) + " s");
+  for (const n of names) window.shotLog.push(...(n === "story" || n === "story-tall" ? await filmStory(n === "story-tall") : await filmLoop(n)), Math.round((performance.now() - t) / 1000) + " s");
   await fetch("/note", { method: "POST", body: window.shotLog.join(" · ") }); window.busy = "done";
 }
 Object.assign(globalThis, { shoot, look, room, renderLoops, LOOPS, STORY, frameOf });

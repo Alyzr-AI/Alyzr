@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type TouchEvent } from "react";
 import Image from "next/image";
 import { ClayFilm } from "@/components/clay/clay-film";
 import { eras } from "@/data/eras";
 
-/** Must match the pinned block in eras.css. */
-const PIN_QUERY = "(min-width: 1024px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)";
+/** Must match the pinned blocks in eras.css: wide screens, then phones and tablets held upright. */
+const PIN_QUERY =
+  "(min-width: 1024px) and (min-height: 560px) and (prefers-reduced-motion: no-preference), (max-width: 1023.98px) and (min-height: 500px) and (orientation: portrait) and (prefers-reduced-motion: no-preference)";
 const LAST = eras.length - 1;
 /** Extra scroll, in eras, while the first and the last one rest. */
 const REST = 0.35;
@@ -15,12 +16,14 @@ const TICKS = 80;
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 
 /**
- * Ads from the 1980s to 2027. On desktop the section pins and scrolling moves a marker along a ruler of years.
+ * Ads from the 1980s to 2027. The section pins and scrolling moves a marker along a ruler of years.
  * JS sets --at, the position in the list (0 for the first); eras.css places the marker and the pictures from it.
- * On phones, and with reduced motion, it is a plain row to swipe through.
+ * On phones a sideways swipe also goes to the next ad. On sideways phones, and with reduced motion, it is a plain row to swipe through.
  */
 export function Eras() {
   const trackRef = useRef<HTMLDivElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -30,8 +33,9 @@ export function Eras() {
     let shown = -1, raf = 0, last = 0;
 
     const goal = () => {
-      const r = track.getBoundingClientRect();
-      const progress = clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1);
+      // Not innerHeight: on phones that changes while the browser's own bars slide away.
+      const r = track.getBoundingClientRect(), pinned = pinRef.current?.getBoundingClientRect().height ?? innerHeight;
+      const progress = clamp(-r.top / Math.max(1, r.height - pinned), 0, 1);
       const q = clamp(progress * (LAST + REST * 2) - REST, 0, LAST);
       // Each era rests for a third of its share of the scroll, with a soft start and stop in between.
       const i = Math.floor(q), k = clamp((q - i - 0.17) / 0.66, 0, 1);
@@ -62,16 +66,24 @@ export function Eras() {
   }, []);
 
   const goTo = (i: number) => {
-    const track = trackRef.current;
-    if (!track) return;
+    const track = trackRef.current, pin = pinRef.current;
+    if (!track || !pin) return;
     const r = track.getBoundingClientRect();
-    scrollTo({ top: scrollY + r.top + ((i + REST) / (LAST + REST * 2)) * (r.height - innerHeight) });
+    scrollTo({ top: scrollY + r.top + ((i + REST) / (LAST + REST * 2)) * (r.height - pin.getBoundingClientRect().height) });
+  };
+
+  const onSwipeEnd = (e: TouchEvent<HTMLOListElement>) => {
+    const from = touch.current, to = e.changedTouches[0];
+    touch.current = null;
+    if (!from || !matchMedia(PIN_QUERY).matches) return;
+    const dx = to.clientX - from.x, dy = to.clientY - from.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(clamp(active - Math.sign(dx), 0, LAST));
   };
 
   return (
     <section className="eras" id="eras" aria-labelledby="eras-h" data-era={eras[active].id}>
       <div className="eras__track" ref={trackRef}>
-        <div className="eras__pin">
+        <div className="eras__pin" ref={pinRef}>
           <div className="wrap eras__frame">
             <h2 id="eras-h">
               Ads have changed a lot. <span>People haven&apos;t.</span>
@@ -93,7 +105,13 @@ export function Eras() {
               </div>
             </div>
 
-            <ol className="eras__list">
+            <ol
+              className="eras__list"
+              onTouchStart={(e) => {
+                touch.current = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+              }}
+              onTouchEnd={onSwipeEnd}
+            >
               {eras.map((e, i) => (
                 <li key={e.id} className={`eras__item eras__item--${e.id}${i === active ? " is-active" : ""}`} style={{ "--i": i } as CSSProperties}>
                   <div className="eras__copy">

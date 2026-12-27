@@ -1,0 +1,248 @@
+/*
+  Phones and tablets, upright and sideways. Loaded last, so it can adjust any section.
+  Below 1024px the desktop layouts are off; from 700px up there is room for two columns.
+*/
+
+/* ---------- fits every screen ---------- */
+
+@media (max-width: 1023px) {
+  /* Sideways phones: stay clear of the notch. */
+  :root {
+    --gut: max(40px, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+
+  .clay__pause {
+    right: max(16px, env(safe-area-inset-right));
+  }
+}
+
+@media (max-width: 639px) {
+  :root {
+    --gut: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+}
+
+@media (min-width: 640px) {
+  .nav__bar {
+    width: calc(100% - 2 * max(16px, env(safe-area-inset-left), env(safe-area-inset-right)));
+  }
+}
+
+@media (max-width: 1139px) {
+  .sheet {
+    padding: 16px var(--gut) max(24px, env(safe-area-inset-bottom));
+  }
+
+  .sheet .btn {
+    flex: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .clay-hero h1 {
+    font-size: 34px;
+  }
+
+  .ms-hero h1 {
+    font-size: 38px;
+  }
+}
+
+/* ---------- comfortable to tap ---------- */
+
+/* No grey box behind a round button while it is pressed; buttons show the press themselves. */
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Phones draw a playing video on its own layer, so it needs the round corners too. */
+.clay-film video,
+.work-video--film video,
+.work__row .work-video video {
+  border-radius: inherit;
+}
+
+@media (hover: none), (max-width: 1023px) {
+  .nav__logo {
+    padding: 8px 0;
+  }
+
+  .faq__all {
+    min-height: 44px;
+    padding: 5px 18px;
+    font-size: 13px;
+  }
+
+  .faq__count,
+  .qa__n {
+    font-size: 13px;
+  }
+
+  .week figcaption button {
+    min-width: 60px;
+    min-height: 44px;
+  }
+
+  .plans__help a {
+    padding-block: 12px;
+  }
+}
+
+/* Large tablets get the desktop layout, but still need room for a finger. */
+@media (hover: none) and (min-width: 1024px) {
+  .nav__links a {
+    padding-block: 12px;
+  }
+
+  .eras button {
+    min-height: 44px;
+  }
+}
+
+/* ---------- the film for phones ---------- */
+
+@media (max-width: 639px) {
+  .work-video--film .work-video__btn {
+    aspect-ratio: 4/5;
+  }
+}
+
+/* ---------- plans ---------- */
+
+/* The clay never climbs up behind the words. */
+.plan__scene .clay-set {
+  width: min(84%, 330px);
+}
+
+.plan__head {
+  z-index: 1;
+}
+
+/* ---------- tablets and sideways phones ---------- */
+
+@media (min-width: 700px) and (max-width: 1023px) {
+  .make__panel {
+    grid-template-columns: 1fr 1fr;
+    min-height: 340px;
+  }
+
+  .make__copy {
+    padding: 32px 0 32px 32px;
+  }
+
+  .make__panel .clay-film {
+    aspect-ratio: auto;
+    margin: 0 0 0 28px;
+    border-radius: 28px 0 0 28px;
+  }
+
+  /* A plan lies on its side: the picture and button left, the list right. */
+  .plans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plan {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto 1fr auto;
+    column-gap: 14px;
+    padding: 12px;
+  }
+
+  .plan__scene {
+    grid-area: 1/1/3/2;
+    height: auto;
+    min-height: 400px;
+  }
+
+  .plan__btn {
+    grid-area: 3/1;
+  }
+
+  .plan__label {
+    grid-area: 1/2;
+    margin: 18px 12px 16px;
+  }
+
+  .plan__list {
+    grid-area: 2/2/4/3;
+    padding: 0 12px 18px;
+    gap: 12px;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 899px) {
+  .ms-how__list {
+    gap: 28px;
+  }
+
+  .ms-how__list li {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: 36px;
+  }
+
+  .ms-how__list .clay-film {
+    grid-area: 1/1/5/2;
+    margin: 0;
+  }
+
+  .ms-how__n {
+    align-self: end;
+  }
+
+  .ms-crew {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .ms-who {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ms-who__agents,
+  .ms-who__people {
+    padding: 26px 24px;
+  }
+
+  .ms-plays__card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+    padding: 24px;
+  }
+
+  .ms-plays__card .clay-film {
+    margin: 0;
+  }
+
+  .ms-plays dl {
+    margin-top: 18px;
+  }
+
+  .ms-plays dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    padding: 9px 0;
+  }
+
+  .ms-fit {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .ms-fit__card {
+    padding: 20px;
+  }
+
+  .ms-fit__card .clay-set {
+    margin: -20px -20px 18px;
+  }
+}
+
+/* Sideways phones: a whole film fits between the bar and the edge. */
+@media (max-width: 1023px) and (max-height: 500px) {
+  .work-video--film {
+    max-width: calc((100svh - var(--nav) - 40px) * 16 / 9);
+  }
+}

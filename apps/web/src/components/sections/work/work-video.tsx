@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { WorkItem } from "@/data/work";
+import { useMediaQuery } from "@/hooks/use-media-query";
 
 function PlayIcon({ playing }: { playing: boolean }) {
   return (
@@ -13,27 +14,46 @@ function PlayIcon({ playing }: { playing: boolean }) {
 
 /**
  * A muted video that plays while the mouse is over it, or after a tap.
- * With `auto` it also plays by itself while on screen, unless the visitor prefers reduced motion. `wide` is 16:9, otherwise 9:16.
+ * With `auto`, and on every touch screen, it plays by itself while on screen, unless the visitor prefers reduced motion. `wide` is 16:9, otherwise 9:16.
  */
 export function WorkVideo({ item, auto = false, wide = auto }: { item: WorkItem; auto?: boolean; wide?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   // Set once the visitor pauses the film, so scrolling back does not restart it.
   const stopped = useRef(false);
+  // Same width as the 4:5 frame in small-screens.css.
+  const phone = useMediaQuery("(max-width: 639px)");
+  const { src, poster } = (phone && item.phone) || item;
 
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
+    const byItself = (auto || matchMedia("(hover: none)").matches) && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let seen = false;
+    const start = () => {
+      if (!byItself || !seen || stopped.current || !video.paused) return;
+      video.muted = true;
+      video.play().catch(() => {});
+    };
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) video.pause();
-        else if (auto && !stopped.current && !matchMedia("(prefers-reduced-motion: reduce)").matches) video.play().catch(() => {});
+        seen = entry.isIntersecting;
+        if (seen) start();
+        else video.pause();
       },
       { threshold: 0.4 },
     );
     io.observe(video);
-    return () => io.disconnect();
-  }, [auto]);
+    // Low Power Mode refuses to start videos until the page is touched.
+    const onTouch = (e: TouchEvent) => {
+      if (!video.parentElement?.contains(e.target as Node)) start();
+    };
+    addEventListener("touchend", onTouch, { passive: true });
+    return () => {
+      io.disconnect();
+      removeEventListener("touchend", onTouch);
+    };
+  }, [auto, src]);
 
   const play = () => ref.current?.play().catch(() => {});
   const toggle = () => {
@@ -59,8 +79,8 @@ export function WorkVideo({ item, auto = false, wide = auto }: { item: WorkItem;
       >
         <video
           ref={ref}
-          src={item.src}
-          poster={item.poster}
+          src={src}
+          poster={poster}
           muted
           loop
           playsInline

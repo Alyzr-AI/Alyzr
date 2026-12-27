@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { Stack } from "@/components/ui/stack";
 import { ClayFilm } from "@/components/clay/clay-film";
 import { makeItems } from "@/data/make";
 
@@ -10,7 +11,7 @@ export function Make() {
         <h2 id="make-h" className="big-h">
           What we make
         </h2>
-        <div className="make__stack">
+        <Stack className="make__stack">
           {makeItems.map((item, i) => (
             <article key={item.film} className={`make__panel make__panel--${item.tone}`} style={{ "--i": i } as CSSProperties}>
               <div className="make__copy">
@@ -25,7 +26,7 @@ export function Make() {
               <ClayFilm name={item.film} />
             </article>
           ))}
-        </div>
+        </Stack>
       </div>
     </section>
   );

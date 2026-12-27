@@ -137,8 +137,9 @@
   display: none;
 }
 
-/* Pinned: the year on the left changes while the ads slide past on the right. */
-@media (min-width: 1024px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+/* Pinned: the year on the left changes while the ads slide past on the right. Must match PIN_QUERY in eras.tsx. */
+@media (min-width: 1024px) and (min-height: 560px) and (prefers-reduced-motion: no-preference),
+(max-width: 1023.98px) and (min-height: 500px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
   .eras[data-era="1990s"] {
     --era-bg: #ffe9a3;
   }
@@ -307,6 +308,11 @@
     will-change: transform;
   }
 
+  /* Only the ad of the moment can be paused. */
+  .eras__item:not(.is-active) .clay-film__pause {
+    visibility: hidden;
+  }
+
   /* The last one is a film, so it takes the whole side. */
   .eras__item--2027 .eras__art {
     width: min(var(--h) * 1.2, 53cqw);
@@ -319,8 +325,139 @@
   }
 }
 
+/* Phones and tablets held upright: the ad on top, its year and words below. */
+@media (max-width: 1023.98px) and (min-height: 500px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  .eras__track {
+    height: 520svh;
+  }
+
+  .eras__pin {
+    height: 100svh;
+  }
+
+  .eras__frame {
+    padding-top: calc(var(--nav) + clamp(8px, 2.4svh, 40px));
+    padding-bottom: clamp(10px, 2svh, 28px);
+  }
+
+  .eras h2 {
+    font-size: clamp(22px, 3.7svh, 44px);
+  }
+
+  .eras__ruler {
+    margin-top: clamp(4px, 1.4svh, 24px);
+  }
+
+  .eras__labels button {
+    min-width: 100%;
+    min-height: 40px;
+    padding: 0;
+    font-size: clamp(12.5px, 3.5vw, 18px);
+  }
+
+  .eras__ticks {
+    height: 28px;
+  }
+
+  .eras__ticks i {
+    bottom: 7px;
+  }
+
+  /* Every other line is enough on a narrow ruler. */
+  .eras__ticks i:nth-of-type(even) {
+    display: none;
+  }
+
+  .eras__list {
+    margin-top: clamp(8px, 1.6svh, 28px);
+    /* Up and down scrolls the page; sideways goes to the next ad. */
+    touch-action: pan-y;
+  }
+
+  .eras__item {
+    /* Room for the longest words. */
+    --words: 178px;
+    --h: min(100cqh - var(--words), 98cqw);
+    --top: calc((100cqh - var(--words) - var(--h)) / 2);
+  }
+
+  .eras__art {
+    left: 0;
+    top: var(--top);
+    bottom: auto;
+    border-radius: 22px;
+  }
+
+  .eras__item--2027 .eras__art {
+    width: min(var(--h) * 1.2, 100cqw);
+  }
+
+  .eras__copy {
+    top: calc(var(--top) + var(--h) + 16px);
+    bottom: auto;
+    width: 100%;
+    flex-flow: row wrap;
+    align-items: baseline;
+    justify-content: flex-start;
+    column-gap: 12px;
+  }
+
+  .eras__year {
+    font-size: clamp(40px, 11.5vw, 84px);
+  }
+
+  .eras__item h3 {
+    margin: 0;
+    font-size: clamp(18px, 5.2vw, 32px);
+  }
+
+  .eras__text {
+    flex-basis: 100%;
+    max-width: 34em;
+    margin-top: 8px;
+    font-size: clamp(15px, 2.4vw, 20px);
+    line-height: 1.42;
+  }
+
+  .eras__worked {
+    flex-basis: 100%;
+    margin-top: 12px;
+    font-size: clamp(15px, 2.2vw, 18px);
+  }
+
+  .eras__worked span {
+    padding: 3px 10px;
+    font-size: 13px;
+  }
+
+  .eras__note {
+    position: static;
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023.98px) and (min-height: 500px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  .eras__item {
+    --words: 270px;
+  }
+}
+
+/* Short phones: the ad keeps its size, the last line goes. */
+@media (max-height: 619.98px) and (max-width: 1023.98px) and (min-height: 500px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  .eras__item {
+    --words: 148px;
+  }
+
+  .eras__worked {
+    display: none;
+  }
+}
+
 /* Everywhere else: a row to swipe through. */
-@media (max-width: 1023px), (max-height: 559px), (prefers-reduced-motion: reduce) {
+@media (min-width: 1024px) and (max-height: 559.98px), (max-width: 1023.98px) and (max-height: 499.98px),
+(max-width: 1023.98px) and (orientation: landscape), (prefers-reduced-motion: reduce) {
   .eras {
     padding: var(--padt) 0 var(--padb);
   }

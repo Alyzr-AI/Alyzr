@@ -90,8 +90,8 @@
 
 @media (max-width: 1023px) {
   .make__panel {
-    position: relative;
-    top: auto;
+    /* A panel taller than the screen shows its lower edge before the next one covers it. */
+    top: min(var(--nav) + 16px + var(--i) * 8px, 100svh - var(--h, 100svh) - 12px);
     min-height: 0;
     grid-template-columns: 1fr;
     border-radius: 28px;
@@ -109,5 +109,12 @@
     aspect-ratio: 4/3;
     margin: 28px 0 0;
     border-radius: 28px 28px 0 0;
+  }
+}
+
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  .make__panel {
+    position: relative;
+    top: auto;
   }
 }
