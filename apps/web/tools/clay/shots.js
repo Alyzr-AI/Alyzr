@@ -64,6 +64,10 @@ const LOOPS = {
   clips: { layer: 17, v: 4, bg: "workshop", from: [0.22, 0.16, 10.6, 0, 1.9], to: [0, 0.16, 9, 0, 1.9], close: [0.2, 0.12, 5, 1.7, 1.7], act: (i) => ({ ...alive(i, [0.6, 0.6], 0.8), t: i / N }) },
   explainer: { layer: 17, v: 5, bg: "workshop", from: [0.14, 0.12, 11, -0.2, 2.6], to: [-0.02, 0.12, 10, -0.2, 2.6], close: [0.1, 0.05, 4.6, -2, 1.9], act: (i) => ({ ...alive(i, [down, wag(i, 0.7, 0.5)], i < WIDE ? 0.8 : 0.1), face: [say(i), 0.5, 0, 0], t: Math.min(0.99, i / WIDE) }) },
   motion: { layer: 17, v: 6, bg: "night", from: [0.12, 0.08, 10.4, 0, 2.7], to: [-0.08, 0.08, 9.4, 0, 2.7], close: [0.05, 0.04, 4.6, 0, 2], act: (i) => ({ ...alive(i, [wag(i, 1, 0.6), wag(i, 0.6, 1)], Math.sin(i * 0.5)), face: [i >= WIDE ? 0.5 : 0, 0.6, 0.05, 0], t: i / N }) },
+  // A lump of clay becomes a character, then the whole crew turns up.
+  clay: { layer: 12, bg: "studio", from: [-0.24, 0.12, 8, 0, 2.1], to: [-0.02, 0.1, 6.9, -0.1, 2.2], close: [0.06, 0.08, 11, 0, 2.2], act: (i) => (i < WIDE ? { ...(i < 11 ? alive(i) : hop(i)), morph: Math.min(1, i / 10) > 0.97 ? 1 : i / 10, k: 0.06 } : { layer: 21, v: 4, dist: 24, seed: (i % 3) * 0.5, t: (i - WIDE) / 9, face: [0.6, 0.5, 0, 0] }) },
+  // A town full of characters, then the one who lives there says hello.
+  town: { layer: 21, v: 3, bg: "town", from: [0.16, 0.1, 15, 0, 3.1], to: [-0.04, 0.1, 11.6, 0, 2.6], close: [0.08, 0.05, 5, 0, 2.6], act: (i) => (i < WIDE ? { seed: (i % 3) * 0.5, t: i / 9, face: [0.5, 0, 0, 0] } : { ...LOOPS.world.act(i), layer: 13, v: 0, bg: "night" }) },
   content: { layer: 10, bg: "living", from: [0.3, 0.14, 10.4, 0.1, 1.9], to: [0.02, 0.14, 9, 0.1, 1.8], close: [0.16, 0.05, 4, -1.7, 1.6], act: (i) => ({ ...alive(i, [wag(i, -0.3, 0.3), wag(i, 0.9, 0.3)], i < WIDE ? 0.8 : 0.3), face: [say(i), wag(i, 0.4, 0.8), 0, 0], t: i / N }) },
   claymation: { layer: 12, bg: "workshop", from: [0.2, 0.16, 9.6, 0.3, 1.7], to: [0, 0.14, 8, 0.1, 1.7], close: [0.08, 0.05, 4.4, -0.5, 2], act: (i) => { const m = Math.min(1, Math.max(0, (i - 2) / 9)); return { ...(i < 12 ? alive(i) : i < WIDE ? hop(i) : { ...alive(i, [down, wag(i, 1.1, 0.6)]), face: [say(i), 0.6, 0, 0] }), morph: m > 0.97 ? 1 : m, k: i < 2 || (i > 4 && i < 8) ? 0.6 : 0.06 }; } },
   world: { layer: 13, bg: "night", from: [0.08, 0.1, 13, 0, 0.9], to: [-0.05, 0.1, 10.6, 0, 1.3], close: [0.1, 0.05, 5, 0, 2.6], act: (i) => ({ seed: 0, t: (i / N) * 3, pose: [i % 4 === 0 ? 0.1 : 0, wag(i, 0.07, -0.07), i % 4 === 0 ? 0 : 0.14, 0], pose2: [wag(i, -0.2, -0.9), wag(i, -0.9, -0.2), i % 14 === 9 ? 1 : 0, 0.3], face: [i >= WIDE ? 0.4 : 0, 0.4, 0, 0] }) },
@@ -84,7 +88,7 @@ async function filmLoop(name, w = 880, h = 660) {
   const pics = [];
   for (let i = 0; i < N; i++) { pics.push(await shoot(w, h, frameOf(LOOPS[name], i))); window.busy = `${name} ${i + 1}/${N}`; }
   const blob = await encode(w, h, N * 2, (ctx, i) => ctx.drawImage(pics[i >> 1], 0, 0), 1_250_000);
-  return [await post(`loop-${name}.mp4`, blob), await save(pics[name === "claymation" ? 15 : 10], `loop-${name}.webp`, 0.8)];
+  return [await post(`loop-${name}.mp4`, blob), await save(pics[name === "claymation" ? 15 : name === "clay" ? 14 : 10], `loop-${name}.webp`, 0.8)];
 }
 
 /* ---------- The story film for "Our work" ---------- */
