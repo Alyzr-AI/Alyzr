@@ -49,6 +49,8 @@ export const videoTypes: { film: ClayFilmName; tone: string; name: string; text:
   { film: "clips", tone: "sand", name: "Clips", text: "The best moments, cut from your longer videos." },
   { film: "explainer", tone: "amber", name: "Explainers", text: "Make a hard idea easy to get." },
   { film: "motion", tone: "sky", name: "Motion graphics", text: "Shapes, words and numbers that move." },
+  { film: "clay", tone: "indigo", name: "Claymation", text: "Shaped by hand, moved one frame at a time." },
+  { film: "town", tone: "amber", name: "Mascot world", text: "A character of your own, and a world to put it in." },
 ];
 
 export const howSteps: { film: ClayFilmName; title: string; text: string }[] = [

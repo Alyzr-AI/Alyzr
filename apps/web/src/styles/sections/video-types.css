@@ -1,4 +1,4 @@
-/* Every kind of video: a list that plays through itself next to a clay scene. */
+/* Every kind of video: a list of names next to clay scenes. Scrolling goes through them. */
 
 .vtypes {
   background: var(--ink);
@@ -77,31 +77,45 @@
 }
 
 .vtypes__stage {
-  --tone: color-mix(in srgb, var(--indigo) 24%, var(--bg));
   position: relative;
+  display: grid;
   border-radius: 40px;
   overflow: hidden;
-  background: var(--tone);
-  color: var(--ink);
-  transition: background-color .5s var(--ease);
+  /* Safari keeps the round corners while the films move. */
+  isolation: isolate;
 }
 
-.vtypes__stage--indigo {
+/* The slides lie on top of each other, so the stage is as tall as the longest one. */
+.vtypes__slide {
+  --tone: color-mix(in srgb, var(--indigo) 24%, var(--bg));
+  grid-area: 1/1;
+  background: var(--tone);
+  color: var(--ink);
+}
+
+.vtypes__slide:not(.is-active) {
+  visibility: hidden;
+}
+
+.vtypes__slide--indigo {
   --tone: var(--indigo-2);
   color: #fff;
 }
 
-.vtypes__stage--amber {
+.vtypes__slide--amber {
   --tone: var(--amber);
 }
 
-.vtypes__stage--sand {
+.vtypes__slide--sand {
   --tone: color-mix(in srgb, var(--amber) 28%, var(--bg));
 }
 
-/* A soft cut to the next film. */
 .vtypes__stage .clay-film {
   background: none;
+}
+
+/* A soft cut to the next film. */
+.vtypes__slide.is-active .clay-film {
   animation: vtypes-cut .45s var(--ease);
 }
 
@@ -172,5 +186,136 @@
 
   .vtypes__stage p {
     padding: 20px 76px 22px 24px;
+  }
+}
+
+/* Pinned: scrolling moves through the names, and each film slides up over the last one. Must match PIN_QUERY in video-types.tsx. */
+@media (min-width: 1024px) and (min-height: 560px) and (prefers-reduced-motion: no-preference),
+(max-width: 1023.98px) and (min-height: 500px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  .vtypes {
+    padding: 0;
+    scroll-margin-top: calc(-1 * var(--nav));
+  }
+
+  .vtypes__track {
+    --at: 0;
+    --fill: 0;
+    height: calc((100vh + var(--n) * 46vh) / var(--z));
+  }
+
+  .vtypes__pin {
+    position: sticky;
+    top: 0;
+    height: calc(100vh / var(--z));
+    overflow: hidden;
+    display: grid;
+    align-items: center;
+    padding: calc(var(--nav) + 12px) 0 20px;
+  }
+
+  .vtypes__grid {
+    width: 100%;
+  }
+
+  .vtypes__list b {
+    animation: none;
+    transform: scaleX(var(--fill));
+  }
+
+  .vtypes__slide,
+  .vtypes__slide:not(.is-active) {
+    --d: calc(var(--i) - var(--at));
+    --late: clamp(0, var(--d), 1);
+    --gone: clamp(-1, var(--d), 0);
+    visibility: visible;
+    transform: translateY(calc(var(--late) * 101% + var(--gone) * 16%)) scale(calc(1 + var(--gone) * .07)) rotate(calc(var(--gone) * -1.2deg));
+    will-change: transform;
+  }
+
+  .vtypes__slide.is-active .clay-film {
+    animation: none;
+  }
+
+  /* The film moves a little slower than its frame. */
+  .vtypes__slide video {
+    transform: translateY(calc(var(--late) * -14%)) scale(calc(1 + var(--late) * .1));
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .vtypes h2 {
+    margin-bottom: clamp(10px, 2.6vh, 30px);
+  }
+
+  .vtypes__list button {
+    padding: clamp(3px, .7vh, 7px) 0 clamp(7px, 1.1vh, 11px);
+    font-size: clamp(22px, min(1.9vw + 9px, 4.3vh), 42px);
+    transform: translateX(0);
+    transition: color .3s, transform .5s var(--ease);
+  }
+
+  .vtypes__list button[aria-pressed="true"] {
+    transform: translateX(14px);
+  }
+
+  /* Never taller than the window. */
+  .vtypes__stage {
+    width: min(100%, (100vh / var(--z) - var(--nav) - 130px) * 4 / 3);
+    justify-self: end;
+  }
+}
+
+/* Phones and tablets held upright: the names roll past like a wheel above the film. */
+@media (max-width: 1023.98px) and (min-height: 500px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  .vtypes__track {
+    height: calc(100svh + var(--n) * 44svh);
+  }
+
+  .vtypes__pin {
+    height: 100svh;
+  }
+
+  .vtypes__grid {
+    --row: clamp(46px, 7.4svh, 76px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(14px, 2.6svh, 32px);
+  }
+
+  .vtypes h2 {
+    margin-bottom: clamp(8px, 1.4svh, 18px);
+    text-align: center;
+  }
+
+  .vtypes__window {
+    height: calc(var(--row) * 3);
+    overflow: clip;
+    -webkit-mask: linear-gradient(transparent, #000 34% 66%, transparent);
+    mask: linear-gradient(transparent, #000 34% 66%, transparent);
+  }
+
+  .vtypes__list {
+    display: block;
+    transform: translateY(calc((1 - var(--at)) * var(--row)));
+    will-change: transform;
+  }
+
+  .vtypes__list li {
+    --d: calc(var(--i) - var(--at));
+    --far: min(max(var(--d), -1 * var(--d)), 2);
+    height: var(--row);
+    display: grid;
+    place-items: center;
+    transform: perspective(500px) rotateX(calc(var(--d) * -26deg)) scale(calc(1 - var(--far) * .16));
+  }
+
+  .vtypes__list button {
+    font-size: clamp(26px, 4.6svh, 46px);
+    white-space: nowrap;
+  }
+
+  /* Never taller than the room under the wheel. */
+  .vtypes__stage {
+    width: min(100%, (100svh - var(--nav) - var(--row) * 3 - 190px) * 4 / 3);
+    justify-self: center;
   }
 }

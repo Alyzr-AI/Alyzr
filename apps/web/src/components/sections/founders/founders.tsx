@@ -5,7 +5,10 @@ import { WorkVideo } from "@/components/sections/work/work-video";
 import { founders } from "@/data/founders";
 import { growthCallUrl } from "@/data/navigation";
 
-/** The founders' own films, each in a clay picture frame with a character sitting on top. */
+/**
+ * The founders' own films, each in a clay picture frame with a character sitting on top.
+ * Off the home page for now. To bring it back: add <Founders /> to app/page.tsx, founders.css to globals.css and a link to data/navigation.ts.
+ */
 export function Founders() {
   return (
     <section className="section founders" id="founders" aria-labelledby="founders-h">

@@ -7,7 +7,7 @@ import { useReducedMotion } from "@/hooks/use-media-query";
 
 /** Short films shot by tools/clay (LOOPS in shots.js, and the newest ads in eras.js), without sound. */
 export type ClayFilmName =
-  | "launch" | "funding" | "product" | "ugc" | "ads" | "clips" | "explainer" | "motion"
+  | "launch" | "funding" | "product" | "ugc" | "ads" | "clips" | "explainer" | "motion" | "clay" | "town"
   | "content" | "claymation" | "world" | "social"
   | "talk" | "step-1" | "step-2" | "step-3" | "review"
   | "2026" | "2027";
@@ -16,11 +16,13 @@ export type ClayFilmName =
  * A claymation film that loops while it is on screen. Decorative: the text next to it says the same thing.
  * It loads shortly before it is needed. With reduced motion it waits for its play button.
  * Pass `playing` when something else already has a pause button; otherwise the film shows its own.
+ * Pass `ready` to load it while it still waits out of sight inside a frame.
  */
-export function ClayFilm({ name, className, playing }: { name: ClayFilmName; className?: string; playing?: boolean }) {
+export function ClayFilm({ name, className, playing, ready }: { name: ClayFilmName; className?: string; playing?: boolean; ready?: boolean }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [near, setNear] = useState(false);
+  const [close, setClose] = useState(false);
+  const near = close || !!ready;
   const [inView, setInView] = useState(false);
   /** What the visitor chose with the button; until then their motion setting decides. */
   const [choice, setChoice] = useState<boolean | null>(null);
@@ -35,7 +37,7 @@ export function ClayFilm({ name, className, playing }: { name: ClayFilmName; cla
     const nearIo = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
-        setNear(true);
+        setClose(true);
         nearIo.disconnect();
       },
       { rootMargin: "900px 0px" },
