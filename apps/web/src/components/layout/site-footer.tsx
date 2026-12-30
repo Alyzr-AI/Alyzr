@@ -1,17 +1,17 @@
 import { LogoMark, Wordmark } from "@alyzr/ui/brand";
-import { ClayWorld } from "@/components/clay/clay-world";
 import { ArrowIcon } from "@/components/icons/arrow-icon";
 import { footerColumns, growthCallUrl, homeHref } from "@/data/navigation";
+import { AdCorridor } from "./footer/ad-corridor";
 import { ClayName } from "./footer/clay-name";
 
-/** Closing call to action in the clay world (the #book target), then the footer: links and the name in clay. */
+/** Closing call to action in a corridor of ads (the #book target), then the footer: links and the name in clay. */
 export function SiteFooter() {
   return (
     <footer className="closing" id="book" aria-labelledby="close-h">
-      <div className="close-clay">
-        <div className="wrap close-clay__copy">
+      <AdCorridor>
+        <div className="corridor__copy">
           <h2 id="close-h" className="big-h">
-            Bring the idea. We have the clay.
+            <span>Don&apos;t Become</span> <span>an AI Expert.</span> <span>Get AI Results.</span>
           </h2>
           <p>Book a 30-minute call and tell us what you want to make.</p>
           <a className="btn btn--primary btn--xl" href={growthCallUrl}>
@@ -19,8 +19,7 @@ export function SiteFooter() {
             <ArrowIcon />
           </a>
         </div>
-        <ClayWorld />
-      </div>
+      </AdCorridor>
       <div className="foot">
         <div className="wrap">
           <div className="foot__top">

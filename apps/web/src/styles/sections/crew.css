@@ -134,7 +134,7 @@
   stroke-linejoin: round;
 }
 
-/* In the top bar: a slab of the same cream clay under the links. */
+/* In the top bar: a pane of the same glass under the links. */
 .nav__links .agents-menu {
   position: absolute;
   left: 50%;
@@ -142,8 +142,10 @@
   width: 780px;
   padding: 14px 14px 8px;
   border-radius: 34px;
-  background: #fbf3e6;
-  box-shadow: 0 30px 60px -18px rgba(70, 40, 10, .38), inset 0 2px 0 #fff, inset 0 -4px 0 rgba(150, 105, 55, .16);
+  background: rgba(255, 255, 255, .985);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  backdrop-filter: blur(24px) saturate(1.5);
+  box-shadow: inset 0 0 0 1px #fff, 0 0 0 1px rgba(20, 20, 26, .05), 0 34px 60px -24px rgba(40, 34, 90, .45);
   transform: translateX(-50%);
   cursor: default;
 }

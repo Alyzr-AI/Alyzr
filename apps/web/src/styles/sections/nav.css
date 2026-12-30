@@ -1,4 +1,4 @@
-/* Header: floating clay bar, sliding link pill, call button and mobile sheet. */
+/* Header: floating glass bar, sliding link pill, call button and mobile sheet. */
 
 .nav {
   position: fixed;
@@ -271,147 +271,124 @@
   }
 }
 
-/*
-  Clay pieces, drawn by tools/clay (PEBBLES in render.html). Their round ends keep their shape and only the middle stretches.
-*/
+/* ---------- clear glass ---------- */
+
 .nav__bar {
   isolation: isolate;
-  height: 60px;
-  margin-top: 10px;
-  padding: 0 7px 0 18px;
+  height: 58px;
+  margin-top: 12px;
+  padding: 0 7px 0 20px;
 }
 
-.nav__bar::before,
-.nav__pill,
-.nav__cta2::before {
-  border: 0 solid transparent;
-  border-width: 0 calc(var(--h) / 2);
-  border-image: var(--clay) 0 var(--end) fill / 0 calc(var(--h) / 2) stretch;
-}
-
+/* The glass is a layer of its own, so the menu that drops out of the bar can have its own glass. */
 .nav__bar::before {
-  --h: 60px;
-  --clay: url("/assets/clay/nav-bar.webp");
-  --end: 75;
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-}
-
-/* Plain shapes under the clay, for the moment before the pictures have loaded. */
-.nav__bar::after,
-.nav__cta2::after {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  z-index: -2;
   border-radius: 999px;
-  background: #f5e9d9;
-  box-shadow: 0 12px 20px rgba(90, 50, 10, .2);
-}
-
-.nav__cta2::after {
-  background: #fba51f;
-  box-shadow: 0 6px 8px rgba(120, 66, 0, .3);
+  background: linear-gradient(rgba(255, 255, 255, .82), rgba(255, 255, 255, .62));
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), inset 0 1.5px 0 #fff, 0 0 0 1px rgba(20, 20, 26, .05), 0 18px 34px -20px rgba(40, 34, 90, .4);
 }
 
 .nav__logo {
   flex: none;
 }
 
-/* A sheet of 12 pictures, 4 across. */
-.clay-logo {
-  display: block;
-  width: 142px;
-  aspect-ratio: 480/172;
-  margin: -4px 0 0 -8px;
-  background: url("/assets/clay/nav-logo.webp") 0 0/400% 300% no-repeat;
+.nav__links > a,
+.nav__agents button {
+  color: #2f2d38;
 }
 
-.nav__links > a {
-  color: #45414f;
+/* A small dot in the logo's colours between two links. */
+.nav__links > :not(.nav__pill) + :not(.nav__pill) {
+  margin-left: 9px;
+}
+
+.nav__links > :not(.nav__pill) + :not(.nav__pill)::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 1.4px;
+  background: var(--amber);
+  pointer-events: none;
+}
+
+.nav__links > :nth-child(odd):not(.nav__pill)::before {
+  background: var(--indigo);
+}
+
+.nav__agents {
+  position: relative;
 }
 
 .nav__pill {
-  --h: 40px;
-  --clay: url("/assets/clay/nav-pill.webp");
-  --end: 50;
+  --h: 38px;
   top: 50%;
   height: var(--h);
   margin-top: calc(var(--h) / -2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .78);
+  box-shadow: inset 0 0 0 1px #fff, 0 6px 14px -8px rgba(40, 34, 90, .5);
 }
 
 .nav__cta2 {
-  position: relative;
-  isolation: isolate;
+  --h: 44px;
   display: inline-flex;
   align-items: center;
-  gap: 11px;
-  height: 46px;
-  padding: 0 6px 0 64px;
-  font-size: 15px;
-  font-weight: 600;
   white-space: nowrap;
-}
-
-.nav__cta2::before {
-  --h: 46px;
-  --clay: url("/assets/clay/nav-button.webp");
-  --end: 57;
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-
-.nav__cta2 .nav__friend {
-  position: absolute;
-  left: -8px;
-  bottom: -7px;
-  width: 84px;
+  height: var(--h);
+  padding: 0 6px 0 20px;
+  gap: 12px;
+  font-size: 15px;
 }
 
 .nav__arrow {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   display: grid;
   place-items: center;
-  background: url("/assets/clay/nav-ball.webp") center/100% no-repeat;
   border-radius: 50%;
-  box-shadow: 0 2px 4px rgba(60, 30, 0, .3);
 }
 
 .nav__arrow svg {
   width: 13px;
   height: 13px;
   fill: none;
-  stroke: #fff;
+  stroke: currentColor;
   stroke-width: 1.9;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .nav__toggle {
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border: 0;
-  background: url("/assets/clay/nav-toggle.webp") center/100% no-repeat;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .7);
+  box-shadow: inset 0 0 0 1px #fff, 0 6px 14px -8px rgba(40, 34, 90, .5);
 }
 
 .nav__toggle span {
-  left: 14px;
-  right: 14px;
+  left: 13px;
+  right: 13px;
   height: 2px;
   border-radius: 2px;
 }
 
 .nav__toggle span:first-child {
-  top: 18px;
+  top: 17px;
 }
 
 .nav__toggle span:last-child {
-  bottom: 18px;
+  bottom: 17px;
 }
 
 .nav__toggle[aria-expanded="true"] span:first-child {
@@ -424,96 +401,20 @@
 
 @media (max-width: 639px) {
   .nav__bar {
-    height: 56px;
-    padding: 0 5px 0 12px;
-  }
-
-  .nav__bar::before {
-    --h: 56px;
-    --clay: url("/assets/clay/nav-bar-small.webp");
-    --end: 67;
-  }
-
-  .clay-logo {
-    width: 128px;
+    height: 54px;
+    padding: 0 5px 0 16px;
   }
 }
 
-/* The bar drops in and buttons give a little when pressed, a few held poses at a time like the rest of the clay. */
 @media (prefers-reduced-motion: no-preference) {
   .nav__bar {
-    animation: nav-land .75s step-end both;
-  }
-
-  .nav__cta2:hover::before,
-  .nav__toggle:hover {
-    animation: nav-press .5s step-end;
-  }
-
-  .nav__cta2:hover .nav__arrow {
-    animation: nav-nudge .5s step-end;
+    animation: nav-arrive .8s var(--ease) both;
   }
 }
 
-@keyframes nav-land {
-  0% {
-    transform: translateY(-90px);
-  }
-
-  17% {
-    transform: translateY(-46px) scale(.98, 1.08);
-  }
-
-  34% {
-    transform: translateY(6px) scale(1.015, .84);
-  }
-
-  51% {
-    transform: translateY(-5px) scale(.995, 1.06);
-  }
-
-  68% {
-    transform: translateY(2px) scale(1.005, .95);
-  }
-
-  85%,
-  100% {
-    transform: none;
-  }
-}
-
-@keyframes nav-press {
-  0% {
-    transform: scale(1.03, .9);
-  }
-
-  33% {
-    transform: scale(.98, 1.07);
-  }
-
-  66% {
-    transform: scale(1.01, .97);
-  }
-
-  100% {
-    transform: none;
-  }
-}
-
-@keyframes nav-nudge {
-  0% {
-    transform: translateX(3px);
-  }
-
-  33% {
-    transform: translateX(-1px);
-  }
-
-  66% {
-    transform: translateX(1px);
-  }
-
-  100% {
-    transform: none;
+@keyframes nav-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-28px);
   }
 }
