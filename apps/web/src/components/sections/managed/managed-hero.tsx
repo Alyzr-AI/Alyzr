@@ -1,6 +1,6 @@
+import Image from "next/image";
 import { ArrowIcon } from "@/components/icons/arrow-icon";
 import { growthCallUrl } from "@/data/navigation";
-import { StudioLine } from "./studio-line";
 import { WeekBoard } from "./week-board";
 
 export function ManagedHero() {
@@ -24,7 +24,16 @@ export function ManagedHero() {
           </a>
         </div>
       </div>
-      <StudioLine />
+      <div className="ms-factory">
+        <Image
+          src="/assets/clay/factory.webp"
+          alt="A clay workshop: letters go into an amber machine on a conveyor belt and come out as videos, with three small robots checking the work."
+          width={1636}
+          height={576}
+          sizes="(max-width: 1000px) 1000px, 100vw"
+          preload
+        />
+      </div>
       <div className="wrap">
         <WeekBoard />
       </div>

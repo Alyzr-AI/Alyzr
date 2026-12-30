@@ -1,19 +1,20 @@
 import { LogoMark } from "@alyzr/ui/brand";
-import { ClayWorld } from "@/components/clay/clay-world";
 import { ArrowIcon } from "@/components/icons/arrow-icon";
 import { growthCallUrl, ourWorkHref } from "@/data/navigation";
+import { TwoLights } from "./two-lights";
 
-/** First screen: one headline above the clay world. */
-export function ClayHero() {
+/** First screen: one headline in open space, above two waves of light that run into the page. */
+export function LightHero() {
   return (
-    <section className="clay-hero" aria-labelledby="hero-h">
-      <div className="wrap clay-hero__copy">
-        <p className="pill-label clay-hero__badge e1">
+    <section className="hero-light" aria-labelledby="hero-h">
+      <TwoLights />
+      <div className="wrap hero-light__copy">
+        <p className="hero-light__badge e1">
           <LogoMark />
-          AI-native creative studio
+          AI-native media generation company
         </p>
         <h1 id="hero-h" className="e2">
-          A specialized team of <span className="c-amber">AI agents</span> building your <span className="c-indigo">brand</span>.
+          A specialized team of <span className="nowrap">AI agents</span> building your brand.
         </h1>
         <p className="lead e3">
           Launch videos, ads, claymation, mascots and social content. Made by our agents, finished by our team, posted for you.
@@ -28,7 +29,12 @@ export function ClayHero() {
           </a>
         </div>
       </div>
-      <ClayWorld eager />
+      <a className="hero-light__down e4" href="#how">
+        See how
+        <svg viewBox="0 0 14 14" aria-hidden="true">
+          <path d="m3 5 4 4 4-4" />
+        </svg>
+      </a>
     </section>
   );
 }

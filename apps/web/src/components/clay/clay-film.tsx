@@ -5,12 +5,11 @@ import { cn } from "@alyzr/ui/lib/utils";
 import { useFilm } from "@/hooks/use-film";
 import { useReducedMotion } from "@/hooks/use-media-query";
 
-/** Short films shot by tools/clay (LOOPS in shots.js, and the newest ads in eras.js), without sound. */
+/** Short films shot by tools/clay (LOOPS in shots.js), without sound. */
 export type ClayFilmName =
   | "launch" | "funding" | "product" | "ugc" | "ads" | "clips" | "explainer" | "motion" | "clay" | "town"
   | "content" | "claymation" | "world" | "social"
-  | "talk" | "step-1" | "step-2" | "step-3" | "review"
-  | "2026" | "2027";
+  | "talk" | "step-1" | "step-2" | "step-3" | "review";
 
 /**
  * A claymation film that loops while it is on screen. Decorative: the text next to it says the same thing.

@@ -37,7 +37,7 @@ const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton
 const siteUrl = "https://alyzr.tech";
 const title = "Alyzr: A specialized team of AI agents building your brand";
 const description =
-  "Launch videos, ads, claymation, mascots and social content. Made by our agents, finished by our team, posted for you.";
+  "Alyzr is an AI-native media generation company. Launch videos, ads, claymation, mascots and social content. Made by our agents, finished by our team, posted for you.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

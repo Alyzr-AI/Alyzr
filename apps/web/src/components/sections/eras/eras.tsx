@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type TouchEvent } from "react";
 import Image from "next/image";
-import { ClayFilm } from "@/components/clay/clay-film";
-import { eras } from "@/data/eras";
+import { eras, type Era } from "@/data/eras";
 
 /** Must match the pinned blocks in eras.css: wide screens, then phones and tablets held upright. */
 const PIN_QUERY =
@@ -13,11 +12,15 @@ const LAST = eras.length - 1;
 const REST = 0.35;
 const TICKS = 80;
 
+/** Width of an era's ads divided by their height, side by side. */
+const ratio = (era?: Era) => (era ? era.ads.reduce((sum, ad) => sum + ad.width / ad.height, 0) : 0.8);
+
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 
 /**
- * Ads from the 1980s to 2027. The section pins and scrolling moves a marker along a ruler of years.
+ * Ads from the 1980s to now. The section pins and scrolling moves a marker along a ruler of years.
  * JS sets --at, the position in the list (0 for the first); eras.css places the marker and the pictures from it.
+ * --r is the shape of an era's ads, --r1 and --r2 those of the one and two before it, so waiting ads stand right next to the current one.
  * On phones a sideways swipe also goes to the next ad. On sideways phones, and with reduced motion, it is a plain row to swipe through.
  */
 export function Eras() {
@@ -113,30 +116,25 @@ export function Eras() {
               onTouchEnd={onSwipeEnd}
             >
               {eras.map((e, i) => (
-                <li key={e.id} className={`eras__item eras__item--${e.id}${i === active ? " is-active" : ""}`} style={{ "--i": i } as CSSProperties}>
+                <li key={e.id} className={`eras__item eras__item--${e.id}${i === active ? " is-active" : ""}`} style={{ "--i": i, "--r": ratio(e).toFixed(4), "--r1": ratio(eras[i - 1]).toFixed(4), "--r2": ratio(eras[i - 2]).toFixed(4) } as CSSProperties}>
                   <div className="eras__copy">
                     <p className="eras__year">{e.label}</p>
                     <h3>{e.title}</h3>
                     <p className="eras__text">{e.text}</p>
                     <p className="eras__worked">
-                      <span>{e.id === "2027" ? "What will work" : e.id === "2026" ? "What works" : "What worked"}</span>
+                      <span>{e.id === "now" ? "What works" : "What worked"}</span>
                       {e.worked}
                     </p>
                   </div>
                   <div className="eras__art">
-                    {e.film ? (
-                      <>
-                        <ClayFilm name={e.film} />
-                        <span className="sr-only">{e.alt}</span>
-                      </>
-                    ) : (
-                      <Image src={`/assets/clay/era-${e.id}.webp`} alt={e.alt} width={960} height={1200} sizes="(max-width: 1023px) 80vw, 520px" />
-                    )}
+                    {e.ads.map((ad) => (
+                      <Image key={ad.src} src={ad.src} alt={ad.alt} width={ad.width} height={ad.height} sizes="(max-width: 1023px) 90vw, 660px" />
+                    ))}
                   </div>
+                  <p className="eras__note">{e.credit}</p>
                 </li>
               ))}
             </ol>
-            <p className="eras__note">Every ad here is made by Alyzr, in the style of its time.</p>
           </div>
         </div>
       </div>
