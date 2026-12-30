@@ -24,13 +24,13 @@ export function ManagedHero() {
           </a>
         </div>
       </div>
-      <div className="ms-factory">
+      <div className="wrap ms-factory">
         <Image
-          src="/assets/clay/factory.webp"
-          alt="A clay workshop: letters go into an amber machine on a conveyor belt and come out as videos, with three small robots checking the work."
-          width={1636}
-          height={576}
-          sizes="(max-width: 1000px) 1000px, 100vw"
+          src="/assets/clay/factory-review.webp"
+          alt="A clay workshop: robots turn scripts into videos and posts on a conveyor belt, and at the end of it a person checks each piece and stamps it approved."
+          width={1344}
+          height={756}
+          sizes="(max-width: 1240px) 100vw, 1200px"
           preload
         />
       </div>
