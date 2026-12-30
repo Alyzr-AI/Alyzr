@@ -1,297 +1,150 @@
-/* Every kind of video: a list of names next to clay scenes. Scrolling goes through them. */
+/* Every kind of video: one strip of films on black, edge to edge. The strip itself is .ad-loop in work.css. */
 
 .vtypes {
-  background: var(--ink);
+  overflow: clip;
+  padding: clamp(72px, 8vw, 128px) 0 clamp(56px, 6vw, 96px);
+  background:
+    radial-gradient(48% 46% at 18% 0, rgba(255, 176, 32, .2), transparent 72%),
+    radial-gradient(50% 50% at 84% 4%, rgba(99, 102, 241, .34), transparent 72%),
+    #0d0d12;
   color: #fff;
-  padding: max(clamp(64px, 7vw, 112px), var(--nav) + 32px) 0 clamp(64px, 7vw, 112px);
-  scroll-margin-top: 0;
 }
 
-.vtypes__grid {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: 32px clamp(32px, 5vw, 80px);
-  align-items: center;
+.vtypes .big-h {
+  margin-bottom: 0;
 }
 
-.vtypes h2 {
-  margin-bottom: clamp(20px, 2.4vw, 36px);
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -.01em;
-  color: var(--amber);
-}
-
-.vtypes__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.vtypes__list button {
+.ad-loop--strip {
+  --h: clamp(340px, 52vh / var(--z), 520px);
   position: relative;
-  padding: 7px 0 11px;
-  border: 0;
-  background: none;
-  color: rgba(255, 255, 255, .56);
-  font: 500 clamp(26px, 1.9vw + 9px, 42px)/1.15 var(--font);
-  letter-spacing: -.035em;
-  text-align: left;
-  cursor: pointer;
-  transition: color .3s;
+  margin-top: clamp(44px, 5vw, 76px);
 }
 
-.vtypes__list button:hover,
-.vtypes__list button[aria-pressed="true"] {
-  color: #fff;
+.ad-loop--strip .ad-loop__row {
+  gap: 0;
+  margin-bottom: 112px;
 }
 
-.vtypes__list i {
+.ad-loop--strip .ad-loop__pic {
+  border-radius: 0;
+  background: #191922;
+}
+
+/* The far ends sink into the dark. */
+.ad-loop--strip::before,
+.ad-loop--strip::after {
+  content: "";
   position: absolute;
+  z-index: 2;
+  top: -40px;
+  bottom: 60px;
   left: 0;
+  width: 10%;
+  -webkit-mask: linear-gradient(transparent, #000 60px calc(100% - 60px), transparent);
+  mask: linear-gradient(transparent, #000 60px calc(100% - 60px), transparent);
+  background: linear-gradient(90deg, rgba(13, 13, 18, .8), transparent);
+  pointer-events: none;
+}
+
+.ad-loop--strip::after {
+  left: auto;
   right: 0;
-  bottom: 3px;
-  height: 3px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, .22);
-  overflow: hidden;
+  transform: scaleX(-1);
 }
 
-.vtypes__list b {
-  display: block;
-  height: 100%;
-  border-radius: 3px;
-  background: linear-gradient(90deg, var(--amber), #ffcf70);
-  transform-origin: 0 0;
-  animation: vtypes-fill 4.67s linear both;
-}
-
-.vtypes.is-paused .vtypes__list b {
-  animation-play-state: paused;
-}
-
-@keyframes vtypes-fill {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-.vtypes__stage {
-  position: relative;
-  display: grid;
-  border-radius: 40px;
-  overflow: hidden;
-  /* Safari keeps the round corners while the films move. */
-  isolation: isolate;
-}
-
-/* The slides lie on top of each other, so the stage is as tall as the longest one. */
-.vtypes__slide {
-  --tone: color-mix(in srgb, var(--indigo) 24%, var(--bg));
-  grid-area: 1/1;
-  background: var(--tone);
-  color: var(--ink);
-}
-
-.vtypes__slide:not(.is-active) {
-  visibility: hidden;
-}
-
-.vtypes__slide--indigo {
-  --tone: var(--indigo-2);
+.ad-loop--strip small {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: rgba(13, 13, 18, .62);
   color: #fff;
+  font-size: 12px;
+  font-weight: 500;
 }
 
-.vtypes__slide--amber {
-  --tone: var(--amber);
+.ad-loop--strip p {
+  padding: 20px 10px 0;
 }
 
-.vtypes__slide--sand {
-  --tone: color-mix(in srgb, var(--amber) 28%, var(--bg));
+.ad-loop--strip b {
+  overflow: visible;
+  font-size: clamp(17px, .6vw + 12px, 23px);
+  line-height: 1.2;
+  letter-spacing: -.03em;
+  white-space: normal;
+  text-wrap: balance;
 }
 
-.vtypes__stage .clay-film {
-  background: none;
+.ad-loop--strip p span {
+  max-width: 24em;
+  margin-inline: auto;
+  color: rgba(255, 255, 255, .72);
+  text-wrap: balance;
 }
 
-/* A soft cut to the next film. */
-.vtypes__slide.is-active .clay-film {
-  animation: vtypes-cut .45s var(--ease);
+.ad-loop--strip .ad-loop__buttons {
+  position: relative;
+  z-index: 3;
 }
 
-@keyframes vtypes-cut {
-  from {
-    opacity: 0;
-    transform: scale(1.04);
-  }
+.ad-loop--strip .ad-loop__buttons button {
+  background: rgba(255, 255, 255, .13);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16);
 }
 
-.vtypes__stage p {
-  padding: 24px 84px 26px 32px;
-  font-size: clamp(18px, .8vw + 11px, 24px);
-  font-weight: 600;
-  letter-spacing: -.02em;
-  line-height: 1.3;
+/* A type without a film yet: a few big words. */
+.vtypes__say {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: calc(var(--h) * .06);
+  font-size: calc(var(--h) * .125);
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: .98;
+  color: var(--ink);
+  background:
+    radial-gradient(90% 50% at 90% 4%, #fff0cf, transparent 74%),
+    radial-gradient(100% 50% at 0 40%, #ff9d5c, transparent 76%),
+    var(--amber);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .vtypes__list b {
-    animation: none;
-  }
+.vtypes__say--funding {
+  color: #fff;
+  background:
+    radial-gradient(90% 56% at 96% 0, #ffb84a, transparent 72%),
+    radial-gradient(90% 60% at 0 20%, #8f91ff, transparent 76%),
+    var(--indigo-2);
 }
 
-@media (max-width: 899px) {
-  .vtypes__grid {
-    grid-template-columns: 1fr;
-  }
-
-  .vtypes__stage {
-    border-radius: 28px;
-  }
-
-  .vtypes__list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px 22px;
-  }
-
-  .vtypes__list button {
-    min-height: 44px;
-    font-size: 22px;
-  }
-
-  .vtypes__stage p {
-    padding: 20px 76px 22px 24px;
-  }
-}
-
-/* Pinned: scrolling moves through the names, and each film slides up over the last one. Must match PIN_QUERY in video-types.tsx. */
-@media (min-width: 1024px) and (min-height: 560px) and (prefers-reduced-motion: no-preference),
-(max-width: 1023.98px) and (min-height: 500px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
-  .vtypes {
-    padding: 0;
-    scroll-margin-top: calc(-1 * var(--nav));
-  }
-
-  .vtypes__track {
-    --at: 0;
-    --fill: 0;
-    height: calc((100vh + var(--n) * 46vh) / var(--z));
-  }
-
-  .vtypes__pin {
-    position: sticky;
-    top: 0;
-    height: calc(100vh / var(--z));
-    overflow: hidden;
-    display: grid;
-    align-items: center;
-    padding: calc(var(--nav) + 12px) 0 20px;
-  }
-
-  .vtypes__grid {
-    width: 100%;
-  }
-
-  .vtypes__list b {
-    animation: none;
-    transform: scaleX(var(--fill));
-  }
-
-  .vtypes__slide,
-  .vtypes__slide:not(.is-active) {
-    --d: calc(var(--i) - var(--at));
-    --late: clamp(0, var(--d), 1);
-    --gone: clamp(-1, var(--d), 0);
-    visibility: visible;
-    transform: translateY(calc(var(--late) * 101% + var(--gone) * 16%)) scale(calc(1 + var(--gone) * .07)) rotate(calc(var(--gone) * -1.2deg));
-    will-change: transform;
-  }
-
-  .vtypes__slide.is-active .clay-film {
-    animation: none;
-  }
-
-  /* The film moves a little slower than its frame. */
-  .vtypes__slide video {
-    transform: translateY(calc(var(--late) * -14%)) scale(calc(1 + var(--late) * .1));
+@media (hover: hover) {
+  .ad-loop--strip .ad-loop__buttons button:hover {
+    background: var(--amber);
+    color: var(--ink);
   }
 }
 
-@media (min-width: 1024px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
-  .vtypes h2 {
-    margin-bottom: clamp(10px, 2.6vh, 30px);
+@media (max-width: 1023px) {
+  .ad-loop--strip {
+    --h: clamp(300px, min(46svh, 66vw), 520px);
   }
 
-  .vtypes__list button {
-    padding: clamp(3px, .7vh, 7px) 0 clamp(7px, 1.1vh, 11px);
-    font-size: clamp(22px, min(1.9vw + 9px, 4.3vh), 42px);
-    transform: translateX(0);
-    transition: color .3s, transform .5s var(--ease);
-  }
-
-  .vtypes__list button[aria-pressed="true"] {
-    transform: translateX(14px);
-  }
-
-  /* Never taller than the window. */
-  .vtypes__stage {
-    width: min(100%, (100vh / var(--z) - var(--nav) - 130px) * 4 / 3);
-    justify-self: end;
+  .ad-loop--strip .ad-loop__row {
+    margin-bottom: 142px;
   }
 }
 
-/* Phones and tablets held upright: the names roll past like a wheel above the film. */
-@media (max-width: 1023.98px) and (min-height: 500px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
-  .vtypes__track {
-    height: calc(100svh + var(--n) * 44svh);
+@media (max-width: 639px) {
+  .ad-loop--strip {
+    --h: clamp(300px, min(52svh, 96vw), 420px);
   }
 
-  .vtypes__pin {
-    height: 100svh;
-  }
-
-  .vtypes__grid {
-    --row: clamp(46px, 7.4svh, 76px);
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(14px, 2.6svh, 32px);
-  }
-
-  .vtypes h2 {
-    margin-bottom: clamp(8px, 1.4svh, 18px);
-    text-align: center;
-  }
-
-  .vtypes__window {
-    height: calc(var(--row) * 3);
-    overflow: clip;
-    -webkit-mask: linear-gradient(transparent, #000 34% 66%, transparent);
-    mask: linear-gradient(transparent, #000 34% 66%, transparent);
-  }
-
-  .vtypes__list {
-    display: block;
-    transform: translateY(calc((1 - var(--at)) * var(--row)));
-    will-change: transform;
-  }
-
-  .vtypes__list li {
-    --d: calc(var(--i) - var(--at));
-    --far: min(max(var(--d), -1 * var(--d)), 2);
-    height: var(--row);
-    display: grid;
-    place-items: center;
-    transform: perspective(500px) rotateX(calc(var(--d) * -26deg)) scale(calc(1 - var(--far) * .16));
-  }
-
-  .vtypes__list button {
-    font-size: clamp(26px, 4.6svh, 46px);
-    white-space: nowrap;
-  }
-
-  /* Never taller than the room under the wheel. */
-  .vtypes__stage {
-    width: min(100%, (100svh - var(--nav) - var(--row) * 3 - 190px) * 4 / 3);
-    justify-self: center;
+  .ad-loop--strip p span {
+    font-size: 13.5px;
   }
 }
