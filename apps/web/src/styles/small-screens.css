@@ -83,9 +83,6 @@ button {
     min-height: 44px;
   }
 
-  .plans__help a {
-    padding-block: 12px;
-  }
 }
 
 /* Large tablets get the desktop layout, but still need room for a finger. */
@@ -101,11 +98,6 @@ button {
 }
 
 /* ---------- plans ---------- */
-
-/* The clay never climbs up behind the words. */
-.plan__scene .clay-set {
-  width: min(84%, 330px);
-}
 
 .plan__head {
   z-index: 1;
@@ -142,10 +134,10 @@ button {
     padding: 12px;
   }
 
-  .plan__scene {
+  .plan__top {
     grid-area: 1/1/3/2;
     height: auto;
-    min-height: 400px;
+    min-height: 340px;
   }
 
   .plan__btn {

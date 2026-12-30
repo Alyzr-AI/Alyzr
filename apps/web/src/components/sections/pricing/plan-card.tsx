@@ -1,14 +1,12 @@
-import { ClaySet } from "@/components/clay/clay-set";
 import { ArrowIcon } from "@/components/icons/arrow-icon";
 import { formatUsd, type Plan } from "@/data/pricing";
 
-/** One monthly plan: a clay scene with the name and price, the button, then everything included. */
+/** One monthly plan: a pane of coloured light with the name and price, the button, then everything included. */
 export function PlanCard({ plan }: { plan: Plan }) {
   const featured = Boolean(plan.badge);
   return (
-    <article className={`plan plan--${plan.id}${featured ? " plan--featured" : ""}`} aria-labelledby={`plan-${plan.id}`}>
-      <div className="plan__scene">
-        <ClaySet name={`plan-${plan.id}`} hoverRoot=".plan" />
+    <article className={`glass plan plan--${plan.id}${featured ? " plan--featured" : ""}`} aria-labelledby={`plan-${plan.id}`}>
+      <div className="plan__top">
         <div className="plan__head">
           <h3 id={`plan-${plan.id}`}>{plan.name}</h3>
           {plan.badge && <span className="plan__badge">{plan.badge}</span>}
@@ -19,7 +17,7 @@ export function PlanCard({ plan }: { plan: Plan }) {
           <span>per month</span>
         </p>
       </div>
-      <a className={`btn ${featured ? "btn--primary" : "btn--secondary"} plan__btn`} href={plan.cta.href}>
+      <a className="plan__btn" href={plan.cta.href}>
         {plan.cta.label}
         <ArrowIcon />
       </a>

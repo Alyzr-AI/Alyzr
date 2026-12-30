@@ -6,6 +6,10 @@ import { useReducedMotion } from "@/hooks/use-media-query";
 /** Drawn at this share of the screen's size; the light is soft, so nobody sees the difference. */
 const DETAIL = 0.6;
 const FRAME = 1000 / 30;
+/** While somebody touches the light it answers on every frame. */
+const FRAME_TOUCHED = 1000 / 60;
+/** One soft fingertip and the marks it leaves behind. */
+const MARKS = 8;
 /** The moment shown in public/assets/light.webp, so the film takes over from the picture without a jump. */
 const START = 3;
 
@@ -14,6 +18,9 @@ const fragment = `
 precision highp float;
 uniform vec2 uSize;
 uniform float uTime;
+// Fingertip first, then its marks: place and strength, and the way it was moving.
+uniform vec3 uTouch[8];
+uniform vec2 uPush[8];
 
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p) {
@@ -39,6 +46,17 @@ void main() {
   vec2 uv = gl_FragCoord.xy / uSize;
   float wide = min(uSize.x / uSize.y, 2.4), t = uTime * .11;
   vec2 p = vec2((uv.x - .5) * wide, uv.y);
+  // The light gives way under a fingertip, like something soft, and is carried along by it.
+  vec2 under = p, shove = vec2(0.);
+  float press = 0.;
+  for (int i = 0; i < 8; i++) {
+    vec2 r = under - uTouch[i].xy;
+    float w = uTouch[i].z * exp(-dot(r, r) / .021);
+    shove += uPush[i] * w + r * w * .62;
+    press += w;
+  }
+  press = min(press, 1.);
+  p -= shove;
   p += .055 * vec2(fbm(p * 1.7 + t) - .5, fbm(p * 1.9 - t + 5.) - .5);
   float s = p.x / wide + .5;
 
@@ -56,6 +74,10 @@ void main() {
   float both = a.x * b.x;
   col = mix(col, vec3(1., .74, .80), min(both * 1.5, .62));
   col += (a.z + b.z) * vec3(1., .97, .9) * 3.6;
+  // A glow around the fingertip, in the colour of its side.
+  vec3 glow = mix(vec3(1., .86, .60), vec3(.80, .80, 1.), smoothstep(.3, .7, s));
+  col = mix(col, glow, press * .42 * (1. - .75 * max(a.x, b.x)));
+  col += press * press * .09;
   col = mix(paper, col, smoothstep(.02, .3, uv.y));
   col += (hash(gl_FragCoord.xy + fract(uTime) * 61.) - .5) * .022;
   gl_FragColor = vec4(min(col, 1.), 1.);
@@ -83,7 +105,8 @@ function prepare(canvas: HTMLCanvasElement) {
   gl.enableVertexAttribArray(at);
   gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
   const size = gl.getUniformLocation(program, "uSize"), time = gl.getUniformLocation(program, "uTime");
-  return (seconds: number) => {
+  const touch = gl.getUniformLocation(program, "uTouch"), push = gl.getUniformLocation(program, "uPush");
+  return (seconds: number, touches: Float32Array, pushes: Float32Array) => {
     const w = Math.max(1, Math.round(canvas.clientWidth * DETAIL)), h = Math.max(1, Math.round(canvas.clientHeight * DETAIL));
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
@@ -92,12 +115,15 @@ function prepare(canvas: HTMLCanvasElement) {
     }
     gl.uniform2f(size, w, h);
     gl.uniform1f(time, seconds);
+    gl.uniform3fv(touch, touches);
+    gl.uniform2fv(push, pushes);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 }
 
 /**
  * Two slow waves of light in the logo's colours: amber from the left, indigo from the right, crossing in the middle.
+ * It is soft: a mouse or a finger dents it and drags it along, and it slowly closes again.
  * A still picture shows first, and stays with reduced motion or without a graphics card. Only drawn while on screen.
  */
 export function TwoLights() {
@@ -114,12 +140,58 @@ export function TwoLights() {
     const draw = (drawRef.current ??= prepare(canvas));
     if (!draw) return;
     let raf = 0, last = 0, shown = false;
+
+    const touches = new Float32Array(MARKS * 3), pushes = new Float32Array(MARKS * 2);
+    /** Where the visitor points, in the shader's own units, and the fingertip that follows a little behind. */
+    const aim = { x: 0, y: 0, on: false }, tip = { x: 0, y: 0, vx: 0, vy: 0, strength: 0, markX: 0, markY: 0 };
+    let next = 1;
+    const point = (clientX: number, clientY: number) => {
+      const r = canvas.getBoundingClientRect(), wide = Math.min(r.width / r.height, 2.4);
+      aim.x = ((clientX - r.left) / r.width - 0.5) * wide;
+      aim.y = 1 - (clientY - r.top) / r.height;
+      if (!aim.on && tip.strength < 0.05) Object.assign(tip, { x: aim.x, y: aim.y, vx: 0, vy: 0, markX: aim.x, markY: aim.y });
+      aim.on = true;
+    };
+    const release = () => {
+      aim.on = false;
+    };
+    const onPointer = (e: PointerEvent) => e.pointerType === "mouse" && point(e.clientX, e.clientY);
+    // Touch events, not pointer events: those stop as soon as the finger starts to scroll the page.
+    const onTouch = (e: TouchEvent) => point(e.touches[0].clientX, e.touches[0].clientY);
+
+    const feel = (dt: number) => {
+      // A soft spring: the tip lags behind and swings a little past.
+      tip.vx += ((aim.x - tip.x) * 70 - tip.vx * 11) * dt;
+      tip.vy += ((aim.y - tip.y) * 70 - tip.vy * 11) * dt;
+      tip.x += tip.vx * dt;
+      tip.y += tip.vy * dt;
+      tip.strength += ((aim.on ? 1 : 0) - tip.strength) * (1 - Math.exp(-dt / (aim.on ? 0.14 : 0.5)));
+      const soft = Math.exp(-dt / 0.85);
+      for (let i = 1; i < MARKS; i++) {
+        touches[i * 3 + 2] *= soft;
+        pushes[i * 2] *= soft;
+        pushes[i * 2 + 1] *= soft;
+      }
+      const reach = (v: number) => Math.max(-0.17, Math.min(0.17, v * 0.11));
+      touches.set([tip.x, tip.y, tip.strength]);
+      pushes.set([reach(tip.vx), reach(tip.vy)]);
+      if (tip.strength > 0.2 && Math.hypot(tip.x - tip.markX, tip.y - tip.markY) > 0.075) {
+        touches.set([tip.x, tip.y, tip.strength * 0.7], next * 3);
+        pushes.set([reach(tip.vx), reach(tip.vy)], next * 2);
+        tip.markX = tip.x;
+        tip.markY = tip.y;
+        next = next === MARKS - 1 ? 1 : next + 1;
+      }
+    };
+
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
-      if (now - last < FRAME - 2) return;
-      secondsRef.current += Math.min(now - last, 100) / 1000;
+      if (now - last < (tip.strength > 0.02 || aim.on ? FRAME_TOUCHED : FRAME) - 2) return;
+      const dt = Math.min(now - last, 100) / 1000;
+      secondsRef.current += dt;
       last = now;
-      draw(secondsRef.current);
+      feel(Math.min(dt, 0.034));
+      draw(secondsRef.current, touches, pushes);
       if (!shown) {
         shown = true;
         setReady(true);
@@ -138,10 +210,23 @@ export function TwoLights() {
     };
     io.observe(canvas);
     canvas.addEventListener("webglcontextlost", lost);
+    const area = canvas.closest("section");
+    area?.addEventListener("pointermove", onPointer);
+    area?.addEventListener("pointerleave", release);
+    area?.addEventListener("touchstart", onTouch, { passive: true });
+    area?.addEventListener("touchmove", onTouch, { passive: true });
+    area?.addEventListener("touchend", release);
+    area?.addEventListener("touchcancel", release);
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
       canvas.removeEventListener("webglcontextlost", lost);
+      area?.removeEventListener("pointermove", onPointer);
+      area?.removeEventListener("pointerleave", release);
+      area?.removeEventListener("touchstart", onTouch);
+      area?.removeEventListener("touchmove", onTouch);
+      area?.removeEventListener("touchend", release);
+      area?.removeEventListener("touchcancel", release);
     };
   }, [reduced, paused]);
 

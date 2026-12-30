@@ -77,26 +77,6 @@
   box-shadow: 0 2px 4px rgba(60, 30, 0, .3);
 }
 
-.plan__btn {
-  --h: 58px;
-  --clay: url("/assets/clay/btn-amber-wide.webp");
-  --end: 73;
-}
-
-.plan__btn.btn--secondary {
-  --clay: url("/assets/clay/btn-cream-wide.webp");
-}
-
-/* Wide button: the words stay in the middle and the ball rests at the end. */
-.plan__btn:has(.m-arrow) {
-  padding: 0 60px;
-}
-
-.plan__btn .m-arrow {
-  position: absolute;
-  right: 9px;
-}
-
 .sheet .btn {
   height: var(--h);
 }

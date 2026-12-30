@@ -1,0 +1,30 @@
+/* Clear glass over soft light in the logo's colours. Used by "How it works" and the prices. */
+
+.glass {
+  --mx: 50%;
+  --my: 0px;
+  position: relative;
+  isolation: isolate;
+  border-radius: 32px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .66), rgba(255, 255, 255, .36));
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+  backdrop-filter: blur(22px) saturate(1.35);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .75), inset 0 1.5px 0 #fff, 0 30px 60px -36px rgba(60, 50, 120, .38);
+}
+
+/* A soft light that follows the pointer or the finger. */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(300px circle at var(--mx) var(--my), rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 72%);
+  opacity: 0;
+  transition: opacity .5s;
+  pointer-events: none;
+}
+
+.glass:is(:hover, :active)::before {
+  opacity: 1;
+}
