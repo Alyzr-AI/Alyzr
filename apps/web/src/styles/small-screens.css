@@ -11,9 +11,6 @@
     --gut: max(40px, env(safe-area-inset-left), env(safe-area-inset-right));
   }
 
-  .clay__pause {
-    right: max(16px, env(safe-area-inset-right));
-  }
 }
 
 @media (max-width: 639px) {

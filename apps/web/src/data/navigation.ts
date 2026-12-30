@@ -32,7 +32,6 @@ export const footerColumns = [
       { href: "/#work", label: "Our work" },
       { href: "/#types", label: "Video types" },
       { href: "/#make", label: "What we make" },
-      { href: "/#mascot", label: "Mascot world" },
       { href: agentsHref, label: "Agents" },
       { href: managedServiceHref, label: "Managed service" },
     ],

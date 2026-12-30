@@ -1,4 +1,4 @@
-/* Dark footer: link columns, then the name in clay at night. */
+/* Dark footer: link columns, then the name in front of a wall of lights. */
 
 .closing {
   padding-bottom: 0;
@@ -60,141 +60,64 @@
 }
 
 .foot__copy {
-  margin-top: 56px;
-  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  padding: 20px 0 26px;
   border-top: 1px solid rgba(255, 255, 255, .14);
   font-size: 14px;
   color: rgba(255, 255, 255, .64);
 }
 
-.foot__stage {
-  margin-top: clamp(8px, 3vw, 48px);
-}
+/* ---------- the name ---------- */
 
-/* The name in clay. Same frame as FOOT in tools/clay/render.html. */
-.clay-name {
-  background: linear-gradient(var(--ink), #23256b 62%);
-}
-
-.clay-name__scene {
+.name-lights {
   position: relative;
-  aspect-ratio: 24/11.5;
-  max-width: 2200px;
-  margin-inline: auto;
+  margin-top: clamp(20px, 3vw, 44px);
+  padding: clamp(36px, 6vw, 96px) var(--gut) 0;
+  overflow: hidden;
+  container-type: inline-size;
 }
 
-/* Beyond the drawing's edges, very wide screens see the ground go on. */
-@media (min-width: 2201px) {
-  .clay-name {
-    background: linear-gradient(var(--ink), #23256b 62%, #45428c 92%);
-  }
-}
-
-.clay-name__letter {
+.name-lights canvas {
   position: absolute;
-  top: 0;
-  bottom: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* The lights come out of the dark and go back into it. */
+  -webkit-mask: linear-gradient(transparent, #000 26% 80%, transparent);
+  mask: linear-gradient(transparent, #000 26% 80%, transparent);
+}
+
+.name-lights__name {
+  position: relative;
+  max-width: 1500px;
+  margin: 0 auto;
+  overflow: hidden;
+  text-align: center;
   pointer-events: none;
 }
 
-.clay-name__letter span {
-  position: absolute;
-  inset: 0;
-  transform-origin: 50% 76%;
-}
-
-/* The part of the picture that reacts to the mouse. */
-.clay-name__letter i {
-  position: absolute;
-  inset: 24% 14% 22%;
-  pointer-events: auto;
-}
-
-.clay-name__letter .is-pressed {
-  animation: clay-squash .6s steps(1);
-}
-
-.is-waiting .clay-name__letter span {
-  transform: scale(1.2, 0);
-}
-
-.is-growing .clay-name__letter span:not(.is-pressed) {
-  animation: clay-grow .9s steps(1) both;
-  animation-delay: calc(var(--i) * .13s);
-}
-
-.clay-name .clay-actor {
-  --size: 17%;
-  transition: opacity .1s;
-}
-
-.is-waiting .clay-actor {
+.name-lights .wm {
+  font-size: min(40cqw, 600px);
+  line-height: 1.12;
+  color: #fff;
+  transform: translateY(34%);
   opacity: 0;
+  transition: transform 1.2s var(--ease), opacity .7s;
 }
 
-.is-growing .clay-actor {
-  transition-delay: 1.15s;
-}
-
-@keyframes clay-grow {
-  0% {
-    transform: scale(1.2, 0);
-  }
-
-  14% {
-    transform: scale(1.24, .2);
-  }
-
-  28% {
-    transform: scale(1.12, .55);
-  }
-
-  42% {
-    transform: scale(.96, .95);
-  }
-
-  56% {
-    transform: scale(.92, 1.13);
-  }
-
-  70% {
-    transform: scale(1.05, .93);
-  }
-
-  85% {
-    transform: scale(.985, 1.03);
-  }
-
-  100% {
-    transform: none;
-  }
-}
-
-@keyframes clay-squash {
-  0% {
-    transform: scale(1.07, .88);
-  }
-
-  20% {
-    transform: scale(1.1, .82);
-  }
-
-  40% {
-    transform: scale(.95, 1.09);
-  }
-
-  60% {
-    transform: scale(1.03, .96);
-  }
-
-  80% {
-    transform: scale(.99, 1.02);
-  }
+.name-lights.is-in .wm {
+  transform: none;
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .clay-name__letter span {
-    animation: none !important;
+  .name-lights .wm {
+    transform: none;
+    opacity: 1;
+    transition: none;
   }
 }
 
@@ -206,11 +129,5 @@
   }
   .foot__brand {
     grid-column: 1 / -1;
-  }
-  .foot__copy {
-    margin-top: 40px;
-  }
-  .clay-name .clay-actor {
-    --size: 22%;
   }
 }
