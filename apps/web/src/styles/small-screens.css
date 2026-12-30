@@ -54,11 +54,6 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Phones draw a playing video on its own layer, so it needs the round corners too. */
-.clay-film video {
-  border-radius: inherit;
-}
-
 @media (hover: none), (max-width: 1023px) {
   .nav__logo {
     padding: 8px 0;

@@ -148,7 +148,7 @@
   background: var(--bg-2);
 }
 
-.ad-loop__pic :is(img, video) {
+.ad-loop__pic :is(img, video, canvas) {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -156,6 +156,13 @@
   object-fit: cover;
   border-radius: inherit;
   pointer-events: none;
+}
+
+/* The film only delivers its frames; the canvas over it shows them. */
+.is-drawn .ad-loop__pic video {
+  width: 1px;
+  height: 1px;
+  opacity: 0;
 }
 
 .ad-loop p {

@@ -1,5 +1,3 @@
-import type { ClayFilmName } from "@/components/clay/clay-film";
-
 /** What Alyzr makes, one panel each. `picture` is /assets/clay/make-<picture>.webp; `tone` picks the panel colour in make.css. */
 export const makeItems: { picture: string; alt: string; tone: string; title: string; text: string; tags: string[] }[] = [
   {
@@ -42,20 +40,6 @@ export const makeItems: { picture: string; alt: string; tone: string; title: str
     text: "You approve the posts. We put them out on time.",
     tags: ["Instagram", "YouTube", "LinkedIn", "X"],
   },
-];
-
-/** Every kind of video, for the list that plays through them. `tone` picks the scene's colour in video-types.css. */
-export const videoTypes: { film: ClayFilmName; tone: string; name: string; text: string }[] = [
-  { film: "launch", tone: "sand", name: "Launch videos", text: "Show the world what you built, on day one." },
-  { film: "funding", tone: "indigo", name: "Funding announcements", text: "Share the news in a way people stop to watch." },
-  { film: "product", tone: "sky", name: "Product showcases", text: "Your product, from its best side." },
-  { film: "ugc", tone: "amber", name: "UGC videos", text: "Ads that feel like a friend made them." },
-  { film: "ads", tone: "sky", name: "Reels", text: "Short, vertical and made for the feed." },
-  { film: "clips", tone: "sand", name: "Clips", text: "The best moments, cut from your longer videos." },
-  { film: "explainer", tone: "amber", name: "Explainers", text: "Make a hard idea easy to get." },
-  { film: "motion", tone: "sky", name: "Motion graphics", text: "Shapes, words and numbers that move." },
-  { film: "clay", tone: "indigo", name: "Claymation", text: "Shaped by hand, moved one frame at a time." },
-  { film: "town", tone: "amber", name: "Mascot world", text: "A character of your own, and a world to put it in." },
 ];
 
 export const howSteps: { title: string; text: string }[] = [
