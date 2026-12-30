@@ -150,10 +150,6 @@ button {
 }
 
 @media (min-width: 700px) and (max-width: 899px) {
-  .ms-crew {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
   .ms-who {
     grid-template-columns: 1fr 1fr;
   }

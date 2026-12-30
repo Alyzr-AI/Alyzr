@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Abril_Fatface, Anton, JetBrains_Mono, Manrope, Outfit } from "next/font/google";
+import { Abril_Fatface, Anton, Caveat, JetBrains_Mono, Manrope, Outfit } from "next/font/google";
 import { BrandSprite } from "@alyzr/ui/brand";
 import "./globals.css";
 
@@ -32,6 +32,8 @@ const jetbrainsMono = JetBrains_Mono({
 // Only for two years in the timeline of ads, so they load when that section needs them.
 const abril = Abril_Fatface({ subsets: ["latin"], weight: "400", variable: "--font-abril", display: "swap", preload: false });
 const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton", display: "swap", preload: false });
+// The handwriting on the receipts of the managed service page.
+const caveat = Caveat({ subsets: ["latin"], weight: "600", variable: "--font-caveat", display: "swap", preload: false });
 
 /** Base for absolute links in the meta tags, such as og:image. Always the public address, also in previews. */
 const siteUrl = "https://alyzr.tech";
@@ -67,7 +69,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${manrope.variable} ${outfit.variable} ${jetbrainsMono.variable} ${abril.variable} ${anton.variable}`}
+      className={`${manrope.variable} ${outfit.variable} ${jetbrainsMono.variable} ${abril.variable} ${anton.variable} ${caveat.variable}`}
     >
       <body>
         <BrandSprite />
