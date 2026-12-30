@@ -11,7 +11,7 @@ export function LightHero() {
       <div className="wrap hero-light__copy">
         <p className="hero-light__badge e1">
           <LogoMark />
-          AI-native creative studio
+          AI-native media agency
         </p>
         <h1 id="hero-h" className="e2">
           A specialized team of <span className="nowrap">AI agents</span> building your brand.

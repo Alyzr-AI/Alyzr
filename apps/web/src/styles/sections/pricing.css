@@ -1,4 +1,15 @@
-/* Pricing: three cards, each opening with a clay scene that holds the name and the price. */
+/* Pricing: three panes of clear glass over the two lights of the logo. */
+
+.pricing {
+  overflow: clip;
+  background:
+    radial-gradient(46% 34% at 6% 40%, rgba(255, 176, 32, .5), transparent 72%),
+    radial-gradient(48% 38% at 96% 34%, rgba(99, 102, 241, .46), transparent 72%),
+    radial-gradient(42% 26% at 46% 66%, rgba(255, 170, 190, .42), transparent 74%),
+    radial-gradient(40% 22% at 88% 86%, rgba(255, 176, 32, .34), transparent 72%),
+    radial-gradient(40% 22% at 10% 88%, rgba(99, 102, 241, .3), transparent 72%),
+    var(--bg);
+}
 
 .pricing__terms {
   list-style: none;
@@ -19,33 +30,8 @@
   border-radius: 12px;
   font-size: 15px;
   font-weight: 600;
-  background: var(--bg-2);
-}
-
-.pricing__terms--plain {
-  gap: 10px 28px;
-  margin-top: 36px;
-}
-
-.pricing__terms--plain li {
-  padding: 0;
-  background: none;
-  font-weight: 500;
-  color: var(--muted);
-}
-
-.pricing__terms--plain li::before {
-  content: "";
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-right: 9px;
-  border-radius: 3.5px;
-  background: var(--amber);
-}
-
-.pricing__terms--plain li:nth-child(even)::before {
-  background: var(--indigo);
+  background: rgba(255, 255, 255, .62);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8);
 }
 
 .plans {
@@ -56,42 +42,48 @@
 }
 
 .plan {
-  --scene: color-mix(in srgb, var(--amber) 26%, var(--bg));
   display: flex;
   flex-direction: column;
-  padding: 12px 12px 30px;
+  padding: 12px 12px 32px;
   border-radius: 36px;
-  background: var(--bg-2);
+  transition: transform .5s var(--ease);
 }
 
-.plan--growth {
-  --scene: var(--indigo-2);
-}
-
-.plan--scale {
-  --scene: var(--amber);
-}
-
-.plan__scene {
+.plan__top {
   position: relative;
-  height: 440px;
+  height: 290px;
   border-radius: 26px;
   overflow: hidden;
-  background: var(--scene);
-  transition: transform .4s var(--ease);
+  background: linear-gradient(150deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .3)), rgba(20, 20, 26, .04);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7);
 }
 
-.plan--growth .plan__scene {
+/* The middle one is full of light: indigo, with amber rising in the corner. */
+.plan--growth .plan__top {
   color: #fff;
-  box-shadow: 0 30px 50px -28px rgba(83, 86, 228, .8);
+  background:
+    radial-gradient(70% 62% at 104% 104%, #ffb84a, rgba(255, 150, 120, .75) 38%, transparent 76%),
+    radial-gradient(80% 70% at 0 0, #6f72ff, transparent 74%),
+    linear-gradient(165deg, #5356e4, #4440c9);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), inset 0 1.5px 0 rgba(255, 255, 255, .5), 0 30px 54px -26px rgba(83, 86, 228, .85);
 }
 
-.plan__scene .clay-set {
+.plan--scale .plan__top {
+  background:
+    radial-gradient(76% 70% at 100% 0, rgba(255, 176, 32, .82), transparent 76%),
+    radial-gradient(70% 60% at 0 100%, rgba(255, 205, 120, .7), transparent 76%),
+    rgba(255, 240, 212, .72);
+}
+
+/* Light that slides over the glass. */
+.plan__top::after {
+  content: "";
   position: absolute;
-  right: 0;
-  bottom: 78px;
-  width: 84%;
-  aspect-ratio: 10/9;
+  inset: -40% -60%;
+  background: linear-gradient(112deg, transparent 42%, rgba(255, 255, 255, .34) 49%, rgba(255, 255, 255, .08) 55%, transparent 60%);
+  transform: translateX(-46%);
+  transition: transform 1.1s var(--ease);
+  pointer-events: none;
 }
 
 .plan__head {
@@ -119,8 +111,9 @@
 .plan__badge {
   padding: 6px 12px;
   border-radius: 10px;
-  background: var(--amber);
-  color: var(--action-ink);
+  background: rgba(255, 255, 255, .2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .4);
+  color: #fff;
   font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
@@ -148,10 +141,42 @@
 }
 
 .plan__btn {
-  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
   margin-top: 14px;
-  border-radius: 18px;
-  font-size: 16px;
+  padding: 10px 22px;
+  border-radius: 20px;
+  background: linear-gradient(#2a2933, #14141a);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 14px 22px -14px rgba(20, 20, 26, .7);
+  color: #fff;
+  font-size: 16.5px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.3;
+  transition: transform .35s var(--ease), box-shadow .35s;
+}
+
+.plan__btn svg {
+  flex: none;
+}
+
+.plan--growth .plan__btn {
+  background: linear-gradient(#ffc552, #ffa91a);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 16px 24px -14px rgba(200, 120, 0, .75);
+  color: var(--action-ink);
+}
+
+/* Gives way a little when it is pressed. */
+.plan__btn:active {
+  transform: scale(.97);
+}
+
+.plan__btn:focus-visible {
+  outline: 3px solid var(--indigo-2);
+  outline-offset: 3px;
 }
 
 .plan__label {
@@ -160,7 +185,7 @@
   font-weight: 600;
   letter-spacing: .05em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: #4b4a55;
 }
 
 .plan__list {
@@ -180,7 +205,7 @@
   gap: 12px;
 }
 
-/* Ticks in the logo's two colours, on a small pressed piece of clay. */
+/* Ticks in the logo's two colours, on a small soft tile. */
 .plan__list svg {
   width: 20px;
   height: 20px;
@@ -201,7 +226,7 @@
 }
 
 /* Not included yet: an empty box instead of a tick. */
-.plan__list .is-soon svg {
+.plan__list li.is-soon svg {
   background: none;
   box-shadow: inset 0 0 0 1.5px var(--indigo);
   stroke: none;
@@ -216,7 +241,7 @@
   margin-right: 8px;
   padding: 1px 8px;
   border-radius: 7px;
-  background: color-mix(in srgb, var(--indigo) 14%, var(--bg));
+  background: rgba(255, 255, 255, .7);
   color: #3f42c4;
   font-size: 12.5px;
   font-style: normal;
@@ -224,17 +249,88 @@
   white-space: nowrap;
 }
 
-.plans__help {
+/* ---------- what every plan includes ---------- */
+
+.every-plan {
   margin-top: 20px;
-  text-align: center;
-  color: var(--muted);
+  padding: 14px;
+  border-radius: 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  gap: 14px 32px;
+  align-items: center;
 }
 
-.plans__help a {
-  color: var(--ink);
+.every-plan ul {
+  list-style: none;
+  margin: 0;
+  padding: 18px 0 18px 26px;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: 22px 40px;
+  font-size: 17.5px;
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  letter-spacing: -.01em;
+  line-height: 1.35;
+}
+
+.every-plan li {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.every-plan li svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+  border-radius: 9px;
+  background: var(--amber);
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.every-plan li:nth-child(even) svg {
+  background: var(--indigo-2);
+  stroke: #fff;
+}
+
+.every-plan__help {
+  padding: 26px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, .74);
+  box-shadow: inset 0 0 0 1px #fff, 0 20px 36px -28px rgba(60, 50, 120, .5);
+}
+
+.every-plan__help p {
+  font-size: clamp(23px, 1vw + 12px, 28px);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.15;
+}
+
+.every-plan__help .plan__btn {
+  margin-top: 18px;
+  text-wrap: balance;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .plan:hover {
+    transform: translateY(-6px);
+  }
+
+  .plan:hover .plan__top::after {
+    transform: translateX(46%);
+  }
+
+  .plan__btn:hover {
+    transform: translateY(-2px);
+  }
 }
 
 @media (min-width: 1024px) {
@@ -262,5 +358,43 @@
 
   .plan__price {
     left: 18px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .every-plan {
+    max-width: 480px;
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .every-plan ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 18px 16px 14px;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 1023px) {
+  .every-plan {
+    max-width: none;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .plan__top {
+    height: 230px;
+  }
+
+  .every-plan__help {
+    padding: 22px 18px 18px;
+  }
+}
+
+/* Without glass effects the panes are simply white. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: rgba(255, 255, 255, .88);
   }
 }

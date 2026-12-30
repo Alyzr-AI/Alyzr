@@ -58,8 +58,8 @@ export const videoTypes: { film: ClayFilmName; tone: string; name: string; text:
   { film: "town", tone: "amber", name: "Mascot world", text: "A character of your own, and a world to put it in." },
 ];
 
-export const howSteps: { film: ClayFilmName; title: string; text: string }[] = [
-  { film: "step-1", title: "Tell us the idea", text: "Book a call or send a short brief." },
-  { film: "step-2", title: "We make it", text: "Our agents write, build and edit. Our team finishes every piece." },
-  { film: "step-3", title: "You say yes, we post", text: "Ask for a change or approve it. Then it goes out on schedule." },
+export const howSteps: { title: string; text: string }[] = [
+  { title: "Tell us the idea", text: "Book a call or send a short brief." },
+  { title: "We make it", text: "Our agents write, build and edit. Our team finishes every piece." },
+  { title: "You say yes, we post", text: "Ask for a change or approve it. Then it goes out on schedule." },
 ];

@@ -1,73 +1,746 @@
-/* How it works: three clay scenes with a line of text each. */
+/* How it works: the steps on the left, and glass screens over soft light on the right. Scrolling goes through them. */
+
+.how {
+  background: var(--bg);
+}
+
+.how__pin {
+  --at: 0;
+  --go: 0;
+  padding: var(--padt) 0 var(--padb);
+}
+
+.how__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 9fr);
+  gap: clamp(32px, 4.5vw, 72px);
+  align-items: center;
+}
+
+.how .big-h {
+  margin: 0 0 clamp(20px, 3.4vh, 40px);
+  text-align: left;
+}
 
 .how__steps {
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.how__steps li {
+  position: relative;
+}
+
+/* The line that joins the steps, filled by the scroll. */
+.how__steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 37px;
+  top: 62px;
+  bottom: -12px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(var(--amber), var(--indigo)) 0 0/100% calc(clamp(0, var(--go) - var(--i), 1) * 100%) no-repeat, var(--line-2);
+}
+
+.how__steps button {
+  position: relative;
+  width: 100%;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-  text-align: center;
-}
-
-.how__steps .clay-film {
-  margin-bottom: 24px;
-  border-radius: 28px;
-}
-
-.how__steps h3 {
-  display: flex;
+  grid-template-columns: 38px 1fr;
+  column-gap: 16px;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
-  font-size: clamp(22px, 1vw + 12px, 28px);
-  letter-spacing: -.03em;
+  padding: 18px;
+  border: 0;
+  border-radius: 24px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .4s, box-shadow .4s, color .3s;
 }
 
-.how__steps h3 span {
-  flex: none;
-  width: 34px;
-  height: 34px;
-  border-radius: 11px;
+.how__steps .is-active button {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line), 0 26px 44px -30px rgba(60, 50, 120, .5);
+}
+
+.how__n {
+  position: relative;
+  z-index: 1;
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
   display: grid;
   place-items: center;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1.5px var(--line-2);
   font-size: 17px;
-  letter-spacing: 0;
+  font-weight: 600;
+  transition: background-color .3s, color .3s;
+}
+
+.is-active .how__n {
   background: var(--amber);
+  box-shadow: none;
+  color: var(--ink);
 }
 
-.how__steps li:nth-child(2) h3 span {
-  background: var(--ink);
-  color: #fff;
+li:nth-child(2).is-active .how__n {
+  background: linear-gradient(135deg, var(--amber) 48%, var(--indigo) 52%);
 }
 
-.how__steps li:nth-child(3) h3 span {
+li:nth-child(3).is-active .how__n {
   background: var(--indigo-2);
   color: #fff;
 }
 
-.how__steps p {
-  margin: 10px auto 0;
-  max-width: 21em;
-  color: var(--muted);
+.how__steps b {
+  font-size: clamp(21px, .9vw + 11px, 26px);
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 1.2;
+}
+
+/* The words of a step open under its name. */
+.how__text {
+  grid-column: 2;
+  display: grid;
+  grid-template-rows: 0fr;
   font-size: 17px;
   line-height: 1.5;
-  text-wrap: balance;
+  color: #4b4a55;
+  opacity: 0;
+  transition: grid-template-rows .5s var(--ease), opacity .3s;
+}
+
+.how__text > span {
+  overflow: hidden;
+  text-wrap: pretty;
+}
+
+.is-active .how__text {
+  grid-template-rows: 1fr;
+  opacity: 1;
 }
 
 .how__more {
-  margin-top: 44px;
-  display: flex;
-  justify-content: center;
+  margin: 26px 0 0;
+  width: fit-content;
 }
 
-@media (max-width: 767px) {
-  .how__steps {
-    grid-template-columns: 1fr;
-    gap: 36px;
+/* ---------- the stage ---------- */
+
+.how__stage {
+  position: relative;
+  height: clamp(460px, 68vh / var(--z), 660px);
+  border-radius: 44px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f1e9ea;
+}
+
+/* The two lights of the logo, slowly turning around each other while the steps go by. They never lie on top of each other, which would turn them grey. */
+.how__stage::before,
+.how__stage::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -30%;
+  background:
+    radial-gradient(34% 40% at 28% 34%, rgba(255, 176, 32, .95), transparent 72%),
+    radial-gradient(26% 30% at 58% 76%, rgba(255, 158, 158, .8), transparent 74%);
+  transform: rotate(calc(var(--go) * 34deg));
+}
+
+.how__stage::after {
+  background:
+    radial-gradient(36% 42% at 74% 40%, rgba(99, 102, 241, .86), transparent 72%),
+    radial-gradient(24% 28% at 34% 74%, rgba(168, 170, 255, .9), transparent 74%);
+  transform: rotate(calc(var(--go) * 34deg));
+}
+
+.how__slide {
+  --d: calc(var(--i) - var(--at));
+  --late: clamp(0, var(--d), 1);
+  --gone: clamp(0, -1 * var(--d), 1);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(18px, 3vw, 44px);
+  transform: translateY(calc(var(--late) * 108% - var(--gone) * 12%)) scale(calc(1 - var(--gone) * .1));
+  opacity: calc(1 - var(--gone) * 1.3);
+}
+
+.how__slide:not(.is-active) {
+  pointer-events: none;
+}
+
+/* ---------- the screens ---------- */
+
+.screen {
+  /* How far this step has come, from 0 to 1. */
+  --k: calc(var(--go) - var(--i));
+  width: min(100%, 640px);
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+  color: var(--ink);
+}
+
+.screen__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px 4px 12px;
+  font-size: 17px;
+  letter-spacing: -.02em;
+}
+
+.screen__bar span {
+  padding: 4px 11px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .6);
+  color: #4b4a55;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.screen small {
+  display: block;
+  color: #55535f;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.screen b {
+  font-weight: 600;
+}
+
+.screen ul,
+.screen ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Every part comes in at its own moment. */
+.pops,
+.screen__note span,
+.screen__making li,
+.screen__develop,
+.screen__yes {
+  --on: clamp(0, (var(--k) - var(--s)) * 12, 1);
+}
+
+.pops {
+  opacity: var(--on);
+  transform: translateY(calc((1 - var(--on)) * 14px)) scale(calc(.92 + var(--on) * .08));
+}
+
+.screen__note,
+.screen__pair > div,
+.screen__making ul,
+.screen__approve,
+.screen__week {
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .7);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .85);
+}
+
+.screen__note {
+  padding: 20px 22px 24px;
+}
+
+.screen__note p {
+  margin-top: 8px;
+  font-size: clamp(20px, 1.5vw + 6px, 29px);
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 1.25;
+}
+
+.screen__note span {
+  opacity: calc(.14 + var(--on) * .86);
+}
+
+.screen__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.screen__chips li {
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .78);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.screen__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.screen__pair > div {
+  padding: 16px 20px;
+  font-size: 18px;
+  letter-spacing: -.02em;
+}
+
+.screen__pair > div:first-child {
+  background: linear-gradient(140deg, rgba(255, 190, 70, .95), rgba(255, 205, 120, .72));
+}
+
+.screen__making {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, .82fr);
+  gap: 12px;
+}
+
+.screen__making ul {
+  padding: 8px 18px;
+  display: grid;
+}
+
+.screen__making li {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 9px 0;
+  opacity: calc(.42 + var(--on) * .58);
+}
+
+.screen__making li + li {
+  border-top: 1px solid rgba(20, 20, 26, .08);
+}
+
+.screen__making li b {
+  display: block;
+  font-size: 16.5px;
+  letter-spacing: -.02em;
+  line-height: 1.3;
+}
+
+.screen__making i {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--indigo-2) calc(var(--on) * 100%), rgba(20, 20, 26, .08));
+}
+
+.screen__making li:nth-child(odd) i {
+  background: color-mix(in srgb, var(--amber) calc(var(--on) * 100%), rgba(20, 20, 26, .08));
+}
+
+.screen svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.screen__making svg {
+  color: #fff;
+  opacity: var(--on);
+}
+
+.screen__making li:nth-child(odd) svg {
+  color: var(--ink);
+}
+
+/* The ad comes out of a blur while the team works on it. */
+.screen__develop {
+  --on: clamp(0, (var(--k) - var(--s)) * 1.8, 1);
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(150deg, #ffd58a, #ffc4bd 50%, #b3b4ff);
+}
+
+.screen__develop img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: calc(var(--on) * 1.4);
+  filter: blur(calc((1 - var(--on)) * 22px)) saturate(calc(.4 + var(--on) * .6));
+  transform: scale(calc(1.16 - var(--on) * .16));
+}
+
+.screen__approve {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 22px;
+  align-items: center;
+  padding: 12px;
+}
+
+.screen__approve > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.screen__approve p {
+  font-size: clamp(20px, 1.3vw + 7px, 26px);
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 1.2;
+}
+
+.screen__answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.screen__answers > span {
+  height: 44px;
+  display: inline-grid;
+  align-items: center;
+  padding: 0 18px;
+  border-radius: 15px;
+  background: rgba(20, 20, 26, .07);
+}
+
+.screen__answers .screen__yes {
+  background: color-mix(in srgb, var(--indigo-2) calc(var(--on) * 100%), var(--amber));
+  color: color-mix(in srgb, #fff calc(var(--on) * 100%), var(--ink));
+}
+
+.screen__yes em {
+  grid-area: 1/1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-style: normal;
+  opacity: calc(1 - var(--on));
+}
+
+.screen__yes em + em {
+  opacity: var(--on);
+}
+
+.screen__week {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 10px 6px;
+}
+
+.screen__week li {
+  min-height: 92px;
+  padding: 0 6px;
+  text-align: center;
+}
+
+.screen__week li + li {
+  border-left: 1px solid rgba(20, 20, 26, .08);
+}
+
+.screen__week span {
+  display: block;
+  margin-top: 6px;
+}
+
+.screen__week img {
+  display: block;
+  width: 100%;
+  max-width: 66px;
+  height: 62px;
+  margin: 0 auto;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* ---------- pinned ---------- */
+
+/* Must match PIN_QUERY in how.tsx. */
+@media (min-width: 1024px) and (min-height: 560px) and (prefers-reduced-motion: no-preference),
+(max-width: 1023.98px) and (min-height: 540px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  .how {
+    scroll-margin-top: calc(-1 * var(--nav));
   }
 
-  .how__steps .clay-film {
-    margin-bottom: 18px;
+  .how__track {
+    height: calc((100vh + var(--count) * 92vh) / var(--z));
+  }
+
+  .how__pin {
+    position: sticky;
+    top: 0;
+    height: calc(100vh / var(--z));
+    padding: calc(var(--nav) + 12px) 0 20px;
+    display: grid;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .how__grid {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 700px) {
+  .screen {
+    zoom: .84;
+  }
+
+  .how__steps button {
+    padding-block: 12px;
+  }
+}
+
+/* Narrow screens: the steps stand in a row above the stage. */
+@media (max-width: 1023.98px) {
+  .how__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(12px, 2.4svh, 28px);
+  }
+
+  .how .big-h {
+    margin-bottom: clamp(10px, 2svh, 24px);
+    text-align: center;
+  }
+
+  .how__steps {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* Room for the open step, which spans the row. */
+    padding-bottom: 92px;
+  }
+
+  .how__steps li {
+    position: static;
+    display: grid;
+    justify-items: center;
+  }
+
+  .how__steps li:not(:last-child)::after {
+    top: 21px;
+    bottom: auto;
+    left: calc((var(--i) * 2 + 1) * 100% / 6 + 30px);
+    width: calc(100% / 3 - 60px);
+    height: 2px;
+    background: linear-gradient(90deg, var(--amber), var(--indigo)) 0 0/calc(clamp(0, var(--go) - var(--i), 1) * 100%) 100% no-repeat, var(--line-2);
+  }
+
+  .how__steps button,
+  .how__steps .is-active button {
+    position: static;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    grid-template-columns: 1fr;
+    place-items: center;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .how__steps b,
+  .how__text {
+    position: absolute;
+    left: 0;
+    right: 0;
+    text-align: center;
+    opacity: 0;
+    transition: opacity .3s;
+  }
+
+  .how__steps b {
+    top: 54px;
+  }
+
+  .how__text {
+    grid-column: auto;
+    top: 86px;
+    display: block;
+    font-size: clamp(15px, 2.2vw, 18px);
+    line-height: 1.4;
+  }
+
+  .how__text > span {
+    display: block;
+    max-width: 30em;
+    margin: 0 auto;
+    text-wrap: balance;
+  }
+
+  .is-active :is(b, .how__text) {
+    opacity: 1;
+  }
+
+  .how__stage {
+    height: clamp(330px, 100svh - 372px, 620px);
+    border-radius: 30px;
+  }
+
+  .how__more {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .how__slide {
+    padding: 12px;
+  }
+
+  .screen {
+    padding: 9px;
+    gap: 8px;
+    border-radius: 24px;
+  }
+
+  .screen__bar {
+    padding: 3px 5px 0 9px;
+    font-size: 15.5px;
+  }
+
+  .screen small {
+    font-size: 12.5px;
+  }
+
+  .screen__note,
+  .screen__pair > div,
+  .screen__making ul,
+  .screen__develop,
+  .screen__approve,
+  .screen__week {
+    border-radius: 17px;
+  }
+
+  .screen__note {
+    padding: 13px 15px 15px;
+  }
+
+  .screen__note p {
+    margin-top: 4px;
+    font-size: 18.5px;
+  }
+
+  .screen__chips {
+    gap: 6px;
+  }
+
+  .screen__chips li {
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  .screen__pair {
+    gap: 8px;
+  }
+
+  .screen__pair > div {
+    padding: 10px 13px;
+    font-size: 15px;
+  }
+
+  .screen__making {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 8px;
+  }
+
+  .screen__making ul {
+    padding: 3px 11px;
+  }
+
+  .screen__making li {
+    gap: 9px;
+    padding: 6px 0;
+  }
+
+  .screen__making li b {
+    font-size: 14px;
+  }
+
+  .screen__making small {
+    font-size: 11.5px;
+    line-height: 1.25;
+  }
+
+  .screen__making i {
+    width: 22px;
+    height: 22px;
+    border-radius: 8px;
+  }
+
+  .screen__making svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .screen__approve {
+    grid-template-columns: 88px 1fr;
+    gap: 13px;
+    padding: 9px;
+  }
+
+  .screen__approve p {
+    font-size: 17px;
+  }
+
+  .screen__approve .screen__chips {
+    display: none;
+  }
+
+  .screen__answers {
+    gap: 6px;
+    margin: 9px 0 0;
+    font-size: 13px;
+  }
+
+  .screen__answers > span {
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 11px;
+  }
+
+  .screen__week {
+    padding: 7px 3px;
+  }
+
+  .screen__week li {
+    min-height: 66px;
+    padding: 0 3px;
+  }
+
+  .screen__week img {
+    height: 44px;
+    border-radius: 9px;
+  }
+}
+
+/* Short phones: the screens shrink with the stage. */
+@media (max-width: 639px) and (max-height: 640px) {
+  .how__stage {
+    height: calc(100svh - 290px);
+  }
+
+  .how__steps {
+    padding-bottom: 84px;
+  }
+
+  .screen {
+    zoom: .74;
   }
 }
