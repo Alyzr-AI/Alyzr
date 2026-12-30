@@ -1,3 +1,4 @@
+import type { CrewId } from "./crew";
 /*
   Copy for the Managed service page. Every deliverable here comes from the plans in data/pricing.ts;
   change it there first. The week and the plays are examples, and the page labels them that way.
@@ -78,6 +79,52 @@ export const chores: Chore[] = [
   { text: "Write a post for each platform", by: "Social Agent", tone: "agent" },
   { text: "Schedule everything", by: "Social Agent", tone: "agent" },
   { text: "Say yes", by: "You", tone: "you" },
+];
+
+/**
+ * One receipt per agent in data/crew.ts. `alone` is what the same job looks like with only an AI tool, `left` is what the customer still does.
+ * `note` is a small extra line. Jobs that are not on every plan name their plans there: keep it in step with data/pricing.ts.
+ */
+export type Receipt = { agent: CrewId; jobs: { text: string; note?: string }[]; alone: string; left: string; aside: string; stamp: string };
+
+export const receipts: Receipt[] = [
+  {
+    agent: "director",
+    jobs: [{ text: "Reads your brief" }, { text: "Picks the videos and posts" }, { text: "Plans it week by week" }, { text: "Keeps the work on plan" }],
+    alone: "Waits for your next prompt",
+    left: "One short brief",
+    aside: "in plain words!",
+    stamp: "Month planned",
+  },
+  {
+    agent: "strategy",
+    jobs: [
+      { text: "Looks for viral trends", note: "On Growth and Scale" },
+      { text: "Studies your competitors", note: "On Growth and Scale" },
+      { text: "Writes hooks that stop people" },
+      { text: "Writes scripts and storyboards" },
+    ],
+    alone: "You do the research",
+    left: "Nothing",
+    aside: "homework done",
+    stamp: "Script ready",
+  },
+  {
+    agent: "video",
+    jobs: [{ text: "Launch videos and ads" }, { text: "UGC, reels and explainers" }, { text: "Claymation and your mascot" }, { text: "Edits and your changes" }],
+    alone: "You retry until it looks right",
+    left: "One recording",
+    aside: "we edit the rest",
+    stamp: "Cut checked",
+  },
+  {
+    agent: "social",
+    jobs: [{ text: "Writes for each platform" }, { text: "Posts to four platforms", note: "Instagram, YouTube, LinkedIn, X" }, { text: "Schedules every post" }, { text: "Waits for your yes" }],
+    alone: "You still have to post it",
+    left: "Say yes",
+    aside: "then it goes out",
+    stamp: "Approved",
+  },
 ];
 
 export const agentWork = [
