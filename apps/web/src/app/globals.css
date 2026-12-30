@@ -9,7 +9,6 @@
 @import "../styles/page-size.css";
 
 @import "../styles/sections/nav.css";
-@import "../styles/sections/clay-world.css";
 @import "../styles/sections/light-hero.css";
 @import "../styles/sections/clay-set.css";
 @import "../styles/sections/work.css";
@@ -19,7 +18,7 @@
 @import "../styles/sections/make.css";
 @import "../styles/sections/glass.css";
 @import "../styles/sections/how.css";
-@import "../styles/sections/mascot-world.css";
+@import "../styles/sections/story.css";
 @import "../styles/sections/pricing.css";
 @import "../styles/sections/faq.css";
 @import "../styles/sections/closing.css";

@@ -30,3 +30,19 @@
   width: var(--size);
   transform: translate(-50%, -81.6%);
 }
+
+/* The button covers the character, not the empty clay around it. */
+.clay__poke {
+  position: absolute;
+  inset: 16% 26% 10%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.clay__poke:focus-visible {
+  outline: 3px solid var(--indigo-2);
+  border-radius: var(--r-lg);
+}

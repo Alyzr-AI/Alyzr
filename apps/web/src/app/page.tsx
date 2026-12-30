@@ -5,8 +5,8 @@ import { Eras } from "@/components/sections/eras/eras";
 import { LightHero } from "@/components/sections/hero/light-hero";
 import { How } from "@/components/sections/how/how";
 import { Make } from "@/components/sections/make/make";
-import { MascotWorld } from "@/components/sections/mascot-world/mascot-world";
 import { Pricing } from "@/components/sections/pricing/pricing";
+import { StoryWall } from "@/components/sections/story/story-wall";
 import { VideoTypes } from "@/components/sections/video-types/video-types";
 import { Work } from "@/components/sections/work/work";
 
@@ -21,7 +21,7 @@ export default function HomePage() {
         <VideoTypes />
         <Make />
         <How />
-        <MascotWorld />
+        <StoryWall />
         <Pricing />
         <Faq />
       </main>

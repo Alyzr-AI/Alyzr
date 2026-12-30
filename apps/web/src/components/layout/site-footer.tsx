@@ -2,9 +2,9 @@ import { LogoMark, Wordmark } from "@alyzr/ui/brand";
 import { ArrowIcon } from "@/components/icons/arrow-icon";
 import { footerColumns, growthCallUrl, homeHref } from "@/data/navigation";
 import { AdCorridor } from "./footer/ad-corridor";
-import { ClayName } from "./footer/clay-name";
+import { NameLights } from "./footer/name-lights";
 
-/** Closing call to action in a corridor of ads (the #book target), then the footer: links and the name in clay. */
+/** Closing call to action in a corridor of ads (the #book target), then the footer: links and the name in front of a wall of lights. */
 export function SiteFooter() {
   return (
     <footer className="closing" id="book" aria-labelledby="close-h">
@@ -43,10 +43,13 @@ export function SiteFooter() {
               </nav>
             ))}
           </div>
-          <p className="foot__copy">© 2026 Alyzr</p>
         </div>
-        <div className="foot__stage">
-          <ClayName />
+        <NameLights />
+        <div className="wrap">
+          <p className="foot__copy">
+            <span>© 2026 Alyzr</span>
+            <span>AI-native media agency</span>
+          </p>
         </div>
       </div>
     </footer>
