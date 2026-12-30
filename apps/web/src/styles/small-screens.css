@@ -75,10 +75,6 @@ button {
     font-size: 13px;
   }
 
-  .week figcaption button {
-    min-width: 60px;
-    min-height: 44px;
-  }
 
 }
 
@@ -154,26 +150,6 @@ button {
 }
 
 @media (min-width: 700px) and (max-width: 899px) {
-  .ms-how__list {
-    gap: 28px;
-  }
-
-  .ms-how__list li {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr auto auto 1fr;
-    column-gap: 36px;
-  }
-
-  .ms-how__list .clay-film {
-    grid-area: 1/1/5/2;
-    margin: 0;
-  }
-
-  .ms-how__n {
-    align-self: end;
-  }
-
   .ms-crew {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -193,8 +169,16 @@ button {
     padding: 24px;
   }
 
-  .ms-plays__card .clay-film {
-    margin: 0;
+  .ms-plays__fan {
+    order: 1;
+  }
+
+  .ms-plays__pic {
+    height: min(100%, 370px);
+  }
+
+  .ms-plays__card::before {
+    background: linear-gradient(105deg, rgba(255, 255, 255, .93) 46%, rgba(255, 255, 255, .4));
   }
 
   .ms-plays dl {
@@ -212,12 +196,8 @@ button {
     gap: 14px;
   }
 
-  .ms-fit__card {
-    padding: 20px;
-  }
-
-  .ms-fit__card .clay-set {
-    margin: -20px -20px 18px;
+  .ms-fit__art {
+    height: 230px;
   }
 }
 

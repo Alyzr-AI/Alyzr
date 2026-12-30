@@ -131,12 +131,11 @@ export function TwoLights() {
   const drawRef = useRef<ReturnType<typeof prepare>>(undefined);
   const secondsRef = useRef(START);
   const reduced = useReducedMotion();
-  const [paused, setPaused] = useState(false);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || reduced || paused) return;
+    if (!canvas || reduced) return;
     const draw = (drawRef.current ??= prepare(canvas));
     if (!draw) return;
     let raf = 0, last = 0, shown = false;
@@ -228,20 +227,11 @@ export function TwoLights() {
       area?.removeEventListener("touchend", release);
       area?.removeEventListener("touchcancel", release);
     };
-  }, [reduced, paused]);
+  }, [reduced]);
 
   return (
-    <>
-      <div className={`lights${ready ? " is-ready" : ""}`} aria-hidden="true">
-        <canvas ref={canvasRef} />
-      </div>
-      {ready && !reduced && (
-        <button className="lights__pause" type="button" aria-label={paused ? "Play the moving light" : "Pause the moving light"} onClick={() => setPaused((p) => !p)}>
-          <svg viewBox="0 0 12 12" aria-hidden="true">
-            <path d={paused ? "M3.5 2 10 6 3.5 10Z" : "M3.5 2v8M8.5 2v8"} fill={paused ? "currentColor" : "none"} />
-          </svg>
-        </button>
-      )}
-    </>
+    <div className={`lights${ready ? " is-ready" : ""}`} aria-hidden="true">
+      <canvas ref={canvasRef} />
+    </div>
   );
 }

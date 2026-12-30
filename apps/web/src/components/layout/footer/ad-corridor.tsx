@@ -28,7 +28,6 @@ export function AdCorridor({ children }: { children: ReactNode }) {
   const roomRef = useRef<HTMLDivElement>(null);
   const photoRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const room = roomRef.current, photo = photoRef.current;
@@ -130,7 +129,7 @@ export function AdCorridor({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div ref={roomRef} className={`corridor${inView && !paused ? " is-moving" : ""}`}>
+    <div ref={roomRef} className={`corridor${inView ? " is-moving" : ""}`}>
       <div className="corridor__walls" aria-hidden="true">
         {screens.map((s, i) => (
           <div
@@ -146,11 +145,6 @@ export function AdCorridor({ children }: { children: ReactNode }) {
         <Image src="/assets/ads/tools.webp" alt="" width={831} height={1248} sizes="280px" draggable={false} />
       </div>
       {children}
-      <button type="button" className="corridor__pause" aria-label={paused ? "Play the moving screens" : "Pause the moving screens"} onClick={() => setPaused((v) => !v)}>
-        <svg viewBox="0 0 12 12" aria-hidden="true">
-          <path d={paused ? "M3.5 2 10 6 3.5 10Z" : "M3.5 2v8M8.5 2v8"} fill={paused ? "currentColor" : "none"} />
-        </svg>
-      </button>
     </div>
   );
 }

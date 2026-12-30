@@ -13,8 +13,8 @@ export type ClayFilmName =
 
 /**
  * A claymation film that loops while it is on screen. Decorative: the text next to it says the same thing.
- * It loads shortly before it is needed. With reduced motion it waits for its play button.
- * Pass `playing` when something else already has a pause button; otherwise the film shows its own.
+ * It loads shortly before it is needed. With reduced motion it is a still picture.
+ * `playing` overrules that.
  * Pass `ready` to load it while it still waits out of sight inside a frame.
  */
 export function ClayFilm({ name, className, playing, ready }: { name: ClayFilmName; className?: string; playing?: boolean; ready?: boolean }) {
@@ -23,12 +23,9 @@ export function ClayFilm({ name, className, playing, ready }: { name: ClayFilmNa
   const [close, setClose] = useState(false);
   const near = close || !!ready;
   const [inView, setInView] = useState(false);
-  /** What the visitor chose with the button; until then their motion setting decides. */
-  const [choice, setChoice] = useState<boolean | null>(null);
   const reduced = useReducedMotion();
-  const wanted = playing ?? choice ?? !reduced;
-  const refused = useFilm(videoRef, near && inView && wanted);
-  const paused = !wanted || refused;
+  const wanted = playing ?? !reduced;
+  useFilm(videoRef, near && inView && wanted);
 
   useEffect(() => {
     const el = boxRef.current;
@@ -64,13 +61,6 @@ export function ClayFilm({ name, className, playing, ready }: { name: ClayFilmNa
         tabIndex={-1}
         aria-hidden="true"
       />
-      {playing === undefined && (
-        <button type="button" className="clay-film__pause" aria-label={paused ? "Play the film" : "Pause the film"} onClick={() => (refused ? videoRef.current?.play().catch(() => {}) : setChoice(paused))}>
-          <svg viewBox="0 0 12 12" aria-hidden="true">
-            <path d={paused ? "M3.5 2 10 6 3.5 10Z" : "M3.5 2v8M8.5 2v8"} fill={paused ? "currentColor" : "none"} />
-          </svg>
-        </button>
-      )}
     </div>
   );
 }

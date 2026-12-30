@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { useReducedMotion } from "@/hooks/use-media-query";
 import { frameAt } from "@/components/clay/poses";
 import { weekDays, weekLanes, type WeekItem } from "@/data/managed-service";
@@ -35,7 +35,6 @@ export function WeekBoard() {
   const boardRef = useRef<HTMLElement>(null);
   const riderRef = useRef<HTMLElement>(null);
   const elapsed = useRef(0);
-  const [paused, setPaused] = useState(false);
   const reduce = useReducedMotion();
 
   useEffect(() => {
@@ -73,7 +72,7 @@ export function WeekBoard() {
     };
     const io = new IntersectionObserver(([e]) => {
       cancelAnimationFrame(raf);
-      if (!e.isIntersecting || paused) return;
+      if (!e.isIntersecting) return;
       last = performance.now();
       raf = requestAnimationFrame(tick);
     });
@@ -82,7 +81,7 @@ export function WeekBoard() {
       io.disconnect();
       cancelAnimationFrame(raf);
     };
-  }, [paused, reduce]);
+  }, [reduce]);
 
   return (
     <figure className="week" ref={boardRef}>
@@ -130,11 +129,6 @@ export function WeekBoard() {
       ))}
       <figcaption>
         Example week on the Growth plan
-        {!reduce && (
-          <button type="button" onClick={() => setPaused((p) => !p)}>
-            {paused ? "Play" : "Pause"}
-          </button>
-        )}
       </figcaption>
     </figure>
   );

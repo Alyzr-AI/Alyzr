@@ -131,31 +131,6 @@
   color: rgba(255, 255, 255, .66);
 }
 
-.story__pause {
-  position: absolute;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: 16px;
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border: 0;
-  border-radius: 14px;
-  background: rgba(20, 20, 26, .82);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3);
-  color: #fff;
-  cursor: pointer;
-}
-
-.story__pause svg {
-  width: 12px;
-  height: 12px;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 .story :focus-visible {
   outline-color: #fff;
 }

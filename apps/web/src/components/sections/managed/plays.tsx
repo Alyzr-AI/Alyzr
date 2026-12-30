@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { ClayFilm } from "@/components/clay/clay-film";
+import Image from "next/image";
 import { plays } from "@/data/managed-service";
 
 /** Must match the pinned block in managed.css. */
@@ -100,6 +100,8 @@ export function Plays() {
               <div className="ms-plays__deck">
                 {plays.map((play, i) => (
                   <article key={play.id} className={`ms-plays__card ms-plays__card--${play.id}`} style={{ "--i": i } as CSSProperties}>
+                    {/* The same ad out of focus gives the glass its colours. */}
+                    <Image className="ms-plays__glow" src={`/assets/${play.pictures[0]}.webp`} alt="" width={864} height={1152} sizes="120px" />
                     <div className="ms-plays__text">
                       <h3>{play.name}</h3>
                       <p className="ms-plays__goal">{play.goal}</p>
@@ -128,7 +130,15 @@ export function Plays() {
                         </div>
                       </dl>
                     </div>
-                    <ClayFilm name={play.film} />
+                    {/* One ad in front, the others behind it. They spread out as the card arrives. */}
+                    <div className="ms-plays__fan" aria-hidden="true">
+                      <span className="ms-plays__tag">{play.id === "claymation" ? "Example characters" : "Concept ads, example brands"}</span>
+                      {play.pictures.map((src, n) => (
+                        <div key={src} className="ms-plays__pic" style={{ "--n": n } as CSSProperties}>
+                          <Image src={`/assets/${src}.webp`} alt="" width={864} height={1152} sizes="(max-width: 899px) 60vw, 360px" draggable={false} />
+                        </div>
+                      ))}
+                    </div>
                   </article>
                 ))}
               </div>

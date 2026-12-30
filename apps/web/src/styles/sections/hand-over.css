@@ -1,0 +1,354 @@
+/* The to-do list that hands itself over: every job slides from "You" to whoever does it at Alyzr. */
+
+.hand {
+  background: var(--bg);
+}
+
+.hand__pin {
+  --go: 0;
+  padding: var(--padt) 0 var(--padb);
+}
+
+.hand__grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 4.5vw, 72px);
+  align-items: center;
+}
+
+.hand .big-h {
+  margin: 0 0 20px;
+  font-size: clamp(34px, 3.1vw + 10px, 64px);
+  text-align: left;
+  text-wrap: balance;
+}
+
+.hand .big-h span {
+  color: #4f52df;
+}
+
+.hand__copy > p:not(.hand__count) {
+  max-width: 34em;
+  font-size: clamp(16px, .3vw + 13px, 19px);
+  line-height: 1.5;
+  color: #4b4a55;
+  text-wrap: pretty;
+}
+
+.hand__count {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 28px 0 30px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+
+.hand__count b {
+  min-width: 1.62em;
+  height: 1.28em;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: .3em;
+  background: linear-gradient(#ffd275, #ffb834 46%, #f79a08);
+  box-shadow: inset 0 2.5px 1.5px rgba(255, 249, 226, .95), inset 0 -3px 2px rgba(170, 84, 0, .45), 0 18px 26px -14px rgba(224, 134, 0, .7);
+  font-size: clamp(50px, 4.4vw, 76px);
+  letter-spacing: -.05em;
+  line-height: 1;
+}
+
+.hand__count i {
+  font-style: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hand__count i {
+    animation: hand-roll .38s var(--ease);
+  }
+}
+
+@keyframes hand-roll {
+  from {
+    transform: translateY(-70%);
+    opacity: 0;
+  }
+}
+
+/* ---------- the list ---------- */
+
+.hand__stage {
+  position: relative;
+  padding: clamp(16px, 2.6vw, 38px);
+  border-radius: 44px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f1e9ea;
+}
+
+/* Starts pale and gets its colours as the work moves over. */
+.hand__stage::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  background:
+    radial-gradient(40% 44% at 82% 26%, rgba(99, 102, 241, .9), transparent 72%),
+    radial-gradient(36% 40% at 22% 84%, rgba(255, 176, 32, .95), transparent 72%),
+    radial-gradient(30% 30% at 74% 88%, rgba(255, 158, 158, .8), transparent 74%);
+  opacity: calc(.16 + var(--go) * .84);
+}
+
+.hand__list {
+  --row: clamp(38px, 5.6vh, 52px);
+  padding: 12px 14px 14px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .56));
+}
+
+.hand__head {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 330px);
+  padding: 6px 10px 12px 14px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #55535f;
+}
+
+.hand__head span:last-child {
+  text-align: right;
+}
+
+.hand__list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.hand__job {
+  /* 0 while it is yours, 1 once it is ours. */
+  --on: clamp(0, (var(--go) - var(--s)) * 16, 1);
+  min-height: var(--row);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 330px);
+  align-items: center;
+  gap: 14px;
+  padding: 0 7px 0 14px;
+  border-radius: 17px;
+  background: rgba(255, 255, 255, .62);
+  font-size: clamp(15px, .3vw + 12px, 17.5px);
+  letter-spacing: -.01em;
+}
+
+.hand__text {
+  line-height: 1.25;
+  color: color-mix(in srgb, #6d6b78 calc(var(--on) * 100%), var(--ink));
+}
+
+/* The line through a finished job. Inline, so that it follows the words onto a second row. */
+.hand__text span {
+  background: linear-gradient(currentColor, currentColor) 0 56%/calc(var(--on) * 100%) 1.5px no-repeat;
+}
+
+.hand__job--you {
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--amber) calc(var(--go) * 100%), transparent);
+}
+
+.hand__rail {
+  position: relative;
+  height: calc(var(--row) - 12px);
+  border-radius: 13px;
+  background: rgba(20, 20, 26, .06);
+  container-type: inline-size;
+}
+
+.hand__knob {
+  --mine: 78px;
+  --ours: 168px;
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(var(--mine) + var(--on) * (var(--ours) - var(--mine)));
+  transform: translateX(calc(var(--on) * (100cqw - 6px - var(--ours))));
+  display: grid;
+  border-radius: 10.5px;
+  background: color-mix(in srgb, var(--knob, var(--indigo-2)) calc(var(--on) * 100%), #fff);
+  box-shadow: 0 5px 10px -5px rgba(20, 20, 60, .45);
+  color: color-mix(in srgb, var(--on-knob, #fff) calc(var(--on) * 100%), var(--ink));
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hand__job--people .hand__knob {
+  --knob: var(--amber);
+  --on-knob: var(--ink);
+}
+
+.hand__job--you .hand__knob {
+  background: color-mix(in srgb, var(--amber) calc(var(--go) * 100%), #fff);
+}
+
+.hand__knob em {
+  grid-area: 1/1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  overflow: hidden;
+  font-style: normal;
+  opacity: calc(1 - var(--on) * 2);
+}
+
+.hand__knob em + em {
+  opacity: calc(var(--on) * 2 - 1);
+}
+
+.hand__knob svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- pinned ---------- */
+
+/* Must match PIN_QUERY in hand-over.tsx. */
+@media (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .hand__track {
+    height: calc(330vh / var(--z));
+  }
+
+  .hand__pin {
+    position: sticky;
+    top: 0;
+    height: calc(100vh / var(--z));
+    padding: calc(var(--nav) + 12px) 0 16px;
+    display: grid;
+    align-items: center;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 1023px) {
+  .hand__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(12px, 2.2svh, 30px);
+  }
+
+  .hand .big-h {
+    margin-bottom: 0;
+    font-size: clamp(25px, 4.2svh, 46px);
+    text-align: center;
+  }
+
+  .hand__copy {
+    display: grid;
+    justify-items: center;
+  }
+
+  .hand__copy > p:not(.hand__count),
+  .hand__copy .btn {
+    display: none;
+  }
+
+  .hand__count {
+    gap: 12px;
+    margin: clamp(8px, 1.6svh, 20px) 0 0;
+    font-size: 16px;
+  }
+
+  .hand__count b {
+    font-size: clamp(27px, 4.8svh, 52px);
+  }
+
+  .hand__stage {
+    border-radius: 30px;
+  }
+}
+
+@media (max-width: 1023px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .hand__track {
+    height: 300svh;
+  }
+
+  .hand__pin {
+    height: 100svh;
+  }
+}
+
+@media (max-width: 639px) {
+  .hand__stage {
+    padding: 9px;
+    border-radius: 26px;
+  }
+
+  .hand__list {
+    --row: clamp(29px, 5svh, 42px);
+    padding: 7px;
+    border-radius: 19px;
+  }
+
+  .hand__head {
+    display: none;
+  }
+
+  .hand__list ul {
+    gap: 4px;
+  }
+
+  .hand__job {
+    grid-template-columns: minmax(0, 1fr) 128px;
+    gap: 8px;
+    padding: 0 4px 0 10px;
+    border-radius: 12px;
+    font-size: clamp(12.5px, 3.5vw, 14.5px);
+  }
+
+  .hand__rail {
+    height: calc(var(--row) - 8px);
+    border-radius: 9px;
+  }
+
+  .hand__knob {
+    --mine: 42px;
+    --ours: 110px;
+    top: 2px;
+    bottom: 2px;
+    border-radius: 7.5px;
+    font-size: 11.5px;
+  }
+
+  .hand__knob em {
+    gap: 4px;
+  }
+
+  .hand__knob svg {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+/* Upright screens with room to spare also get the text. */
+@media (max-width: 1023px) and (min-height: 800px) {
+  .hand__copy > p:not(.hand__count) {
+    display: block;
+    margin-top: 10px;
+    font-size: clamp(14.5px, 1.9svh, 18px);
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .hand__list {
+    --row: clamp(29px, 4.6svh, 50px);
+  }
+}

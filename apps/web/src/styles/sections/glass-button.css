@@ -144,11 +144,8 @@
 }
 
 /* Round and square buttons over pictures and films. */
-.studio-film button,
 .ad-loop__buttons button,
-.work-video__icon,
-.lights__pause,
-.eras .clay-film__pause {
+.work-video__icon {
   background: linear-gradient(rgba(255, 255, 255, .8), rgba(255, 255, 255, .56));
   -webkit-backdrop-filter: blur(14px) saturate(1.5);
   backdrop-filter: blur(14px) saturate(1.5);

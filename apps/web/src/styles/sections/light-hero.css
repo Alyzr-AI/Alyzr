@@ -123,31 +123,6 @@
   opacity: 1;
 }
 
-.lights__pause {
-  position: absolute;
-  z-index: 1;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: 16px;
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border: 0;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, .72);
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.lights__pause svg {
-  width: 12px;
-  height: 12px;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 @media (max-width: 639px) {
   .hero-light__copy {
     padding-bottom: clamp(110px, 24svh, 220px);
