@@ -1,9 +1,4 @@
-/* Small clay scenes (one picture sheet each) and the big centred section headings. */
-
-.clay-set {
-  aspect-ratio: 5/4;
-  background: 0 0/var(--sheet) no-repeat;
-}
+/* The big centred section headings, and the clay characters. */
 
 .big-h {
   font-size: clamp(36px, 3.82vw + 10px, 76px);

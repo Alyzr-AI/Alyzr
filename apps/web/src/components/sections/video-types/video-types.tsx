@@ -26,14 +26,13 @@ export function VideoTypes() {
   const trackRef = useRef<HTMLDivElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  /** What the visitor chose; until then their motion setting decides. */
-  const [choice, setChoice] = useState<boolean | null>(null);
+  /** The list stops playing through itself once the visitor has chosen. */
+  const [chosen, setChosen] = useState(false);
   const [inView, setInView] = useState(false);
   const reduced = useReducedMotion();
   const pinned = useMediaQuery(PIN_QUERY);
   const next = videoTypes[(active + 1) % COUNT];
-  const paused = !(choice ?? !reduced);
-  const playing = inView && !paused;
+  const playing = inView && !reduced && !chosen;
 
   useEffect(() => {
     const el = ref.current;
@@ -91,14 +90,12 @@ export function VideoTypes() {
     const track = trackRef.current, pin = pinRef.current;
     if (!pinned || !track || !pin) {
       setActive(i);
-      setChoice(false);
+      setChosen(true);
       return;
     }
     const r = track.getBoundingClientRect();
     scrollTo({ top: scrollY + r.top + ((i + 0.25) / COUNT) * (r.height - pin.getBoundingClientRect().height) });
   };
-
-  const what = pinned ? "films" : "list";
 
   return (
     <section ref={ref} className={`vtypes${playing ? "" : " is-paused"}`} id="types" aria-labelledby="types-h">
@@ -132,15 +129,10 @@ export function VideoTypes() {
                   style={{ "--i": i } as CSSProperties}
                   aria-hidden={i !== active}
                 >
-                  {Math.abs(i - active) <= (pinned ? 1 : 0) ? <ClayFilm name={t.film} playing={!paused} ready={inView} /> : <div className="clay-film" />}
+                  {Math.abs(i - active) <= (pinned ? 1 : 0) ? <ClayFilm name={t.film} playing={!reduced} ready={inView} /> : <div className="clay-film" />}
                   <p>{t.text}</p>
                 </div>
               ))}
-              <button type="button" className="vtypes__pause" aria-label={`${paused ? "Play" : "Pause"} the ${what}`} onClick={() => setChoice(paused)}>
-                <svg viewBox="0 0 12 12" aria-hidden="true">
-                  <path d={paused ? "M3.5 2 10 6 3.5 10Z" : "M3.5 2v8M8.5 2v8"} fill={paused ? "currentColor" : "none"} />
-                </svg>
-              </button>
             </div>
           </div>
         </div>

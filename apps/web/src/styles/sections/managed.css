@@ -250,22 +250,6 @@
   color: var(--muted);
 }
 
-.week figcaption button {
-  margin: -6px -8px;
-  padding: 6px 8px;
-  border: 0;
-  border-radius: var(--r-sm);
-  background: none;
-  font: inherit;
-  font-weight: 600;
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.week figcaption button:hover {
-  background: var(--bg-2);
-}
-
 /* ---------- shared section shell ---------- */
 
 .ms-sec {
@@ -275,137 +259,6 @@
 .ms-sec--alt {
   background: var(--bg-2);
   border-block: 1px solid var(--line);
-}
-
-/* ---------- steps ---------- */
-
-.ms-how {
-  display: grid;
-  grid-template-columns: 7fr 6fr;
-  gap: 40px clamp(40px, 6vw, 96px);
-  align-items: start;
-}
-
-.ms-how__stage {
-  position: sticky;
-  top: calc(50vh / var(--z) - min(32vh / var(--z), 280px) + var(--nav) / 2);
-  height: min(64vh / var(--z), 560px);
-  display: grid;
-  place-items: center;
-  border-radius: 40px;
-  overflow: hidden;
-  background: color-mix(in srgb, var(--amber) 26%, var(--bg));
-  transition: background-color .5s var(--ease);
-}
-
-.ms-how__stage--1,
-.ms-how__stage--4 {
-  background: var(--amber);
-}
-
-.ms-how__stage--2 {
-  background: var(--indigo-2);
-}
-
-.ms-how__stage--3 {
-  background: color-mix(in srgb, var(--indigo) 22%, var(--bg));
-}
-
-.ms-how__stage .clay-film {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-  background: none;
-  animation: vtypes-cut .45s var(--ease);
-}
-
-.ms-how__list {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ms-how__list li {
-  min-height: min(64vh / var(--z), 560px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  opacity: .36;
-  transition: opacity .35s;
-}
-
-.ms-how__list li.is-active {
-  opacity: 1;
-}
-
-.ms-how__list .clay-film {
-  display: none;
-}
-
-.ms-how__n {
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  margin-bottom: 18px;
-  border-radius: 16px;
-  background: var(--amber);
-  font-size: 21px;
-  font-weight: 700;
-}
-
-.ms-how__list li:nth-child(even) .ms-how__n {
-  background: var(--indigo-2);
-  color: #fff;
-}
-
-.ms-how__list h3 {
-  font-size: clamp(28px, 2vw + 10px, 44px);
-  font-weight: 600;
-  letter-spacing: -.04em;
-  line-height: 1.08;
-}
-
-.ms-how__list p {
-  max-width: 44ch;
-  margin-top: 14px;
-  font-size: 18px;
-  line-height: 1.55;
-  color: var(--muted);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ms-how__stage .clay-film {
-    animation: none;
-  }
-}
-
-/* Phones: each step brings its own scene. */
-@media (max-width: 899px) {
-  .ms-how {
-    grid-template-columns: 1fr;
-  }
-
-  .ms-how__stage {
-    display: none;
-  }
-
-  .ms-how__list {
-    gap: 48px;
-  }
-
-  .ms-how__list li {
-    min-height: 0;
-    opacity: 1;
-  }
-
-  .ms-how__list .clay-film {
-    display: block;
-    width: 100%;
-    margin: 0 0 22px;
-    border-radius: 28px;
-  }
 }
 
 /* ---------- who does what ---------- */
@@ -551,33 +404,88 @@
   gap: 20px;
 }
 
+/* Clear glass over an ad that is out of focus. */
 .ms-plays__card {
-  --card: color-mix(in srgb, var(--amber) 24%, var(--bg));
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
-  gap: 12px;
+  gap: 24px;
   align-items: center;
   padding: 32px;
-  border-radius: 32px;
+  border-radius: 36px;
   overflow: hidden;
-  background: var(--card);
+  background: #f3efe9;
 }
 
-.ms-plays__card--ads {
-  --card: color-mix(in srgb, var(--indigo) 22%, var(--bg));
+.ms-plays__glow {
+  position: absolute;
+  z-index: -2;
+  left: -12%;
+  top: -40%;
+  width: 124%;
+  height: 180%;
+  object-fit: cover;
+  filter: blur(46px) saturate(1.7);
 }
 
-.ms-plays__card--claymation {
-  --card: var(--indigo-2);
-  color: #fff;
+/* The pane itself, a little inside the card. */
+.ms-plays__card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 12px;
+  border-radius: 26px;
+  background: linear-gradient(105deg, rgba(255, 255, 255, .93) 46%, rgba(255, 255, 255, .5) 78%, rgba(255, 255, 255, .34));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9), inset 0 1.5px 0 #fff;
 }
 
-.ms-plays__card--social {
-  --card: var(--amber);
+.ms-plays__text {
+  padding-left: 14px;
 }
 
-.ms-plays__card .clay-film {
-  border-radius: 24px;
+.ms-plays__fan {
+  position: relative;
+  align-self: stretch;
+  min-height: 380px;
+}
+
+.ms-plays__pic {
+  /* The front one leans a little left, the ones behind fan out to the right. */
+  --spread: 1;
+  position: absolute;
+  z-index: calc(3 - var(--n));
+  left: 50%;
+  top: 50%;
+  height: min(100%, 430px);
+  aspect-ratio: 3/4;
+  padding: 8px;
+  border-radius: 26px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, .86), rgba(255, 255, 255, .36));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 34px 54px -30px rgba(20, 20, 50, .7);
+  transform: translate(calc(-62% + var(--n) * 21% * var(--spread)), calc(-50% + var(--n) * 1.5%)) rotate(calc((var(--n) * 7deg - 5deg) * var(--spread))) scale(calc(1 - var(--n) * .07));
+}
+
+.ms-plays__tag {
+  position: absolute;
+  z-index: 4;
+  right: 0;
+  bottom: 0;
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .92);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #4b4a55;
+}
+
+.ms-plays__pic img {
+  object-position: 50% 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 19px;
+  object-fit: cover;
 }
 
 .ms-plays__card h3 {
@@ -679,6 +587,10 @@
     will-change: transform;
   }
 
+  .ms-plays__pic {
+    --spread: calc(var(--in) - var(--over) * .7);
+  }
+
   /* The card underneath fades back as the next one covers it. */
   .ms-plays__card::after {
     content: "";
@@ -763,34 +675,96 @@
   list-style: none;
 }
 
-.ms-fit__card .clay-set {
-  aspect-ratio: 10/9;
-  margin: -28px -28px 24px;
-  border-radius: 0;
-  background-color: color-mix(in srgb, var(--amber) 26%, var(--bg));
-}
-
-.ms-fit__card--growth .clay-set {
-  background-color: var(--indigo-2);
-}
-
-.ms-fit__card--scale .clay-set {
-  background-color: var(--amber);
+.ms-fits {
+  overflow: clip;
+  background:
+    radial-gradient(44% 60% at 4% 56%, rgba(255, 176, 32, .5), transparent 74%),
+    radial-gradient(40% 56% at 52% 72%, rgba(99, 102, 241, .42), transparent 74%),
+    radial-gradient(44% 60% at 98% 46%, rgba(255, 150, 140, .46), transparent 74%),
+    var(--bg);
 }
 
 .ms-fit__card {
-  overflow: hidden;
-  border-radius: 32px;
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 28px;
-  transition: border-color .2s, box-shadow .25s;
+  padding: 12px 12px 24px;
+  border-radius: 36px;
+  color: var(--ink);
+  transition: transform .5s var(--ease);
 }
 
-.ms-fit__card:hover {
-  border-color: var(--indigo);
-  box-shadow: 0 18px 40px -28px rgba(99, 102, 241, .7);
+.ms-fit__art {
+  position: relative;
+  height: clamp(300px, 25vw, 380px);
+  margin-bottom: 24px;
+  border-radius: 26px;
+  overflow: hidden;
+  background: linear-gradient(150deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, .28)), rgba(20, 20, 26, .04);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .75);
+}
+
+.ms-fit__card--growth .ms-fit__art {
+  background:
+    radial-gradient(70% 62% at 104% 104%, #ffb84a, rgba(255, 150, 120, .75) 38%, transparent 76%),
+    radial-gradient(80% 70% at 0 0, #6f72ff, transparent 74%),
+    linear-gradient(165deg, #5356e4, #4440c9);
+}
+
+.ms-fit__card--scale .ms-fit__art {
+  background:
+    radial-gradient(80% 74% at 100% 0, rgba(255, 176, 32, .95), transparent 78%),
+    radial-gradient(74% 66% at 0 100%, rgba(255, 196, 96, .9), transparent 78%),
+    rgba(255, 240, 212, .8);
+}
+
+.ms-fit__pic {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 78%;
+  aspect-ratio: 3/4;
+  padding: 7px;
+  border-radius: 22px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, .4));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 28px 44px -24px rgba(20, 20, 50, .75);
+  transform: translate(calc(-50% + var(--n) * 44%), calc(-50% + var(--n) * var(--n) * 5%)) rotate(calc(var(--n) * 9deg)) scale(calc(1 - max(var(--n), -1 * var(--n)) * .1));
+  transition: transform .7s var(--ease);
+}
+
+/* The middle one of three stands in front. */
+.ms-fit__pic:nth-child(2):not(:last-child) {
+  z-index: 1;
+}
+
+.ms-fits__note {
+  margin-top: 26px;
+  font-size: 14px;
+  text-align: center;
+  color: #55535f;
+}
+
+.ms-fit__pic img {
+  object-position: 50% 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ms-fit__card:hover {
+    transform: translateY(-6px);
+  }
+
+  .ms-fit__card:hover .ms-fit__pic {
+    transform: translate(calc(-50% + var(--n) * 56%), calc(-52% + var(--n) * var(--n) * 5%)) rotate(calc(var(--n) * 12deg)) scale(calc(1.04 - max(var(--n), -1 * var(--n)) * .1));
+  }
+}
+
+.ms-fit__card > :is(h3, p, .ms-fit__plan) {
+  margin-inline: 14px;
 }
 
 .ms-fit h3 {
@@ -799,10 +773,10 @@
 }
 
 .ms-fit p {
-  margin: 8px 0 28px;
+  margin-block: 8px 28px;
   font-size: 16px;
   line-height: 1.55;
-  color: var(--muted);
+  color: #4b4a55;
 }
 
 .ms-fit__plan {
@@ -812,23 +786,30 @@
   gap: 12px;
   margin-top: auto;
   padding-top: 16px;
-  border-top: 1px solid var(--line);
-  font-size: 15px;
+  border-top: 1px solid rgba(20, 20, 26, .12);
+  font-size: 15.5px;
 }
 
 /* ---------- smaller screens ---------- */
 
 @media (max-width: 899px) {
-  .ms-how,
   .ms-who,
   .ms-fit,
   .ms-plays__card {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .ms-plays__card .clay-film {
+  .ms-plays__fan {
     order: -1;
-    margin-bottom: 14px;
+    min-height: 300px;
+  }
+
+  .ms-plays__text {
+    padding: 0 4px 6px;
+  }
+
+  .ms-plays__card::before {
+    background: linear-gradient(rgba(255, 255, 255, .34), rgba(255, 255, 255, .92) 46%);
   }
 
   /* The rider stops before the edge of the screen. */
@@ -887,12 +868,8 @@
   }
   .ms-who__agents,
   .ms-who__people,
-  .ms-plays__card,
-  .ms-fit__card {
-    padding: 22px 20px;
-  }
-  .ms-fit__card .clay-set {
-    margin: -22px -20px 20px;
+  .ms-plays__card {
+    padding: 26px 24px;
   }
   .ms-plays dl > div {
     grid-template-columns: minmax(0, 1fr);

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { posters, storyCredit, storyLines } from "@/data/story";
-import { useMediaQuery, useReducedMotion } from "@/hooks/use-media-query";
+import { useMediaQuery } from "@/hooks/use-media-query";
 
 /** Must match the pinned block in story.css. */
 const PIN_QUERY = "(min-height: 500px) and (prefers-reduced-motion: no-preference)";
@@ -24,9 +24,7 @@ export function StoryWall() {
   const trackRef = useRef<HTMLDivElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const pinned = useMediaQuery(PIN_QUERY);
-  const reduced = useReducedMotion();
   const [inView, setInView] = useState(false);
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const el = pinRef.current;
@@ -74,7 +72,7 @@ export function StoryWall() {
   return (
     <section className="story" id="story" aria-labelledby="story-h">
       <div className="story__track" ref={trackRef}>
-        <div className={`story__pin${inView && !paused ? " is-moving" : ""}`} ref={pinRef}>
+        <div className={`story__pin${inView ? " is-moving" : ""}`} ref={pinRef}>
           <div className="story__wall" aria-hidden="true">
             {rows.map((row, r) => (
               <div key={r} className="story__row" style={{ "--way": r % 2 ? 1 : -1 } as CSSProperties}>
@@ -104,13 +102,6 @@ export function StoryWall() {
             </h2>
             <p>{storyCredit}</p>
           </div>
-          {!reduced && (
-            <button type="button" className="story__pause" aria-label={paused ? "Play the moving wall" : "Pause the moving wall"} onClick={() => setPaused((v) => !v)}>
-              <svg viewBox="0 0 12 12" aria-hidden="true">
-                <path d={paused ? "M3.5 2 10 6 3.5 10Z" : "M3.5 2v8M8.5 2v8"} fill={paused ? "currentColor" : "none"} />
-              </svg>
-            </button>
-          )}
         </div>
       </div>
     </section>

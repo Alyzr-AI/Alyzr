@@ -2,7 +2,6 @@
   Copy for the Managed service page. Every deliverable here comes from the plans in data/pricing.ts;
   change it there first. The week and the plays are examples, and the page labels them that way.
 */
-import type { ClayFilmName } from "@/components/clay/clay-film";
 import type { PlanId } from "./pricing";
 
 export type Lane = "you" | "people" | "agents";
@@ -41,32 +40,44 @@ export const weekLanes: { id: Lane; name: string; items: WeekItem[] }[] = [
   },
 ];
 
-export const serviceSteps: { film: ClayFilmName; title: string; text: string }[] = [
+export const serviceSteps: { title: string; text: string }[] = [
   {
-    film: "talk",
     title: "We talk for 30 minutes",
     text: "You tell us about your product, your audience and what you are launching. We recommend a plan.",
   },
   {
-    film: "step-1",
     title: "You brief",
     text: "Send a short brief in plain words. For a founder launch video, send us a recording and we edit it.",
   },
   {
-    film: "step-2",
     title: "Agents build",
     text: "The Growth Director plans the month. The Strategy Agent writes the hooks, scripts and storyboards. The Video Agent makes the videos, and the Social Agent writes the posts.",
   },
   {
-    film: "review",
     title: "We review",
     text: "A person on our team checks every script, video and post before you see it.",
   },
   {
-    film: "step-3",
     title: "You approve",
     text: "Say yes or ask for a change. Then the Social Agent schedules your posts on Instagram, YouTube, LinkedIn and X. Nothing goes out without your approval.",
   },
+];
+
+/** Everything it takes to make content with AI tools, and who does it here. "you" is what stays with the customer. */
+export type Chore = { text: string; by: string; tone: "you" | "agent" | "people" };
+
+export const chores: Chore[] = [
+  { text: "Say what you want to make", by: "You", tone: "you" },
+  { text: "Find the right AI tools", by: "Our agents", tone: "agent" },
+  { text: "Learn to write prompts", by: "Our agents", tone: "agent" },
+  { text: "Find a hook that stops people", by: "Strategy Agent", tone: "agent" },
+  { text: "Write every script", by: "Strategy Agent", tone: "agent" },
+  { text: "Make the video, again and again", by: "Video Agent", tone: "agent" },
+  { text: "Fix what the AI got wrong", by: "Our team", tone: "people" },
+  { text: "Keep it all on brand", by: "Our team", tone: "people" },
+  { text: "Write a post for each platform", by: "Social Agent", tone: "agent" },
+  { text: "Schedule everything", by: "Social Agent", tone: "agent" },
+  { text: "Say yes", by: "You", tone: "you" },
 ];
 
 export const agentWork = [
@@ -85,12 +96,13 @@ export const peopleWork = [
   { title: "Your feedback", text: "You ask for a change, and we make sure the next version has it." },
 ];
 
-export type Play = { id: string; film: ClayFilmName; name: string; goal: string; goodFor: string; channels: string; work: string[]; you: string };
+/** The pictures are files in public/assets, the front one first. */
+export type Play = { id: string; pictures: string[]; name: string; goal: string; goodFor: string; channels: string; work: string[]; you: string };
 
 export const plays: Play[] = [
   {
     id: "launch",
-    film: "launch",
+    pictures: ["ads/now-1", "ads/solene", "ads/pasture"],
     name: "Launch videos",
     goal: "Show people who you are and what you built, on day one.",
     goodFor: "A new product, a funding round, a big release or a new website.",
@@ -100,7 +112,7 @@ export const plays: Play[] = [
   },
   {
     id: "ads",
-    film: "ads",
+    pictures: ["ads/popcrunch", "ads/atlas", "ads/now-2"],
     name: "Ad videos",
     goal: "Have fresh ads ready every month, so you are not running the same one all year.",
     goodFor: "Brands that run ads, or are about to start.",
@@ -110,7 +122,7 @@ export const plays: Play[] = [
   },
   {
     id: "claymation",
-    film: "claymation",
+    pictures: ["clay/make-claymation", "clay/make-world", "clay/make-content"],
     name: "Claymation",
     goal: "Explain a technical product with something people want to watch.",
     goodFor: "Products that are hard to show in a screen recording.",
@@ -120,7 +132,7 @@ export const plays: Play[] = [
   },
   {
     id: "social",
-    film: "social",
+    pictures: ["ads/aurelia", "ads/atlas", "ads/now-2"],
     name: "Social content",
     goal: "Stay visible between launches without writing every post yourself.",
     goodFor: "Anyone who means to post every week and never gets to it.",
@@ -131,8 +143,8 @@ export const plays: Play[] = [
 ];
 
 /** Matches a starting point to a plan in data/pricing.ts. */
-export const situations: { plan: PlanId; title: string; text: string }[] = [
-  { plan: "starter", title: "You are about to launch", text: "You need a launch video, and enough content to stay visible after it." },
-  { plan: "growth", title: "You launched, and it went quiet", text: "You need a video for your website and fresh content every month." },
-  { plan: "scale", title: "You want the full launch package", text: "You need three launch videos, more ads and more of everything each month." },
+export const situations: { plan: PlanId; title: string; text: string; pictures: string[] }[] = [
+  { plan: "starter", title: "You are about to launch", text: "You need a launch video, and enough content to stay visible after it.", pictures: ["aurelia"] },
+  { plan: "growth", title: "You launched, and it went quiet", text: "You need a video for your website and fresh content every month.", pictures: ["now-2", "popcrunch"] },
+  { plan: "scale", title: "You want the full launch package", text: "You need three launch videos, more ads and more of everything each month.", pictures: ["now-1", "atlas", "solene"] },
 ];

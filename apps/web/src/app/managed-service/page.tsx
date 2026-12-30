@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { HandOver } from "@/components/sections/managed/hand-over";
 import { ManagedHero } from "@/components/sections/managed/managed-hero";
 import { Plays } from "@/components/sections/managed/plays";
 import { ServiceSteps } from "@/components/sections/managed/service-steps";
@@ -24,6 +25,7 @@ export default function ManagedServicePage() {
       <main id="top">
         <ManagedHero />
         <ServiceSteps />
+        <HandOver />
         <WhoDoesWhat />
         <Plays />
         <Situations />

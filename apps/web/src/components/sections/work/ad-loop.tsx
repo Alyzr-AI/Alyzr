@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import { workAds } from "@/data/work";
 import { useReducedMotion } from "@/hooks/use-media-query";
@@ -21,9 +21,7 @@ const cards = Array.from({ length: COPIES }, (_, copy) => workAds.map((ad) => ({
 export function AdLoop() {
   const rowRef = useRef<HTMLUListElement>(null);
   const reduced = useReducedMotion();
-  /** What the visitor chose; until then their motion setting decides. */
-  const [choice, setChoice] = useState<boolean | null>(null);
-  const running = choice ?? !reduced;
+  const running = !reduced;
   const runningRef = useRef(running);
   /** Distance still to go after a press on an arrow or the end of a drag. */
   const pushRef = useRef(0);
@@ -198,11 +196,6 @@ export function AdLoop() {
         <button type="button" aria-label="Previous ad" onClick={() => step(-1)}>
           <svg viewBox="0 0 12 12" aria-hidden="true">
             <path d="M7.5 2.5 4 6l3.5 3.5" />
-          </svg>
-        </button>
-        <button type="button" aria-label={running ? "Stop the moving ads" : "Let the ads move"} onClick={() => setChoice(!running)}>
-          <svg viewBox="0 0 12 12" aria-hidden="true">
-            <path d={running ? "M3.5 2v8M8.5 2v8" : "M3.5 2 10 6 3.5 10Z"} fill={running ? "none" : "currentColor"} />
           </svg>
         </button>
         <button type="button" aria-label="Next ad" onClick={() => step(1)}>
