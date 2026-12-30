@@ -114,14 +114,6 @@
     var(--amber);
 }
 
-.vtypes__say--funding {
-  color: #fff;
-  background:
-    radial-gradient(90% 56% at 96% 0, #ffb84a, transparent 72%),
-    radial-gradient(90% 60% at 0 20%, #8f91ff, transparent 76%),
-    var(--indigo-2);
-}
-
 @media (hover: hover) {
   .ad-loop--strip .ad-loop__buttons button:hover {
     background: var(--amber);
