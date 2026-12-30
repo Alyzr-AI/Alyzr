@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { WorkItem } from "@/data/work";
+import type { WorkItem } from "@/data/founders";
 import { useMediaQuery } from "@/hooks/use-media-query";
 
 function PlayIcon({ playing }: { playing: boolean }) {

@@ -1,204 +1,282 @@
-/* Our work: a wide film, then tall videos in a row. */
+/* Our work: a wide film with a voice, then an endless row of ads. */
+
+/* .section is a flex box: the ads go under the film, not next to it. */
+.work {
+  flex-direction: column;
+  justify-content: center;
+  overflow: clip;
+}
+
+.work > * {
+  width: 100%;
+}
 
 .work .big-h {
   margin-bottom: 32px;
 }
 
-.work-video {
-  margin: 0;
-}
+/* ---------- the film ---------- */
 
-.work-video__btn {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  border-radius: 28px;
-  overflow: hidden;
-  background: var(--bg-2);
-  cursor: pointer;
-  aspect-ratio: 9/16;
-  /* Safari keeps the rounded corners on a playing video. */
-  isolation: isolate;
-  transition: transform .5s var(--ease), box-shadow .5s var(--ease);
-}
-
-.work-video--film {
+.studio-film {
   /* The whole film fits on the screen. */
-  max-width: calc(64vh / var(--z) * 16 / 9);
-  margin-inline: auto;
+  max-width: calc(66vh / var(--z) * 16 / 9);
+  margin: 0 auto;
 }
 
-.work-video--film .work-video__btn {
+.studio-film__frame {
+  position: relative;
   aspect-ratio: 16/9;
   border-radius: 40px;
-  box-shadow: 0 0 0 1px var(--line), 0 40px 90px -50px rgba(178, 106, 0, .5);
+  overflow: hidden;
+  background: var(--bg-2);
+  box-shadow: 0 40px 90px -50px rgba(178, 106, 0, .5);
+  /* Safari keeps the rounded corners on a playing video. */
+  isolation: isolate;
 }
 
-.work-video video {
+.studio-film video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: inherit;
 }
 
-.work-video__icon {
+.studio-film button {
   position: absolute;
-  left: 14px;
-  bottom: 14px;
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
+  bottom: 24px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 0;
+  border-radius: 15px;
   background: var(--bg);
   color: var(--ink);
-  transition: opacity .25s, transform .35s var(--ease);
+  font: 600 16px/1 var(--font);
+  cursor: pointer;
 }
 
-.work-video--film .work-video__icon {
+.studio-film__play {
   left: 24px;
-  bottom: 24px;
+  width: 48px;
 }
 
-.work-video__icon svg {
+.studio-film__sound {
+  right: 24px;
+  padding: 0 18px 0 14px;
+}
+
+.studio-film button svg {
   width: 14px;
   height: 14px;
+  fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.work-video figcaption {
-  padding: 14px 4px 0;
+.studio-film .studio-film__sound svg {
+  width: 20px;
+  height: 20px;
+}
+
+.studio-film figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 18px 8px 0;
   line-height: 1.35;
 }
 
-.work-video figcaption b {
-  display: block;
+.studio-film figcaption b {
   font-weight: 600;
 }
 
-.work-video figcaption span {
+.studio-film figcaption span {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+@media (max-width: 1023px) {
+  .studio-film {
+    max-width: none;
+  }
+
+  .studio-film__frame {
+    border-radius: 24px;
+  }
+}
+
+@media (max-width: 639px) {
+  .studio-film__frame {
+    border-radius: 20px;
+  }
+
+  .studio-film button {
+    bottom: 10px;
+    height: 44px;
+    font-size: 14.5px;
+    border-radius: 13px;
+  }
+
+  .studio-film__play {
+    left: 10px;
+    width: 44px;
+  }
+
+  .studio-film__sound {
+    right: 10px;
+    padding: 0 14px 0 10px;
+  }
+}
+
+/* ---------- the endless row of ads ---------- */
+
+.ad-loop {
+  --h: clamp(340px, 58vh / var(--z), 580px);
+  margin-top: clamp(56px, 7vw, 104px);
+}
+
+/* Without JavaScript: a plain row to swipe through. */
+.ad-loop__row {
+  display: flex;
+  gap: 12px;
+  height: var(--h);
+  /* Room for the names below, and for the ads that come closer at the edges. */
+  margin: 0 0 88px;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+}
+
+.ad-loop__row li {
+  flex: none;
+  width: calc(var(--h) * var(--r));
+}
+
+.ad-loop__row.is-live {
+  position: relative;
+  display: block;
+  overflow: visible;
+  perspective: 1400px;
+  perspective-origin: 50% 46%;
+  cursor: grab;
+  /* Up and down scrolls the page; sideways moves the ads. */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ad-loop__row.is-dragged {
+  cursor: grabbing;
+}
+
+.is-live li {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  will-change: transform;
+}
+
+.ad-loop__pic {
+  position: relative;
+  height: var(--h);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--bg-2);
+}
+
+.ad-loop__pic :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.ad-loop p {
+  display: grid;
+  gap: 2px;
+  padding: 14px 4px 0;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.ad-loop b {
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ad-loop p span {
   color: var(--muted);
   font-size: 14px;
 }
 
-.work-video--film figcaption {
+.ad-loop__buttons {
   display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding: 18px 8px 0;
+  justify-content: center;
+  gap: 8px;
 }
 
-.work__row {
-  list-style: none;
-  margin: 40px 0 0;
-  padding: 0;
+.ad-loop__buttons button {
+  width: 48px;
+  height: 48px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  place-items: center;
+  border: 0;
+  border-radius: 15px;
+  background: var(--bg-2);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color .2s;
 }
 
-.work__next {
-  aspect-ratio: 9/16;
-  border-radius: 28px;
-  border: 2px dashed color-mix(in srgb, var(--amber) 70%, var(--bg));
-  background: color-mix(in srgb, var(--amber) 9%, var(--bg));
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  text-align: center;
-  gap: 8px;
-  padding: 0 14px 28px;
-  line-height: 1.25;
+.ad-loop__buttons svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.work__next b {
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -.02em;
-}
-
-.work__next>span:last-child {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--amber-ink);
-}
-
-.work__next-art {
-  width: 130%;
-  aspect-ratio: 6/5;
-  margin: 0 -15% auto;
-  margin-top: 24%;
-  background: url("/assets/clay/mascot.webp") 33.3333% 50%/400% 300% no-repeat;
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .work__row .work-video__btn:hover {
-    transform: translateY(-8px) rotate(-.8deg);
-    box-shadow: 0 30px 50px -30px rgba(20, 20, 26, .4);
-  }
-
-  .work__row li:nth-child(even) .work-video__btn:hover {
-    transform: translateY(-8px) rotate(.8deg);
-  }
-
-  .work__row .is-playing .work-video__icon {
-    opacity: 0;
-    transform: scale(.8);
-  }
-
-  .work__next:hover .work__next-art {
-    animation: next-wave .5s steps(1) infinite;
+@media (hover: hover) {
+  .ad-loop__buttons button:hover {
+    background: color-mix(in srgb, var(--amber) 40%, var(--bg-2));
   }
 }
 
-@keyframes next-wave {
-  0% {
-    background-position: 66.6667% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-/* Phones and tablets: swipe through the row. */
 @media (max-width: 1023px) {
-  .work-video--film {
-    max-width: none;
+  .ad-loop {
+    --h: clamp(300px, min(56svh, 72vw), 540px);
+  }
+}
+
+@media (max-width: 639px) {
+  .ad-loop {
+    --h: clamp(320px, min(58svh, 106vw), 460px);
   }
 
-  .work-video--film .work-video__btn {
-    border-radius: 24px;
+  .ad-loop__pic {
+    border-radius: 15px;
   }
 
-  .work-video--film .work-video__icon {
-    left: 12px;
-    bottom: 12px;
+  .ad-loop__row.is-live {
+    perspective: 1000px;
   }
 
-  .work__row {
-    position: relative;
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding: 0 var(--gut);
-    margin-inline: calc(var(--gut) * -1);
-    padding: 0 var(--gut) 8px;
-    scrollbar-width: none;
-  }
-
-  .work__row li {
-    flex: 0 0 min(64vw, 260px);
-    scroll-snap-align: start;
+  .ad-loop b {
+    font-size: 15.5px;
   }
 }

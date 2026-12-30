@@ -2,8 +2,8 @@
 export type EraAd = { src: string; width: number; height: number; alt: string };
 
 /**
- * How ads changed, one entry per era. `credit` says where the pictures come from. The 2000s and 2010s show real ads that
- * belong to their brands, so they must never be presented as Alyzr's work.
+ * How ads changed, one entry per era. `credit` says where the pictures come from. The 2000s, 2010s and 2020s show ads that
+ * belong to other brands, so they must never be presented as Alyzr's work.
  */
 export type Era = { id: string; label: string; title: string; text: string; worked: string; credit: string; ads: EraAd[] };
 
@@ -49,11 +49,11 @@ export const eras: Era[] = [
   {
     id: "2020s",
     label: "2020s",
-    title: "The swipe",
-    text: "Phones went vertical and everything became video. You got about a second to earn the next one.",
-    worked: "The first second",
-    credit: "Made by Alyzr, in the style of its time.",
-    ads: [{ src: "/assets/clay/era-2020s.webp", width: 960, height: 1200, alt: "A 2020s style vertical video: a clay character films itself in front of a ring light. The words say: Wait for it." }],
+    title: "The scroll stopper",
+    text: "Feeds got faster and louder. A quiet picture with one smart joke could make people stop.",
+    worked: "One smart joke",
+    credit: "Decibel Headphones ad for Top Goods. It belongs to its owners and is shown as an example of its time.",
+    ads: [{ src: "/assets/ads/2020s.webp", width: 832, height: 1177, alt: "An ad for Decibel Headphones: a stone labelled Rock, and the same stone wearing headphones labelled Hard rock." }],
   },
   {
     id: "now",
