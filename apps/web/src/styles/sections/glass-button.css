@@ -1,0 +1,169 @@
+/*
+  Buttons: tinted glass in the logo's colours. The main one is amber, the others are clear, and the arrow sits in a small lens.
+  Light slides over them when they are pointed at, and they give way a little when pressed.
+*/
+.btn,
+.nav__cta2,
+.plan__btn {
+  --h: 52px;
+  --glass: linear-gradient(rgba(255, 196, 82, .94), rgba(255, 160, 8, .86));
+  --edge: rgba(255, 255, 255, .62);
+  --glow: rgba(214, 132, 0, .5);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 0;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(12px) saturate(1.5);
+  backdrop-filter: blur(12px) saturate(1.5);
+  box-shadow: inset 0 0 0 1px var(--edge), inset 0 1.5px 0 rgba(255, 255, 255, .8), inset 0 -10px 18px -12px rgba(255, 255, 255, .7), 0 16px 26px -16px var(--glow);
+  color: var(--action-ink);
+  font-weight: 600;
+  transition: transform .35s var(--ease), box-shadow .35s;
+}
+
+.btn {
+  height: var(--h);
+  padding: 0 28px;
+  border-radius: 999px;
+  font-size: 16px;
+}
+
+.nav__cta2 {
+  border-radius: 999px;
+}
+
+/* The light that slides over. */
+.btn::before,
+.nav__cta2::before,
+.plan__btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .7) 50%, transparent 62%) 130% 0/240% 100% no-repeat;
+  transition: background-position .9s var(--ease);
+  pointer-events: none;
+}
+
+.btn--primary:hover,
+.btn--secondary:hover {
+  background: var(--glass);
+}
+
+.btn--secondary {
+  --glass: linear-gradient(rgba(255, 255, 255, .72), rgba(255, 255, 255, .42));
+  --edge: rgba(255, 255, 255, .9);
+  --glow: rgba(40, 34, 90, .42);
+  box-shadow: inset 0 0 0 1px var(--edge), inset 0 1.5px 0 #fff, 0 0 0 1px rgba(20, 20, 26, .09), 0 16px 26px -18px var(--glow);
+  color: var(--ink);
+}
+
+/* The other plans: smoked glass. */
+.plan__btn {
+  --glass: linear-gradient(rgba(52, 50, 66, .88), rgba(20, 20, 26, .84));
+  --edge: rgba(255, 255, 255, .16);
+  --glow: rgba(20, 20, 26, .7);
+  box-shadow: inset 0 0 0 1px var(--edge), inset 0 1.5px 0 rgba(255, 255, 255, .32), 0 16px 26px -16px var(--glow);
+  color: #fff;
+}
+
+.plan__btn::before {
+  background-image: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .22) 50%, transparent 62%);
+}
+
+.plan--growth .plan__btn {
+  --glass: linear-gradient(rgba(255, 196, 82, .94), rgba(255, 160, 8, .88));
+  --edge: rgba(255, 255, 255, .62);
+  --glow: rgba(214, 132, 0, .6);
+  color: var(--action-ink);
+}
+
+.btn--xl {
+  --h: 62px;
+  font-size: 18px;
+}
+
+/* The arrow's lens. */
+.btn:has(.m-arrow) {
+  gap: 14px;
+  padding: 0 8px 0 26px;
+}
+
+.btn .m-arrow,
+.nav__arrow {
+  background: linear-gradient(rgba(108, 111, 248, .96), rgba(83, 86, 228, .94));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .34), inset 0 1.5px 0 rgba(255, 255, 255, .55), 0 5px 9px -5px rgba(60, 60, 180, .8);
+  color: #fff;
+}
+
+.btn .m-arrow {
+  --ball: calc(var(--h) - 16px);
+  flex: none;
+  width: var(--ball);
+  height: var(--ball);
+  padding: calc(var(--ball) * .32);
+  overflow: visible;
+  stroke: #fff;
+  stroke-width: 1.8;
+  border-radius: 50%;
+}
+
+.sheet .btn {
+  height: var(--h);
+}
+
+/* Round and square buttons over pictures and films. */
+.studio-film button,
+.ad-loop__buttons button,
+.work-video__icon,
+.lights__pause,
+.eras .clay-film__pause {
+  background: linear-gradient(rgba(255, 255, 255, .8), rgba(255, 255, 255, .56));
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), inset 0 1.5px 0 #fff, 0 0 0 1px rgba(20, 20, 26, .06), 0 12px 20px -14px rgba(20, 20, 26, .6);
+}
+
+@media (max-width: 639px) {
+  .btn-row .btn:has(.m-arrow),
+  .btn--xl:has(.m-arrow) {
+    padding: 0 60px;
+  }
+
+  .btn-row .m-arrow,
+  .btn--xl .m-arrow {
+    position: absolute;
+    right: 8px;
+  }
+}
+
+:is(.btn, .nav__cta2, .plan__btn):active {
+  transform: scale(.97);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.btn, .nav__cta2, .plan__btn):hover::before {
+    background-position: -30% 0;
+  }
+
+  :is(.btn, .nav__cta2, .plan__btn):hover:not(:active) {
+    transform: translateY(-2px);
+  }
+
+  .btn:hover .m-arrow {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.btn, .nav__cta2, .plan__btn):active {
+    transform: none;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav__bar::before {
+    background: rgba(255, 255, 255, .94);
+  }
+}

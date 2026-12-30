@@ -149,29 +149,13 @@
   margin-top: 14px;
   padding: 10px 22px;
   border-radius: 20px;
-  background: linear-gradient(#2a2933, #14141a);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 14px 22px -14px rgba(20, 20, 26, .7);
-  color: #fff;
   font-size: 16.5px;
-  font-weight: 600;
   text-align: center;
   line-height: 1.3;
-  transition: transform .35s var(--ease), box-shadow .35s;
 }
 
 .plan__btn svg {
   flex: none;
-}
-
-.plan--growth .plan__btn {
-  background: linear-gradient(#ffc552, #ffa91a);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 16px 24px -14px rgba(200, 120, 0, .75);
-  color: var(--action-ink);
-}
-
-/* Gives way a little when it is pressed. */
-.plan__btn:active {
-  transform: scale(.97);
 }
 
 .plan__btn:focus-visible {
@@ -326,10 +310,6 @@
 
   .plan:hover .plan__top::after {
     transform: translateX(46%);
-  }
-
-  .plan__btn:hover {
-    transform: translateY(-2px);
   }
 }
 

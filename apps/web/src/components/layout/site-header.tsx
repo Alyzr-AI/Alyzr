@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FocusEvent, type PointerEvent } from "react";
-import { ClayActor } from "@/components/clay/clay-actor";
-import { ClayLogo } from "@/components/clay/clay-logo";
+import { LogoMark, Wordmark } from "@alyzr/ui/brand";
 import { agentsHref, growthCallUrl, homeHref, navLinks } from "@/data/navigation";
 import { AgentsMenu } from "./agents-menu";
 
@@ -155,7 +154,8 @@ export function SiteHeader() {
           Skip to content
         </a>
         <a className="nav__logo" href={homeHref} aria-label="Alyzr home">
-          <ClayLogo />
+          <LogoMark />
+          <Wordmark />
         </a>
         <nav className="nav__links" aria-label="Main" ref={linksRef}>
           <span className="nav__pill" aria-hidden="true" ref={pillRef} />
@@ -186,7 +186,6 @@ export function SiteHeader() {
           )}
         </nav>
         <a className="nav__cta2" href={growthCallUrl}>
-          <ClayActor sheet="/assets/clay/perch-headphones.webp" className="nav__friend" wait={14} />
           Start a project
           <span className="nav__arrow" aria-hidden="true">
             <svg viewBox="0 0 12 12">

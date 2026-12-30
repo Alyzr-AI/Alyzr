@@ -26,7 +26,7 @@
 @import "../styles/sections/footer.css";
 @import "../styles/sections/managed.css";
 @import "../styles/sections/crew.css";
-@import "../styles/sections/clay-button.css";
+@import "../styles/sections/glass-button.css";
 @import "../styles/small-screens.css";
 
 /* Let Tailwind see classes used inside the shared UI package. */
