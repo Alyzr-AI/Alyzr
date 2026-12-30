@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { ClayActor } from "@/components/clay/clay-actor";
 import { ArrowIcon } from "@/components/icons/arrow-icon";
-import { WorkVideo } from "@/components/sections/work/work-video";
+import { WorkVideo } from "./work-video";
 import { founders } from "@/data/founders";
 import { growthCallUrl } from "@/data/navigation";
 

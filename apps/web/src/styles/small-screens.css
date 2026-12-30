@@ -58,9 +58,7 @@ button {
 }
 
 /* Phones draw a playing video on its own layer, so it needs the round corners too. */
-.clay-film video,
-.work-video--film video,
-.work__row .work-video video {
+.clay-film video {
   border-radius: inherit;
 }
 
@@ -99,14 +97,6 @@ button {
 
   .eras button {
     min-height: 44px;
-  }
-}
-
-/* ---------- the film for phones ---------- */
-
-@media (max-width: 639px) {
-  .work-video--film .work-video__btn {
-    aspect-ratio: 4/5;
   }
 }
 
@@ -244,7 +234,7 @@ button {
 
 /* Sideways phones: a whole film fits between the bar and the edge. */
 @media (max-width: 1023px) and (max-height: 500px) {
-  .work-video--film {
+  .studio-film {
     max-width: calc((100svh - var(--nav) - 40px) * 16 / 9);
   }
 }
