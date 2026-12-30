@@ -19,7 +19,7 @@ export const videoTypes: VideoType[] = [
   { id: "motion", title: "Motion graphics", text: "Shapes, words and numbers that move.", width: 576, height: 720, ...film("motion"), alt: "A diagram of a software product that turns into its logo.", tag: concept },
   { id: "explainer", title: "Explainers", text: "Make a hard idea easy to get.", width: 720, height: 1280, src: "/assets/reels/how-os-works.jpg", video: "/assets/reels/how-os-works.mp4", alt: "A cartoon presenter explaining how an operating system works." },
   { id: "mascot", title: "Mascot world", text: "A character of your own, and a world to put it in.", width: 576, height: 720, ...film("mascot"), alt: "A purple clay mascot dancing at the edge of a small clay town." },
-  { id: "funding", title: "Funding announcements", text: "Share the news in a way people stop to watch.", width: 3, height: 4, say: ["We", "raised", "our", "round."] },
+  { id: "funding", title: "Funding announcements", text: "Share the news in a way people stop to watch.", width: 540, height: 960, ...film("funding"), alt: "Large words over parts of an app: Postly raises $4.2M seed.", tag: concept },
   { id: "product", title: "Product showcases", text: "Walk people through your app.", width: 720, height: 720, ...film("product"), alt: "Screens of a software dashboard sliding past.", tag: concept },
   { id: "clips", title: "Clips", text: "The best moments, cut from your longer videos.", width: 576, height: 720, ...film("clips"), alt: "A small clay robot fixing a row of computers.", tag: concept },
 ];
