@@ -15,7 +15,7 @@ export const videoTypes: VideoType[] = [
   { id: "showcase", title: "Product showcases", text: "Your product, from its best side.", width: 720, height: 720, ...film("showcase"), alt: "A rose gold watch with a blue dial on dark marble.", tag: concept },
   { id: "ugc", title: "UGC videos", text: "Ads that feel like a friend made them.", width: 9, height: 16, say: ["Okay,", "you have", "to try", "this."] },
   { id: "claymation", title: "Claymation", text: "Shaped by hand, moved one frame at a time.", width: 720, height: 720, ...film("claymation"), alt: "Two clay people talking over coffee in a kitchen.", tag: concept },
-  { id: "reels", title: "Reels", text: "Short, vertical and made for the feed.", width: 406, height: 720, ...film("reels"), alt: "The moving parts of a watch, very close.", tag: concept },
+  { id: "reels", title: "Reels", text: "Short, vertical and made for the feed.", width: 478, height: 850, ...film("san-francisco"), alt: "A steep street in San Francisco in the evening sun, with the name of the city over it." },
   { id: "motion", title: "Motion graphics", text: "Shapes, words and numbers that move.", width: 576, height: 720, ...film("motion"), alt: "A diagram of a software product that turns into its logo.", tag: concept },
   { id: "explainer", title: "Explainers", text: "Make a hard idea easy to get.", width: 720, height: 1280, src: "/assets/reels/how-os-works.jpg", video: "/assets/reels/how-os-works.mp4", alt: "A cartoon presenter explaining how an operating system works." },
   { id: "mascot", title: "Mascot world", text: "A character of your own, and a world to put it in.", width: 576, height: 720, ...film("mascot"), alt: "A purple clay mascot dancing at the edge of a small clay town." },
