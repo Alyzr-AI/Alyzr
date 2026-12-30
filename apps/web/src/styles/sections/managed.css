@@ -32,31 +32,23 @@
   justify-content: center;
 }
 
-/* ---------- the studio line ---------- */
+/* ---------- the workshop ---------- */
 
-.ms-line {
-  --w: clamp(900px, 100vw / var(--z), 2500px);
+.ms-factory {
+  --w: max(100vw / var(--z), 1000px);
   overflow: hidden;
-  margin-top: clamp(8px, 3vh, 40px);
-  padding-top: calc(var(--w) * .028);
+  margin-top: clamp(16px, 3vh, 40px);
 }
 
-/* Same frame as SETS.line in tools/clay/render.html. */
-.ms-line__scene {
-  --size: 20%;
-  position: relative;
+/* Runs from edge to edge; its wall fades into the page. */
+.ms-factory img {
+  display: block;
   width: var(--w);
-  left: 50%;
-  margin-left: calc(var(--w) / -2);
-}
-
-.ms-line .clay-set {
-  position: relative;
-  aspect-ratio: 30/8.4;
-}
-
-.ms-line__boss {
-  --size: 13.6%;
+  max-width: none;
+  height: auto;
+  margin-left: calc((100% - var(--w)) / 2);
+  -webkit-mask: linear-gradient(transparent, #000 16% 90%, transparent);
+  mask: linear-gradient(transparent, #000 16% 90%, transparent);
 }
 
 /* ---------- example week ---------- */

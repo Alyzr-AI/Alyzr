@@ -1,0 +1,197 @@
+/* Hero: one headline in open space, above two waves of light in the logo's colours. */
+
+.hero-light {
+  position: relative;
+  min-height: calc(100svh / var(--z));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.hero-light__copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: calc(var(--nav) + 32px);
+  /* The words sit a little above the middle, clear of the light. */
+  padding-bottom: clamp(90px, 21svh, 240px);
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.hero-light__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: clamp(16px, 2.4svh, 26px);
+  font-size: 15.5px;
+  font-weight: 500;
+  color: #3c3b46;
+}
+
+.hero-light__badge svg {
+  width: 22px;
+  height: 22px;
+}
+
+.hero-light h1 {
+  max-width: 13.5em;
+  font-size: clamp(38px, 4.1vw + 12px, 88px);
+  line-height: 1.02;
+  letter-spacing: -.05em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.hero-light .lead {
+  max-width: 560px;
+  margin: 20px auto 26px;
+  font-size: clamp(16px, .3vw + 13px, 19px);
+  color: #4b4a55;
+  text-wrap: balance;
+}
+
+.hero-light .btn-row {
+  justify-content: center;
+}
+
+.hero-light__down {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: clamp(14px, 4svh, 44px);
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 88px;
+  margin-left: -44px;
+  padding: 8px 12px;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hero-light__down svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-light__down svg {
+    animation: nod 2.4s var(--ease) infinite;
+  }
+}
+
+@keyframes nod {
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* ---------- the light ---------- */
+
+.lights {
+  position: absolute;
+  inset: auto 0 0;
+  height: 66%;
+  background: url("/assets/light.webp") center bottom/100% 100% no-repeat;
+  pointer-events: none;
+  /* Starts in nothing, whatever the size. */
+  -webkit-mask: linear-gradient(transparent, #000 30%);
+  mask: linear-gradient(transparent, #000 30%);
+}
+
+.lights canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity .8s;
+}
+
+.lights.is-ready canvas {
+  opacity: 1;
+}
+
+.lights__pause {
+  position: absolute;
+  z-index: 1;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: 16px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .72);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.lights__pause svg {
+  width: 12px;
+  height: 12px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 639px) {
+  .hero-light__copy {
+    padding-bottom: clamp(110px, 24svh, 220px);
+  }
+
+  .hero-light__badge {
+    font-size: 14.5px;
+  }
+
+  .hero-light .btn-row {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .lights {
+    height: 58%;
+    background-size: 190% 100%;
+  }
+}
+
+/* The copy rises in, one line after another. */
+.hero-light :is(.e1, .e2, .e3, .e4) {
+  animation: enter .9s var(--ease) both;
+}
+
+.hero-light .e2 {
+  animation-delay: .08s;
+}
+
+.hero-light .e3 {
+  animation-delay: .18s;
+}
+
+.hero-light .e4 {
+  animation-delay: .26s;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.hero-light .nowrap {
+  white-space: nowrap;
+}

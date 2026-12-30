@@ -1,43 +1,50 @@
-import type { ClayFilmName } from "@/components/clay/clay-film";
+/** One ad in the timeline. Width and height are the picture's own, so nothing is cropped. */
+export type EraAd = { src: string; width: number; height: number; alt: string };
 
 /**
- * How ads changed, one entry per era. The pictures are our own work, made in the style of the time (tools/clay/eras.js):
- * no real brand's old ads are used. The newest two are films.
+ * How ads changed, one entry per era. `credit` says where the pictures come from. The 2000s and 2010s show real ads that
+ * belong to their brands, so they must never be presented as Alyzr's work.
  */
-export type Era = { id: string; label: string; title: string; text: string; worked: string; alt: string; film?: ClayFilmName };
+export type Era = { id: string; label: string; title: string; text: string; worked: string; credit: string; ads: EraAd[] };
+
+const concept = "Concept ad for an example brand, made with AI.";
 
 export const eras: Era[] = [
   {
     id: "1980s",
     label: "1980s",
-    title: "The TV years",
-    text: "A few channels, and everyone watching the same ad. A good tune could stay in your head for years.",
-    worked: "A tune you could hum",
-    alt: "A 1980s style magazine ad: a clay character climbs out of a wooden television. The headline says: Don't touch that dial.",
+    title: "Give it a face",
+    text: "Posters, print and TV. Brands turned everyday things into characters, and people remembered the character.",
+    worked: "A face you remember",
+    credit: concept,
+    ads: [{ src: "/assets/ads/1980s.webp", width: 864, height: 1152, alt: "A retro cartoon poster for a restaurant called L'Étoile d'Or: a smiling soup bowl and a roast chicken carry plates through a kitchen." }],
   },
   {
     id: "1990s",
     label: "1990s",
-    title: "The louder, the better",
-    text: "Billboards, magazines and the first banner ads. Brands shouted to be seen over each other.",
-    worked: "The biggest splash",
-    alt: "A 1990s style poster: a clay character with headphones jumps in front of the word Loud, in bright yellow, orange and pink.",
+    title: "The full page",
+    text: "One big picture, one bold line and three columns to read. People gave an ad their time.",
+    worked: "One clear idea",
+    credit: concept,
+    ads: [{ src: "/assets/ads/1990s.webp", width: 864, height: 1152, alt: "A magazine ad for Poolside FM: an early desktop computer next to a cold drink. The headline says: Poolside FM invents the internet radio. Again." }],
   },
   {
     id: "2000s",
     label: "2000s",
-    title: "The search box",
-    text: "People typed what they wanted. Ads became a line of text next to the answer.",
-    worked: "The right word",
-    alt: "A 2000s style web browser with search results, a sponsored link, and a pop-up where a clay character waves hello.",
+    title: "The big show",
+    text: "Magazine ads looked like film posters, then sent you online for the rest of the story.",
+    worked: "A story to follow",
+    credit: "Subaru Impreza WRX print ad. It belongs to Subaru and is shown as an example of its time.",
+    ads: [{ src: "/assets/ads/2000s.webp", width: 845, height: 1024, alt: "A Subaru Impreza WRX print ad: a black car below a painted dragon. The headline says: The legend is reborn." }],
   },
   {
     id: "2010s",
     label: "2010s",
-    title: "The feed",
-    text: "Ads moved in between photos of friends, and had to look like they belonged there.",
-    worked: "The perfect picture",
-    alt: "A 2010s style photo post: a clay character leans on a coffee cup. The caption says: But first, coffee.",
+    title: "The app",
+    text: "Everyone had a phone in their hand. One picture, one line and one button were enough.",
+    worked: "Keep it simple",
+    credit: "Instagram's website in 2010. It belongs to Instagram and is shown as an example of its time.",
+    ads: [{ src: "/assets/ads/2010s.webp", width: 860, height: 535, alt: "Instagram's website from 2010: a phone showing a photo feed, the words Meet Instagram, and an App Store button." }],
   },
   {
     id: "2020s",
@@ -45,24 +52,19 @@ export const eras: Era[] = [
     title: "The swipe",
     text: "Phones went vertical and everything became video. You got about a second to earn the next one.",
     worked: "The first second",
-    alt: "A 2020s style vertical video: a clay character films itself in front of a ring light. The words say: Wait for it.",
+    credit: "Made by Alyzr, in the style of its time.",
+    ads: [{ src: "/assets/clay/era-2020s.webp", width: 960, height: 1200, alt: "A 2020s style vertical video: a clay character films itself in front of a ring light. The words say: Wait for it." }],
   },
   {
-    id: "2026",
-    label: "2026",
-    title: "The flood",
-    text: "Anyone can make a video in a minute, so the feed fills up with the same one. Being different is the hard part.",
+    id: "now",
+    label: "Now",
+    title: "Made with AI",
+    text: "If you can describe it, you can make it. So the idea and the taste matter more than ever. That's our job.",
     worked: "A look of your own",
-    film: "2026",
-    alt: "A moving ad: a wall of grey videos that all look the same, each marked Seen it. In front, a bright clay character jumps up and says: Oh, hello.",
-  },
-  {
-    id: "2027",
-    label: "2027",
-    title: "The age of characters",
-    text: "Our guess: people will skip ads and follow characters. A face they know, a new story every week. That's what we make.",
-    worked: "Someone to remember",
-    film: "2027",
-    alt: "A moving ad that looks like a show: clay characters on a small film set, then the title The Tiny Studio, new episode this Friday.",
+    credit: "Concept ads for example brands, made with AI.",
+    ads: [
+      { src: "/assets/ads/now-1.webp", width: 864, height: 1152, alt: "An ad for an energy drink called Polar: an icy can held by frozen ropes. The headline says: Unleash the arctic force." },
+      { src: "/assets/ads/now-2.webp", width: 864, height: 1152, alt: "An ad for Solstice Coffee: a giant hand pours iced coffee into the mouth of a woman in the street. The headline says: Pour into the moment." },
+    ],
   },
 ];
