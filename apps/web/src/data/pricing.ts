@@ -15,12 +15,17 @@ export type Plan = {
   name: string;
   /** USD per month, billed monthly. */
   price: number;
+  /** USD per month for the first 3 months, while the launch offer has places left. */
+  launchPrice?: number;
   description: string;
   features: Feature[];
   /** Set on one plan only: it gets the indigo card. */
   badge?: string;
   cta: { label: string; href: string };
 };
+
+/** Places left in the launch offer. Change it here only: at 0 the banner and the labels on the cards disappear. */
+export const LAUNCH_SPOTS: number = 5;
 
 export const pricingTerms = ["Monthly billing", "No setup fee", "No long contract"];
 
@@ -41,6 +46,7 @@ export const plans: Plan[] = [
     id: "starter",
     name: "Starter",
     price: 990,
+    launchPrice: 490,
     description: "Launch and stay visible",
     features: [
       { lead: "6 short videos", text: "every month" },
@@ -59,6 +65,7 @@ export const plans: Plan[] = [
     id: "growth",
     name: "Growth",
     price: 1490,
+    launchPrice: 790,
     description: "Fresh content and a website video",
     badge: "Most popular",
     features: [

@@ -1,5 +1,5 @@
 import { ArrowIcon } from "@/components/icons/arrow-icon";
-import { formatUsd, type Plan } from "@/data/pricing";
+import { formatUsd, LAUNCH_SPOTS, type Plan } from "@/data/pricing";
 
 /** One monthly plan: a pane of coloured light with the name and price, the button, then everything included. */
 export function PlanCard({ plan }: { plan: Plan }) {
@@ -16,6 +16,7 @@ export function PlanCard({ plan }: { plan: Plan }) {
           <b>{formatUsd(plan.price)}</b>
           <span>per month</span>
         </p>
+        {plan.launchPrice && LAUNCH_SPOTS > 0 && <p className="tag plan__offer">Launch offer: {formatUsd(plan.launchPrice)}</p>}
       </div>
       <a className="plan__btn" href={plan.cta.href}>
         {plan.cta.label}
