@@ -140,6 +140,17 @@
   font-weight: 600;
 }
 
+/* Just above the price. */
+.plan__offer {
+  position: absolute;
+  left: 26px;
+  bottom: 88px;
+  background: var(--amber);
+  color: var(--action-ink);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
 .plan__btn {
   display: flex;
   align-items: center;
@@ -231,6 +242,64 @@
   font-style: normal;
   font-weight: 600;
   white-space: nowrap;
+}
+
+/* ---------- launch offer ---------- */
+
+.offer {
+  margin-top: 40px;
+  padding: 26px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  border: 2px solid var(--amber);
+  background: color-mix(in srgb, var(--amber) 22%, var(--surface));
+}
+
+.offer__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.offer h3 {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.1;
+}
+
+.offer__spots {
+  padding: 6px 14px;
+  background: var(--amber);
+  color: var(--action-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.offer p {
+  margin-top: 10px;
+  font-size: 17px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.offer b {
+  font-size: 1.4em;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1;
+}
+
+.offer .btn {
+  flex: none;
+}
+
+/* The highlighted plan stands a little higher than the others. */
+.offer + .plans {
+  margin-top: 44px;
 }
 
 /* ---------- what every plan includes ---------- */
@@ -327,7 +396,40 @@
   }
 }
 
+@media (max-width: 1023px) {
+  .offer {
+    max-width: 480px;
+    margin: 28px auto 0;
+  }
+
+  .offer + .plans {
+    margin-top: 20px;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 1023px) {
+  .offer {
+    max-width: none;
+  }
+}
+
+@media (max-width: 699px) {
+  .offer {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 24px 20px 20px;
+  }
+
+  .offer h3 {
+    font-size: 27px;
+  }
+}
+
 @media (max-width: 359px) {
+  .plan__offer {
+    left: 18px;
+  }
+
   .plan__head {
     padding-inline: 18px 14px;
   }

@@ -1,6 +1,7 @@
 import { assurances, planHelp, plans, pricingTerms } from "@/data/pricing";
 import { SoftGlass } from "@/components/ui/soft-glass";
 import { ArrowIcon } from "@/components/icons/arrow-icon";
+import { LaunchOffer } from "./launch-offer";
 import { PlanCard } from "./plan-card";
 
 /** Three monthly plans on clear glass, then one wide pane with what they share and the call for people who are not sure. */
@@ -16,6 +17,7 @@ export function Pricing() {
             <li key={t}>{t}</li>
           ))}
         </ul>
+        <LaunchOffer />
         <div className="plans">
           {plans.map((plan) => (
             <PlanCard key={plan.id} plan={plan} />
