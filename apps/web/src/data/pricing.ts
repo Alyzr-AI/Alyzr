@@ -86,7 +86,7 @@ export const plans: Plan[] = [
   {
     id: "scale",
     name: "Scale",
-    price: 2490,
+    price: 1990,
     description: "The full launch package",
     features: [
       { lead: "14 short videos", text: "every month" },
